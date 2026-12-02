@@ -133,7 +133,8 @@ const candleFlame = candleTableArt().split('\n').map((r, y) => (y < 4 ? r : '.'.
 export const innProps: Record<string, PropDef> = {
   'bunk-bed': { id: 'bunk-bed', sprite: outlined(bunkBedArt()), footprint: { w: 2, h: 1 }, places: { front: { dx: 0, dy: 1 } } },
   'coat-stand': { id: 'coat-stand', sprite: outlined(coatStandArt), footprint: { w: 1, h: 1 } },
-  piano: { id: 'piano', sprite: outlined(pianoArt()), footprint: { w: 2, h: 1 }, places: { front: { dx: 0, dy: 1 } } },
+  // no place of its own: the player sits on the piano stool, on the tile in front of it
+  piano: { id: 'piano', sprite: outlined(pianoArt()), footprint: { w: 2, h: 1 } },
   'piano-stool': {
     id: 'piano-stool',
     sprite: outlined(pianoStoolArt()),

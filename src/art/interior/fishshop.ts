@@ -15,16 +15,16 @@ const fish = `
 const fishIn = (light: string, base: string, shade: string) => fish.replace(/4/g, light).replace(/3/g, base).replace(/2/g, shade);
 
 // The fish counter, three tiles long: a bed of ice with the catch laid out on it and a
-// brass scale, over a front of white tiles with a blue band.
+// brass scale, over a zinc front with a blue band, so it stands out on a pale floor.
 function fishCounterArt(): string {
   const c = new Canvas(48, 29);
   c.rect(1, 10, 46, 5, 'f').rect(46, 10, 1, 5, '9');
   for (const [x, y] of [[3, 13], [14, 10], [20, 13], [25, 11], [31, 13], [43, 12], [9, 11]] as const) c.px(x, y, '5').px(x + 1, y, '5');
   c.rect(1, 15, 46, 1, '4').rect(1, 16, 46, 1, '3');
-  c.rect(2, 17, 44, 9, 'c').rect(45, 17, 1, 9, 'b');
-  for (let x = 9; x < 45; x += 8) c.rect(x, 17, 1, 9, 'b');
-  c.rect(2, 20, 44, 2, '9').rect(45, 20, 1, 2, '8');
-  c.rect(2, 26, 44, 1, '4').rect(2, 27, 44, 1, '3');
+  c.rect(2, 17, 44, 9, '4').rect(45, 17, 1, 9, '3');
+  for (const x of [4, 19, 34]) c.rect(x, 18, 11, 7, '3').rect(x + 1, 19, 10, 6, '5').rect(x + 1, 19, 10, 5, '4');
+  c.rect(2, 21, 44, 2, '9').rect(45, 21, 1, 2, '8');
+  c.rect(2, 26, 44, 1, '5').rect(2, 27, 44, 1, '3');
   // the catch: silver fish on the left, two pink ones, a lemon; the middle stays low
   c.stamp(fish, 3, 8).stamp(fish, 6, 11);
   c.stamp(fishIn('*', '*', '+'), 17, 10).stamp(fishIn('*', '*', '+'), 23, 11);

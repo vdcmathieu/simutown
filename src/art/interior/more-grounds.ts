@@ -2,7 +2,7 @@
 //
 //   floor-tile     pale blue and white checks, for a surgery, a fish shop, a bathroom
 //   floor-straw    trodden earth strewn with straw, for a barn or a stable
-//   floor-carpet   a warm fitted carpet with a small woven motif, for an inn or a parlour
+//   floor-carpet   a warm golden carpet with a small woven motif, for an inn or a parlour
 //   wall-log       round logs laid on their side          (+ wall-log-base)
 //   wall-tile      white glazed tiles over a blue frieze  (+ wall-tile-base)
 //   wall-green     pale green paper, tone on tone         (+ wall-green-base)
@@ -31,29 +31,33 @@ const marked = (base: Paint, marks: Mark[]): Paint => (x, y) => marks.find((m) =
 
 // --- floors -----------------------------------------------------------------------------
 
-// Checks of 8 pixels in white and the palest blue. The three variants differ only by a
-// small glint in the corner of one blue tile, so the checks run on from tile to tile.
+// Checks of 8 pixels in white and the palest blue. The variants differ only by one small
+// mark (a glint in the corner of a blue tile, a worn corner on a white one), so the checks
+// run on from tile to tile and most tiles stay plain.
 const check: Paint = (x, y) => (((x >> 3) + (y >> 3)) % 2 === 0 ? 'c' : 'f');
-const tileFloor = [tile(check), tile(marked(check, [[9, 1, '5'], [10, 1, '5'], [9, 2, '5']])), tile(marked(check, [[1, 9, '5'], [2, 9, '5'], [1, 10, '5']]))];
+const tileFloor = [tile(check), tile(marked(check, [[9, 1, '5'], [10, 1, '5'], [9, 2, '5']])), tile(check), tile(marked(check, [[14, 14, 'b'], [13, 14, 'b'], [14, 13, 'b']]))];
 
-// Trodden earth strewn with straw: stalks of ochre.2, 4 to 6 pixels long with a pale tip,
-// lying flat or leaning, two or three to a tile and sometimes crossed, on rows and columns
-// of their own in each variant.
+// Trodden earth strewn with straw: pale stalks 4 to 6 pixels long with one bright end,
+// lying flat or leaning, one or two to a tile, on rows and columns of their own in each
+// variant. Pale on purpose: a barn floor is covered in them, and people must stay the
+// brightest things on it.
 const earth: Paint = () => 'a';
 const stalk = (x: number, y: number, len: number, lean: -1 | 0 | 1): Mark[] =>
-  Array.from({ length: len }, (_, i) => [x + i, y + (lean === 0 ? 0 : lean * (i >> 1)), i === 0 ? 'r' : 'q'] as Mark);
+  Array.from({ length: len }, (_, i) => [x + i, y + (lean === 0 ? 0 : lean * (i >> 1)), i === len - 1 ? 'q' : 'r'] as Mark);
 const strawFloor = [
-  tile(marked(earth, [...stalk(1, 3, 6, 0), ...stalk(3, 5, 5, -1), ...stalk(9, 12, 5, -1)])),
-  tile(marked(earth, [...stalk(6, 6, 6, 1), ...stalk(2, 13, 4, 0), [13, 2, 'w'], [14, 2, 'w']])),
-  tile(marked(earth, [...stalk(9, 2, 5, 0), ...stalk(1, 8, 5, 1), ...stalk(8, 14, 6, 0), ...stalk(10, 15, 4, -1)])),
-  tile(marked(earth, [...stalk(4, 11, 6, -1), ...stalk(10, 5, 4, 1)])),
-  tile(marked(earth, [...stalk(10, 9, 5, 0), ...stalk(2, 4, 6, -1), ...stalk(4, 1, 4, 1)])),
+  tile(marked(earth, [...stalk(1, 3, 6, 0), ...stalk(9, 12, 5, -1)])),
+  tile(marked(earth, [...stalk(6, 6, 5, 1), [13, 2, 'w'], [14, 2, 'w']])),
+  tile(marked(earth, [...stalk(9, 2, 5, 0), ...stalk(2, 9, 5, 1)])),
+  tile(marked(earth, [...stalk(4, 11, 6, -1)])),
+  tile(marked(earth, [...stalk(10, 14, 4, 0), ...stalk(3, 5, 5, -1)])),
+  tile(marked(earth, [[5, 8, 'w'], [11, 4, 'b']])),
 ];
 
-// A fitted carpet in warm brick.2, with a small woven motif (a plus of brick.1 around an
-// ochre heart), two to a tile on a loose diagonal at a different offset in each variant.
-const pile: Paint = () => 'z';
-const motif = (x: number, y: number): Mark[] => [[x, y, 'q'], [x - 1, y, 'y'], [x + 1, y, 'y'], [x, y - 1, 'y'], [x, y + 1, 'y']];
+// A fitted carpet the colour of straw gold (ochre.3), light and quiet like every floor,
+// with a small woven motif: a plus of ochre.2 around a brick heart, two to a tile on a
+// loose diagonal at a different offset in each variant.
+const pile: Paint = () => 'r';
+const motif = (x: number, y: number): Mark[] => [[x, y, 'z'], [x - 1, y, 'q'], [x + 1, y, 'q'], [x, y - 1, 'q'], [x, y + 1, 'q']];
 const carpetFloor = [
   tile(marked(pile, [...motif(3, 4), ...motif(11, 12)])),
   tile(marked(pile, [...motif(7, 2), ...motif(13, 9)])),
@@ -88,10 +92,11 @@ const tileLooks = [glazed([0, 1]), glazed(), glazed([1, 0]), glazed(), glazed([1
 const frieze = (face: Paint): Paint => (x, y) => (y === 2 || y === 3 ? (x % 8 < 4 ? '9' : 'f') : y === 1 || y === 4 ? '4' : y > 4 ? face(x, y + 2) : face(x, y));
 const tileBaseLooks = [frieze(glazed()), frieze(glazed()), frieze(glazed())];
 
-// Pale green paper with a trellis of a deeper green, tone on tone, and a cream blossom on
-// one crossing, a different one in each variant.
-const trellis = (bx: number, by: number): Paint => (x, y) => (x === bx && y === by ? 'c' : (x + y) % 8 === 0 || (x - y + 16) % 8 === 0 ? 'i' : 'j');
-const greenLooks = [trellis(4, 4), trellis(12, 12), trellis(8, 8), trellis(12, 4)];
+// Pale green paper with a trellis of a deeper green, tone on tone, and here and there a
+// blossom on a crossing: four cream petals around a rose heart.
+const trellis = (bx: number, by: number): Paint => (x, y) => (x === bx && y === by ? '*' : Math.abs(x - bx) + Math.abs(y - by) === 1 ? 'c' : (x + y) % 8 === 0 || (x - y + 16) % 8 === 0 ? 'i' : 'j');
+// (-9, -9) is off the tile: three looks in four carry no blossom
+const greenLooks = [trellis(4, 4), trellis(-9, -9), trellis(-9, -9), trellis(-9, -9)];
 const dado: Paint = (x, y) => (y < 3 ? 'j' : y === 3 ? 'w' : y < 6 || y === 14 ? 'v' : y === 15 ? 'u' : x % 4 === 3 ? 'v' : 'w');
 
 /** A floor or a wall of a room: the same priority and cap as the built-in ones. */

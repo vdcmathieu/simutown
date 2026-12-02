@@ -2,12 +2,17 @@
  * Frost Hollow: a snowy village green with a frozen pond, 30 x 17 tiles, one screen.
  *
  * Three buildings stand along the north side and face south: a blue cottage, the cafe on
- * a swept strip of paving, and a brick house. A trodden path runs past their doors from
- * the west edge to the east edge, and a branch leaves it beside the cafe, goes down the
- * west bank of the pond and out at the south edge. The pond is frozen: people walk on it,
- * and a hole is cut in the ice near its east bank. West of the path is the play corner
- * with the snowmen and the sleds; south-east of the pond are the brazier, a bench and the
- * decorated fir, with the woodshed and its fence in the corner.
+ * a swept strip of paving, and a brick house, with snowy pines and a bare tree between
+ * them. A trodden path runs past their doors from the west edge to the east edge. A
+ * branch leaves it beside the cafe, goes down the west side of the green, sends a spur
+ * to the pond's west bank and leaves by the south edge between two short fences.
+ *
+ * The pond in the middle is frozen: people walk on it, a sled is left on it, and a hole
+ * is cut in the ice near its east bank. West of the branch is the play corner, with two
+ * snowmen, a pile of snowballs and two sleds. East of the pond is the fireside: a bench,
+ * a lamp, the brazier and the decorated fir. The wood yard is in the south-east corner:
+ * the woodshed, a stack of firewood and a log behind a fence. Ice lanterns mark the path
+ * and the banks.
  *
  * `describeTown(frostHollow)` prints the map with every place name.
  */
@@ -45,7 +50,7 @@ const TERRAIN = `
   .........p.....iiiii..........
   .........pp...iiiiiii.........
   ..........p..iiiiiiiii........
-  ..........p..iiiiiiiiii.......
+  ..........pppiiiiiiiiii.......
   ..........p...iiiiiiii........
   .........pp....iiiiii.........
   .........p....................
@@ -123,6 +128,11 @@ const south: PropSpec[] = [
   { kind: 'snowy-pine', at: [12, 16] },
   { kind: 'snowy-bush', at: [16, 15] },
   { kind: 'snow-footprints', at: [9, 15] },
+  // two short fences flank the path where it leaves the green
+  { kind: 'snowy-fence-v-top', at: [8, 15] },
+  { kind: 'snowy-fence-v', at: [8, 16] },
+  { kind: 'snowy-fence-v-top', at: [10, 15] },
+  { kind: 'snowy-fence-v', at: [10, 16] },
 ];
 
 /** Frost Hollow, a snowy village green with a frozen pond. */

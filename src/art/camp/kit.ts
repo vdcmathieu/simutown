@@ -8,3 +8,8 @@ export function up(art: string): Sprite {
   const s = sprite(art);
   return { ...s, ax: 0, ay: s.h };
 }
+
+/** Several text grids of the same width, one under the other: the parts of a sprite that share rows with another. */
+export function rows(...parts: string[]): string {
+  return parts.flatMap((p) => p.split('\n').map((r) => r.trim()).filter((r) => r !== '')).join('\n');
+}

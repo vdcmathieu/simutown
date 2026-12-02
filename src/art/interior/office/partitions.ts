@@ -43,8 +43,8 @@ function vArt(closed: boolean): string {
 
 // The cubicle desk: a back panel with notes pinned to it, two wings that come towards
 // us, and between them a white desk with a pedestal of drawers, a laptop seen from the
-// side, paper and a mug. Its sitter faces the back panel, on a `swivel-chair-back` put
-// on the tile below the booth's left half.
+// side, paper and a mug. The booth carries no seat: its sitter faces the back panel, on
+// a `swivel-chair-back` put on the tile below the booth's left half.
 function cubicleArt(): string {
   const c = new Canvas(32, 35);
   // the back panel
@@ -97,7 +97,6 @@ const cubicle: PropDef = {
   // two tiles deep: the booth's back half is as solid as its desk, so nobody stands in it
   footprint: { w: 2, h: 2 },
   castHeight: 20,
-  seats: { seat: { x: 8, y: 11, dir: 'up' } },
   places: { front: { dx: 1, dy: 1 } },
 };
 const all = [...teal, ...teal.map((p) => inColour(p, p.id.replace('partition', 'partition-rose'), TONES.rose!)), cubicle, inColour(cubicle, 'cubicle-desk-rose', TONES.rose!)];

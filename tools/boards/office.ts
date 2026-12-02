@@ -1,8 +1,9 @@
 /**
  * The boards of the office pack: every room of src/towns/office-rooms.ts with two to five
- * townsfolk at work in it, at noon and at nine in the evening. Each room seats someone at
- * a desk or a table; the tower stands someone behind a partition, and the lobby, the break
- * room and the workshop stand someone at a counter or a machine.
+ * townsfolk at work in it, at noon and at nine in the evening. Each room with chairs seats
+ * someone on one, where `actor.sitOn` would put them: on the seat of a chair, never of a
+ * desk. The tower stands someone behind a partition, and the lobby, the break room and the
+ * workshop stand someone at a counter or a machine.
  */
 import { breakRoom, ironYardRooms, managerOffice, meetingRoom, receptionLobby, serverRoom, towerPlazaRooms } from '../../src/towns/office-rooms';
 import type { Board } from '../pack';
@@ -25,8 +26,8 @@ const hours = [12, 21];
 const boards: Board[] = [
   // two at the bench desks, one in a cubicle, one behind the partition, one at the printer, one by the windows
   { name: 'tower', town: towerPlazaRooms.tower!, hours, actors: [atDesk('mira', [2, 4]), atDesk('raj', [4, 4]), fromBehind('yuki', [9, 5]), stand('noor', [10, 6]), stand('tomas', [14, 4], 'up'), stand('ana', [8, 3])] },
-  // two in their cubicles, one in the aisle, one at the printer, three in the meeting corner
-  { name: 'office-block', town: towerPlazaRooms['office-block']!, hours, actors: [fromBehind('emil', [3, 4]), fromBehind('pia', [5, 7]), stand('zara', [7, 5], 'left'), stand('bo', [9, 4], 'up'), atDesk('idris', [11, 4]), fromBehind('ana', [12, 6]), stand('otto', [14, 4], 'left')] },
+  // one in a cubicle, two at the bench desks, one in the aisle, one at the printer, three in the meeting corner
+  { name: 'office-block', town: towerPlazaRooms['office-block']!, hours, actors: [fromBehind('emil', [3, 4]), atDesk('pia', [2, 6]), atDesk('raj', [5, 6]), stand('zara', [7, 5], 'left'), stand('bo', [8, 4], 'left'), atDesk('idris', [11, 4]), fromBehind('ana', [12, 6]), stand('otto', [14, 4], 'left')] },
   { name: 'studio', town: towerPlazaRooms.studio!, hours, actors: [atDesk('pia', [2, 4]), stand('tomas', [3, 3]), seated('yuki', [8, 6], [10, 0])] },
   // the operator behind the control desk, one behind the belt, one at the press
   { name: 'factory', town: ironYardRooms.factory!, hours, actors: [stand('idris', [1, 5]), stand('bo', [7, 4]), stand('otto', [4, 4], 'up'), stand('raj', [12, 5], 'left')] },

@@ -138,5 +138,5 @@ export const storageProps: Record<string, PropDef> = {
   'mail-trolley': { id: 'mail-trolley', sprite: outlined(trolleyArt()), footprint: { w: 1, h: 1 } },
   lockers: { id: 'lockers', sprite: outlined(lockersArt()), footprint: { w: 2, h: 1 }, places: front },
   'storage-rack': { id: 'storage-rack', sprite: outlined(rackArt()), footprint: { w: 2, h: 1 }, places: front },
-  'pallet-boxes': { id: 'pallet-boxes', sprite: outlined(palletArt()), footprint: { w: 2, h: 1 } },
+  'pallet-stack': { id: 'pallet-stack', sprite: outlined(palletArt()), footprint: { w: 2, h: 1 } },
 };

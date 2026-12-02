@@ -8,7 +8,8 @@ import { mug, papers } from './desks';
 import { onWall } from './kit';
 
 // The meeting table: four tiles of wood at table height, with paper, cups and a speaker
-// puck in the middle. Sitters on the far side face us; on the near side they sit on
+// puck in the middle. The table carries no seats: sitters on the far side face us, on
+// `swivel-chair`s put on the tiles above it; on the near side they sit on
 // `swivel-chair-back`s put on the tiles below it.
 function meetingTableArt(): string {
   const c = tableArt(4);
@@ -151,11 +152,9 @@ function flipChartArt(): string {
   return c.text();
 }
 
-const seats = Object.fromEntries([0, 1, 2, 3].flatMap((i) => [[`back-${i + 1}`, { x: 8 + i * 16, y: -16 }], [`front-${i + 1}`, { x: 8 + i * 16, y: 11, dir: 'up' as const }]]));
-
 /** The meeting room and the things on an office wall. */
 export const meetingProps: Record<string, PropDef> = {
-  'meeting-table': { id: 'meeting-table', sprite: outlined(meetingTableArt()), footprint: { w: 4, h: 1 }, seats, places: { head: { dx: -1, dy: 0 }, foot: { dx: 4, dy: 0 } } },
+  'meeting-table': { id: 'meeting-table', sprite: outlined(meetingTableArt()), footprint: { w: 4, h: 1 }, places: { head: { dx: -1, dy: 0 }, foot: { dx: 4, dy: 0 } } },
   whiteboard: onWall('whiteboard', whiteboardArt()),
   'projector-screen': onWall('projector-screen', projectorScreenArt()),
   'wall-screen': onWall('wall-screen', wallScreenArt(), { emissive: glow(wallScreenArt(), screenGlow), lights: [{ dx: 16, dy: -18, radius: 40, slot: 'sky.2' }] }),

@@ -2,8 +2,9 @@
 // the bench desk of the open plan, the manager's wooden desk and a desk lamp.
 //
 // A desk is 22 pixels tall with a closed front, so it hides the feet of whoever stands
-// behind it. Its sitter sits on the tile behind it (seat y = -16), where a `swivel-chair`
-// goes: the desk hides their lap and the screen, seen from behind, stops under their chin.
+// behind it. A desk carries no seat: its sitter sits on the `swivel-chair` put on the tile
+// behind it, where the desk hides their lap and the screen, seen from behind, stops under
+// their chin. Leave a free tile beside each chair, for the sitter to step from.
 import type { PropDef } from '../../../core/types';
 import { Canvas, glow, type Mat, outlined, WOOD } from '../draw';
 import { inColour, TONES } from './kit';
@@ -142,14 +143,10 @@ export const deskProps: Record<string, PropDef> = {
   'swivel-chair-red-back': inColour(chairBack, 'swivel-chair-red-back', TONES.red!),
   'swivel-chair-plum': inColour(chair, 'swivel-chair-plum', TONES.plum!),
   'swivel-chair-plum-back': inColour(chairBack, 'swivel-chair-plum-back', TONES.plum!),
-  'office-desk': { id: 'office-desk', sprite: outlined(officeDeskArt()), footprint: { w: 2, h: 1 }, seats: { seat: { x: 8, y: -16 } }, places: { front: { dx: 0, dy: 1 } } },
-  'bench-desk': {
-    id: 'bench-desk',
-    sprite: outlined(benchDeskArt()),
-    footprint: { w: 2, h: 1 },
-    seats: { left: { x: 8, y: -16 }, right: { x: 24, y: -16 } },
-  },
-  'manager-desk': { id: 'manager-desk', sprite: outlined(managerDeskArt()), footprint: { w: 3, h: 1 }, seats: { seat: { x: 24, y: -16 } }, places: { front: { dx: 1, dy: 1 } } },
+  'office-desk': { id: 'office-desk', sprite: outlined(officeDeskArt()), footprint: { w: 2, h: 1 }, places: { front: { dx: 0, dy: 1 } } },
+  // no `front` place: a bench desk may stand on the bottom row of a room, its sitters behind it
+  'bench-desk': { id: 'bench-desk', sprite: outlined(benchDeskArt()), footprint: { w: 2, h: 1 } },
+  'manager-desk': { id: 'manager-desk', sprite: outlined(managerDeskArt()), footprint: { w: 3, h: 1 }, places: { front: { dx: 1, dy: 1 } } },
   'desk-lamp': {
     id: 'desk-lamp',
     sprite: outlined(liftedLamp),

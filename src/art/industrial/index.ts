@@ -75,7 +75,23 @@ const beacon = standing(beaconArt);
 const beaconDim = recolor(beacon, { 'ochre.2': 'ochre.1', 'ochre.1': 'ochre.0', 'steel.5': 'ochre.2' });
 const sparks = sparkArts.map(standing);
 
-/** The props of the industrial pack. */
+/**
+ * The props of the industrial pack.
+ *
+ * Works (footprints two tiles deep, a `door` place under the door and a `dock` place under
+ * the roller door): `factory` with its sawtooth roof and chimney stack, `warehouse` and
+ * `warehouse-blue`, `workshop`, and the two-floor `gatehouse`. `storage-tank` (place `valve`)
+ * and `water-tower` are painted the same way. `factory-smoke` is three animated puffs for the
+ * top of the stack.
+ * Goods: `container` in four colours and `container-stack`, `pallet-boxes`, `oil-drum` in
+ * three colours. Machines: `forklift` (a `seat` for its driver, a `side` place), `lorry`,
+ * `gantry-crane` (place `hook`; only its left leg is solid), and for a `rail-bed` siding
+ * `goods-wagon`, `tank-wagon` and `buffer-stop`.
+ * The boundary: `chain-fence-h-left`, `chain-fence-h`, `chain-fence-h-right`, `chain-fence-v`
+ * and `chain-fence-v-top`, which join like the wooden fence; `yard-gate`; `barrier-arm`
+ * (place `front`). Lights and signs: `floodlight` and `warning-beacon` glow at dusk,
+ * `welding-spark` flickers; `traffic-cone`, `hazard-barrier` and the flat `hazard-stripes`.
+ */
 export const industrialProps: Record<string, PropDef> = {
   ...shedProps,
   'storage-tank': storageTank('storage-tank', 'yellow'),

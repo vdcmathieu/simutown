@@ -49,19 +49,20 @@ export const concreteTiles: Sprite[] = [
 
 // ---------------------------------------------------------------------------------------
 // The rail bed: tan ballast (cream.0) with wooden sleepers every 8 pixels and two rails,
-// each a lit steel.5 head over a steel.2 web. The lower rail lies 2 pixels above the
-// foot of the tile, so a wagon standing on the tile has its wheels on it. Sleepers and rails sit on the same rows and
+// each a lit steel.5 head over a steel.2 web. The track sits in the middle of the tile, with two
+// rows of ballast above and below it, so turf that creeps over the edge never hides a rail;
+// wagons are drawn 3 pixels above their base line, so their wheels stand on the lower rail. Sleepers and rails sit on the same rows and
 // columns in every variant, so the track runs on from tile to tile; only the pebbles move.
 // ---------------------------------------------------------------------------------------
 
 /** A tile of track with pebbles at the given [x, y] spots (on the ballast, clear of the sleepers). */
 function track(pebbles: readonly (readonly [number, number, string])[]): Sprite {
-  const sleeper = (edge: boolean): string => (edge ? 'aavvuaaaaavvuaaa' : 'aawvuaaaaawvuaaa');
+  const sleeper = (end: boolean): string => (end ? 'aavvuaaaaavvuaaa' : 'aawvuaaaaawvuaaa');
   const rows = Array.from({ length: TILE }, (_, y) => {
-    if (y === 6 || y === 12) return '5'.repeat(TILE);
-    if (y === 7 || y === 13) return '2'.repeat(TILE);
-    if (y < 4) return 'a'.repeat(TILE);
-    return sleeper(y === 4 || y === 15);
+    if (y === 4 || y === 10) return '5'.repeat(TILE);
+    if (y === 5 || y === 11) return '2'.repeat(TILE);
+    if (y < 2 || y > 13) return 'a'.repeat(TILE);
+    return sleeper(y === 2 || y === 13);
   }).map((r) => r.split(''));
   for (const [x, y, ch] of pebbles) rows[y]![x] = ch;
   return sprite(rows.map((r) => r.join('')).join('\n'));
@@ -69,8 +70,8 @@ function track(pebbles: readonly (readonly [number, number, string])[]): Sprite 
 
 /** The four looks of a rail-bed tile. */
 export const railTiles: Sprite[] = [
-  track([[6, 0, 'b'], [14, 9, 'w'], [8, 2, 'w']]),
-  track([[0, 10, 'b'], [13, 1, 'w'], [7, 14, 'b']]),
+  track([[6, 0, 'b'], [14, 8, 'w'], [8, 14, 'w']]),
+  track([[0, 7, 'b'], [13, 1, 'w'], [7, 12, 'b']]),
   track([[15, 9, 'b'], [7, 3, 'w']]),
-  track([[1, 2, 'w'], [9, 0, 'b'], [6, 10, 'b']]),
+  track([[1, 15, 'w'], [9, 0, 'b'], [6, 8, 'b']]),
 ];

@@ -9,8 +9,8 @@
  * west, a lorry backed up to the warehouse, pallets and a forklift, a pile of containers, and
  * in the east the gantry crane with a container under its hook. The rail siding runs along
  * the south of the yard (row 11) to a buffer stop at column 21, with a goods wagon and a
- * tank wagon on it. A chain-link fence closes the yard along row 12 and up the east side;
- * the sliding gate stands open beside the entrance, where the road (columns 25-26) comes in
+ * tank wagon on it. A chain-link fence closes the yard along its south edge (row 12) and up the east side;
+ * the sliding gate stands open beside the entrance, where the cobbled lane (columns 25-26) comes in
  * from the south past the barrier arm and the gatehouse. Outside the fence are the water
  * tower and a strip of grass and trees, and more trees show behind the roofs.
  *
@@ -25,7 +25,7 @@ const LEGEND: Record<string, string> = {
   m: 'meadow',
   c: 'yard-concrete',
   '=': 'rail-bed',
-  r: 'road',
+  r: 'cobble',
 };
 
 //          11111111112222222222
@@ -43,7 +43,7 @@ const TERRAIN = `
   cccccccccccccccccccccccccccggg
   cccccccccccccccccccccccccccggg
   ======================cccccggg
-  gggggggggggggggggggggggggrrggg
+  cccccccccccccccccccccccccrrggg
   gggggmmggggggggggggggggggrrccc
   ggggggggggggggggmmgggggggrrggg
   mggggggggggggggggggggggggrrggm
@@ -85,10 +85,10 @@ const PROPS: PropSpec[] = [
   { kind: 'pallet-boxes', at: [16, 8] },
   { kind: 'traffic-cone', at: [7, 10] },
   { kind: 'traffic-cone', at: [12, 9] },
-  { kind: 'hazard-barrier', at: [15, 10] },
+  { kind: 'hazard-barrier', at: [9, 10] },
   { kind: 'container-teal', at: [18, 9] },
   { kind: 'container', at: [17, 10] },
-  { kind: 'welding-spark', at: [21, 9] },
+  { kind: 'welding-spark', at: [16, 10] },
   { kind: 'gantry-crane', at: [21, 10] },
   { kind: 'container-yellow', at: [22, 9] },
   { kind: 'storage-tank', at: [24, 6] },
@@ -109,7 +109,7 @@ const PROPS: PropSpec[] = [
   { kind: 'chain-fence-v', at: [27, 8] },
   { kind: 'chain-fence-v', at: [27, 9] },
   { kind: 'chain-fence-v', at: [27, 10] },
-  { kind: 'lamp', at: [24, 13] },
+  { kind: 'lamp', at: [24, 15] },
   // outside the fence
   { kind: 'water-tower', at: [28, 8] },
   { kind: 'tree', at: [28, 4] },
@@ -139,8 +139,8 @@ export const ironYard: Town = defineTown({
   props: PROPS,
   places: {
     apron: [7, 7],
-    yard: [11, 10],
-    siding: [10, 10],
+    yard: [10, 8],
+    siding: [11, 10],
     crane: [24, 10],
     gate: [25, 13],
     lane: [26, 15],

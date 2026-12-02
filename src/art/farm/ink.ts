@@ -32,6 +32,24 @@ export function standing(grid: string): Sprite {
   return inked({ ...s, ax: 0, ay: s.h });
 }
 
+/**
+ * A w x h sprite anchored at its bottom-left corner, with smaller pieces stamped on it at
+ * their top-left [x, y], later ones on top. For a prop too large to draw as one grid.
+ */
+export function compose(w: number, h: number, ...pieces: (readonly [piece: Sprite, x: number, y: number])[]): Sprite {
+  const px = new Uint8Array(w * h);
+  for (const [p, x0, y0] of pieces) {
+    if (x0 < 0 || y0 < 0 || x0 + p.w > w || y0 + p.h > h) throw new Error(`compose: a ${p.w}x${p.h} piece at [${x0}, ${y0}] leaves the ${w}x${h} box`);
+    for (let y = 0; y < p.h; y++) {
+      for (let x = 0; x < p.w; x++) {
+        const v = p.px[y * p.w + x]!;
+        if (v !== 0) px[(y0 + y) * w + x0 + x] = v;
+      }
+    }
+  }
+  return { w, h, px, ax: 0, ay: h };
+}
+
 /** A flat prop from a grid: anchored at its bottom-left corner, no ink. */
 export function lying(grid: string): Sprite {
   const s = sprite(grid);

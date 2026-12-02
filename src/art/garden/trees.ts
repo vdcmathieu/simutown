@@ -51,7 +51,7 @@ export const blossomTree = sprite(
   { anchor: [0, 38] },
 );
 
-// A pear in white blossom: taller and narrower, five lobes stacked up a straight trunk,
+// A pear in white blossom: taller and narrower, five lobes stacked up a leaning trunk,
 // the top one small. Warm white, with a blush of pink on the undersides.
 export const blossomTreeWhite = sprite(
   `

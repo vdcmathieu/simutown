@@ -134,6 +134,39 @@ describe('walking', () => {
     expect(actor(sc.frame(sc.duration), 'ana')).toMatchObject(center(11, 5));
   });
 
+  it('takes exactly `duration` seconds along the same path, at whatever speed that needs', () => {
+    const sc = make((s) => {
+      const a = s.actor('ana', { at: [7, 5] });
+      a.walkTo([11, 5], { duration: 1.6 });
+      a.say('Here.');
+    });
+    // the same 8 steps around the pond as at speed 4, in 1.6 s: 5 tiles a second
+    expect(sc.beats![1]).toMatchObject({ start: 0, end: 1.6, what: 'walks to [11, 5]' });
+    expect(sc.beats![2]!.start).toBe(1.6);
+    const fast = make((s) => s.actor('ana', { at: [7, 5] }).walkTo([11, 5], { speed: 5 }));
+    for (const t of [0.3, 0.8, 1.2]) expect(actor(sc.frame(t), 'ana')).toEqual(actor(fast.frame(t), 'ana'));
+    expect(actor(sc.frame(1.6), 'ana')).toMatchObject(center(11, 5));
+  });
+
+  it('with `duration`, a short walk is slow and a walk to where one stands waits', () => {
+    const sc = make((s) => {
+      const a = s.actor('ana', { at: [2, 5] });
+      a.walkTo([3, 5], { duration: 2 });
+      a.walkTo([3, 5], { duration: 1.5 });
+    });
+    expect(sc.duration).toBe(3.5);
+    expect(actor(sc.frame(1), 'ana')).toMatchObject({ x: center(2, 5).x + 8, pose: 'walk' });
+    expect(actor(sc.frame(3), 'ana')).toMatchObject({ ...center(3, 5), pose: 'idle' });
+  });
+
+  it('rejects speed and duration together, and a duration that is not positive', () => {
+    const walk = (opts: { speed?: number; duration?: number }) => () => make((s) => s.actor('ana', { at: [2, 5] }).walkTo([7, 5], opts));
+    expect(walk({ speed: 3, duration: 2 })).toThrow(/either speed .* or duration .*, not both/);
+    expect(walk({ duration: 0 })).toThrow(/duration must be a number of seconds > 0, got 0/);
+    expect(walk({ duration: -1 })).toThrow(/duration must be a number of seconds > 0/);
+    expect(walk({ duration: Number.NaN })).toThrow(/duration must be a number of seconds > 0/);
+  });
+
   it('walks to another actor: stops on a free tile beside them, facing them', () => {
     const sc = make((s) => {
       const a = s.actor('ana', { at: [1, 8] });

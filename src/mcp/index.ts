@@ -14,7 +14,7 @@ import type { ServerSpec } from './types';
 
 /** How the tools fit together, sent to the client on initialize. */
 export const INSTRUCTIONS = `Simutown turns a short TypeScript scene script into a deterministic pixel-town film. Nothing in the town is smart: the scene decides everything.
-To make a scene: read_guide first (topic "authoring"; "scene-api" for the exact calls), or use the "scene" prompt, which spells out the whole loop.
+To make a scene: read_guide first (topic "authoring"; "scene-api" for the exact calls), or use the "scene" prompt, which spells out the whole loop. When the events should come out of rules and chance (a queue, news spreading), read topic "simulation": the scene then holds a seeded model, and the film plays its log.
 Look up names before using them: describe_town for the places (walk to "bakery.door", not "bakery") and list_townsfolk for the cast ids.
 Write with write_scene { name, source }: it builds the scene and returns its timeline, or an error that lists the valid names. Fix and call again until it builds (delete_scene removes a draft you give up on).
 Then still { scene, every_beat: true } and look at every image: people in frame, no overlapping bubbles, each caption up while its beat needs it.

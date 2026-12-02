@@ -12,7 +12,8 @@ Read the next section for those; the rest of this file is for changing the engin
 
 When asked for a scene ("a 20-second scene in which ..."), follow this loop.
 The full guide is [`docs/authoring.md`](docs/authoring.md); the reference for every call is [`docs/scene-api.md`](docs/scene-api.md).
-Claude Code has the same steps as a skill, in `.claude/skills/simutown-scene/SKILL.md`.
+Claude Code has the same steps as a skill, in `skills/simutown-scene/SKILL.md` (linked from `.claude/skills/`).
+When the request is for a simulation, where rules and chance should decide what happens (a queue, something spreading), the scene holds a seeded model and plays its log: follow [`docs/simulation.md`](docs/simulation.md) and the `simutown-simulation` skill instead, with `scenes/busy-bakery.ts` as the worked example.
 
 1. **Plan the beats.** Write down the one idea the scene shows, then four to eight beats of 3 to 8 seconds: a title or fade in, a set-up, the event one line at a time, the point in a caption, a fade out. Fit the length that was asked for.
 2. **List the places** of the town with `describeTown`, and use the names it prints as targets:
@@ -73,7 +74,8 @@ Changes to it are additive only (new optional fields), and only the integrator m
 | `scenes/` | Scenes: each file default-exports a `Scene`. The CLI finds them by name and the gallery lists them. |
 | `examples/` | The runnable samples shown in the docs; `test/docs.test.ts` builds them all. |
 | `tools/` | Developer scripts: contact sheets, the style key, previews, the docs check, the package build and its test. |
-| `docs/` | `authoring.md` (writing scenes), `scene-api.md` (the API), `making-art.md` (the kits), `STYLE.md` (art direction), `mcp.md` (the MCP server). |
+| `skills/` | The Claude Code skills, `simutown-scene` and `simutown-simulation`, shipped with the package; `.claude/skills/` links to them. |
+| `docs/` | `authoring.md` (writing scenes), `scene-api.md` (the API), `making-art.md` (the kits), `STYLE.md` (art direction), `simulation.md` (scenes a model decides), `mcp.md` (the MCP server). |
 | `dist/` | Built, not committed: the package (`pnpm build`) and the gallery site (`dist/web`). |
 
 The package has four entries, set in `exports` of `package.json` and built by `tools/build.ts`: `simutown` (`src/index.ts`, browser-safe), `simutown/towns`, `simutown/player` and `simutown/node` (Node only).

@@ -47,8 +47,12 @@ export interface SayOpts {
 export interface ActorHandle {
   readonly id: string;
   readonly character: string;
-  /** Walk along a path that avoids solid tiles. Walking to an actor stops next to them, facing them. */
-  walkTo(target: Target, opts?: { speed?: number }): void;
+  /**
+   * Walk along a path that avoids solid tiles. Walking to an actor stops next to them, facing them.
+   * `speed` is in tiles per second (default 2.5); `duration` instead makes the walk take exactly
+   * that many seconds along the same path, at whatever speed that needs. Give one or neither.
+   */
+  walkTo(target: Target, opts?: { speed?: number; duration?: number }): void;
   /** Turn to a direction or towards another actor, who must be in the same location. */
   face(dir: Dir | ActorHandle): void;
   /**

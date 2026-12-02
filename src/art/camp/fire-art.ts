@@ -83,16 +83,21 @@ export const campfireGlow: Sprite = up(`
   ................
 `);
 
-/** The fire gone cold: the same ring of stones around charred logs and a bed of grey ash. */
+/**
+ * The fire gone cold, seen from above: a ring of stones around a bed of grey ash, two
+ * charred sticks crossed in the middle.
+ */
 export const campfireAshes: Sprite = up(`
-  ..0000000000000.
-  .0440u232v3u0430
-  044430u11u044330
-  0333203223033220
-  .00034332334300.
-  ...0445404430...
-  ...0333203320...
   ....00000000....
+  ..004430444300..
+  .04433203332440.
+  0443uu1111uu4430
+  04432uu22uu24430
+  0433223uu2224330
+  .0332uu22uu2330.
+  .04440444404440.
+  .03320333203320.
+  ..000000000000..
 `);
 
 // A camp lantern by day: a red cap and base, frosted glass, a wire handle.
@@ -127,26 +132,30 @@ export const campLanternGlow: Sprite = up(
     .replace(/a/g, 'p'),
 );
 
-/** A cooking pot of stew hung by a chain from three poles lashed at the top. */
+/**
+ * A cooking pot of stew hung by a chain from three poles lashed at the top. We look down
+ * into the pot: the rim, the stew, then the round iron belly.
+ */
 export const cookingPot: Sprite = up(`
   ......0000......
   .....0wwvv0.....
   .....0wvvu0.....
-  ....0wv32vu0....
-  ....0wv32vu0....
-  ...0wv0320vu0...
-  ...0wv0320vu0...
-  ..0wv003200vu0..
-  ..0wv000000vu0..
-  .0wv04444430vu0.
-  .0wv03pqqp20vu0.
-  .0wv04333320vu0.
-  .0wv03222210vu0.
-  .0wv03222210vu0.
-  0wv0032222100vu0
-  0wv0.022110.0vu0
-  0wv0..0000..0vu0
-  0wv0........0vu0
+  ....0wv00vu0....
+  ...0wv0220vu0...
+  ...0wv0110vu0...
+  ..0wv002200vu0..
+  .0wv0.0110.0vu0.
+  .0wv0.0220.0vu0.
+  .0wv0.0110.0vu0.
+  .0wv00000000vu0.
+  .0w0444444440u0.
+  .0w04qqrrqq30u0.
+  .0w04qqqqqq30u0.
+  0wv0433333220vu0
+  0wv0433333220vu0
+  0wv0333333220vu0
+  0wv0033222200vu0
+  0wv0.000000.0vu0
   0wv0........0vu0
   0wv0........0vu0
   0000........0000

@@ -15,8 +15,8 @@ const boards: Board[] = [
       { character: 'kofi', at: [10, 9.375], pose: 'sit' },
       // warming up beside the fire
       { character: 'bo', at: [12, 10], dir: 'right' },
-      // at the mouth of the red tent
-      { character: 'ana', at: [9, 8] },
+      // behind the blue tent, watching the doe: the ridge hides her feet
+      { character: 'ana', at: [13, 4] },
       // in front of the hollow tree, for scale
       { character: 'otto', at: [2, 10] },
       // coming out of the cave

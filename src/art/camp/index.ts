@@ -33,7 +33,7 @@ function standing(id: string, sprite: Sprite, w = 1, extra: Partial<PropDef> = {
   return { id, sprite, footprint: { w, h: 1 }, ...extra };
 }
 
-/** A tent in another cloth: `light`, `base` and `dark` replace the three reds of the drawing. */
+/** A tent in another cloth: the lit slope in `light`, the front in `base`, the far slope and the seams in `dark`. */
 function tentIn(id: string, light: Slot, base: Slot, dark: Slot): PropDef {
   const cloth = recolor(tent, { 'brick.2': light, 'brick.1': base, 'brick.0': dark });
   // two tiles deep; the mouth is on the middle tile, and `door` is the tile in front of it
@@ -54,7 +54,8 @@ const defs: PropDef[] = [
   tentIn('tent', 'brick.2', 'brick.1', 'brick.0'),
   tentIn('tent-blue', 'sky.2', 'sky.1', 'sky.0'),
   tentIn('tent-yellow', 'ochre.3', 'ochre.2', 'ochre.1'),
-  tentIn('tent-teal', 'teal.1', 'teal.0', 'teal.0'),
+  // two tones of teal: the front takes the light one, and the seams mark it off from the lit slope
+  tentIn('tent-teal', 'teal.1', 'teal.1', 'teal.0'),
   // the fireside
   {
     id: 'campfire',

@@ -32,26 +32,29 @@ const LEGEND: Record<string, string> = {
   P: 'plank-v',
 };
 
+// The stream is two tiles wide and steps a tile sideways every two to four rows, so no
+// bank runs straight for more than four tiles. At the bridge (row 8) the water is in
+// columns 21 and 22, and the deck runs from 20 to 23: one tile inland on each bank.
 //          11111111112222222222
 //012345678901234567890123456789
 const TERRAIN = `
   ffffffffffffffffffgg~~gsssssss
   ffffffffffffffffgggg~~gsssssss
-  fffffffffffffggggggg~~gsssssss
-  fggggggggggggggggggg~~gsssssss
-  fggggggggggggggggggg~~gsssssss
+  fffffffffffffgggggg~~~gsssssss
+  fgggggggggggggggggg~~ggsssssss
+  fgggggggggggggggggg~~~gsssssss
   gggggggggggggggggggg~~ggssssss
-  gggggggggggggggggggg~~gggsdssg
-  gggggggggggggggggggg~~~ggddggg
-  fffggggggggggggggggdPPPPddgggg
-  fffggggggggggggggggdg~~ggggggg
-  fffgggggggggggggggddg~~ggggggg
-  gggggggggggggggggddg~~~~gggggg
+  gggggggggggggggggggg~~~ggsdssg
+  ggggggggggggggggggggg~~ggddggg
+  fffgggggggggggggggddPPPPddgggg
+  fffgggggggggggggggdgg~~ggggggg
+  fffggggggggggggggddgg~~~gggggg
+  ggggggggggggggggddgg~~~~gggggg
   gggggggggggdddddddgg~~~~gggggg
-  ggggggggggddmmmmmmmt~~~ggggggg
+  ggggggggggddmmmmmmmtt~~~gggggg
   gggggggggddmmmmmmmmtt~~gffffff
-  ffffffggddggggggggggg~~gffffff
-  fffffffgdgggggggggggg~~gffffff
+  ffffffggddgggggggggg~~~gffffff
+  fffffffgdggggggggggg~~ggffffff
 `;
 
 /** `kind` on every tile of a list. */
@@ -73,7 +76,8 @@ const camp: PropSpec[] = [
   { kind: 'campfire', at: [13, 10], id: 'campfire' },
   { kind: 'log-seat', at: [10, 9], id: 'log.west' },
   { kind: 'log-seat', at: [15, 9], id: 'log.east' },
-  { kind: 'cooking-pot', at: [15, 11], id: 'cooking-pot' },
+  // the stew hangs at the fire's elbow, a step from the east log
+  { kind: 'cooking-pot', at: [14, 11], id: 'cooking-pot' },
   { kind: 'backpack', at: [11, 7] },
   { kind: 'sleeping-bag', at: [6, 8] },
   { kind: 'sleeping-bag', at: [2, 12] },
@@ -118,11 +122,11 @@ const details: PropSpec[] = [
   ...each('mushrooms', [[2, 8], [28, 16]]),
   { kind: 'flowers-white', at: [9, 12] },
   { kind: 'flowers-yellow', at: [18, 5] },
-  { kind: 'grass-tuft', at: [22, 6] },
+  { kind: 'grass-tuft', at: [23, 5] },
   // in the pool
   { kind: 'reeds', at: [23, 12] },
   { kind: 'lily-pads', at: [21, 12] },
-  { kind: 'water-rocks', at: [21, 3] },
+  { kind: 'water-rocks', at: [20, 3] },
 ];
 
 /** Pine Camp: tents round a fire in a clearing, a stream, a trail up to a cave. */

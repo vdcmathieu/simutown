@@ -278,8 +278,11 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
     insertByStart(r.segs, seg);
   };
 
-  /** A walk segment from a body's position to a goal tile of map `map`, or null when unreachable. */
-  const walkSeg = (b: Body, goal: Tile, t0: number, speed: number, map: Town): (ActorSeg & { kind: 'walk' }) | null => {
+  /**
+   * A walk segment from a body's position to a goal tile of map `map`, or null when unreachable.
+   * With `duration`, the walk takes exactly that many seconds, whatever its length.
+   */
+  const walkSeg = (b: Body, goal: Tile, t0: number, speed: number, map: Town, duration?: number): (ActorSeg & { kind: 'walk' }) | null => {
     const path = findPath(map, tileAt(b.x, b.y), goal);
     if (!path) return null;
     const centres = path.map((p) => tileCenter(p.tx, p.ty));
@@ -292,14 +295,19 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
       const last = points[points.length - 1]!;
       if (c.x !== last.x || c.y !== last.y) points.push(c);
     }
-    const times = [t0];
+    // each step's length in tiles; with a duration, the speed that covers them all in it
+    const steps: number[] = [];
     const dirs: Dir[] = [];
     for (let i = 1; i < points.length; i++) {
       const a = points[i - 1]!;
       const z = points[i]!;
-      times.push(times[i - 1]! + Math.hypot(z.x - a.x, z.y - a.y) / 16 / speed);
+      steps.push(Math.hypot(z.x - a.x, z.y - a.y) / TILE);
       dirs.push(dirBetween(a, z));
     }
+    const v = duration === undefined ? speed : steps.reduce((sum, d) => sum + d, 0) / duration;
+    const times = [t0];
+    for (const d of steps) times.push(times[times.length - 1]! + d / v);
+    if (duration !== undefined && steps.length > 0) times[times.length - 1] = t0 + duration;
     return { kind: 'walk', start: t0, end: times[times.length - 1]!, points, times, dirs };
   };
 
@@ -491,18 +499,21 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
       touch(r, t);
       return t;
     };
-    /** Walk to a goal tile of the location the actor is in at t. Returns the seconds it takes. */
-    const walk = (goal: Tile, t: number, speed: number, face?: Dir): number => {
+    /**
+     * Walk to a goal tile of the location the actor is in at t. Returns the seconds it takes:
+     * `duration` when given (standing still that long if already there).
+     */
+    const walk = (goal: Tile, t: number, speed: number, face?: Dir, duration?: number): number => {
       const b = body(r, t);
       const map = loc(b.room);
-      const seg = walkSeg(b, goal, t, speed, map);
+      const seg = walkSeg(b, goal, t, speed, map, duration);
       if (!seg) {
         const inside = b.room === undefined ? '' : ` (inside ${b.room})`;
         throw new Error(`${id} cannot walk from ${fmtTile(tileAt(b.x, b.y))} to ${fmtTile(goal)}${inside}. ${explainNoPath(map, tileAt(b.x, b.y), goal, art)}`);
       }
       if (face) seg.face = face;
       addMove(r, seg);
-      return seg.end - t;
+      return duration ?? seg.end - t;
     };
     /** Where the actor is at t, for targets: an error when `room` is another location. */
     const sameRoom = (room: Room, t: number, what: string, target: string): void => {
@@ -529,8 +540,15 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
       id,
       character,
       walkTo(target, opts = {}) {
-        const speed = checkSpeed(opts.speed);
         const what = `${id}.walkTo`;
+        const { duration } = opts;
+        if (duration !== undefined && opts.speed !== undefined) {
+          throw new Error(`${what}: give either speed (tiles per second) or duration (seconds), not both.`);
+        }
+        if (duration !== undefined && !(typeof duration === 'number' && Number.isFinite(duration) && duration > 0)) {
+          throw new Error(`${what}: duration must be a number of seconds > 0, got ${shown(duration)}.`);
+        }
+        const speed = checkSpeed(opts.speed);
         const them = isHandle(target) ? rec(target, what) : undefined;
         const [t, up] = begin();
         const mine = body(r, t).room;
@@ -546,14 +564,14 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
           const { tile, target: other } = besideActor(them, t, what, me);
           const goalPt = tileCenter(tile.tx, tile.ty);
           const face = dirBetween(goalPt, tileCenter(other.tx, other.ty));
-          const d = up + walk(tile, t, speed, face);
+          const d = up + walk(tile, t, speed, face, duration);
           advance(d);
           beat(t - up, t - up + d, `walks to ${named(target)}`, id);
           return;
         }
         const goal = standTile(target, t, what, mine, id);
         sameRoom(goal.room, t, what, named(target, goal.room));
-        const d = up + walk(goal.tile, t, speed);
+        const d = up + walk(goal.tile, t, speed, undefined, duration);
         advance(d);
         beat(t - up, t - up + d, `walks to ${named(target, mine)}`, id);
       },

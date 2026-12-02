@@ -77,7 +77,7 @@ The view never leaves the town, down to the last pixel the renderer draws: near 
 
 | Call | Effect | Default duration |
 |------|--------|------------------|
-| `a.walkTo(target, { speed? })` | Walk there along the shortest path that avoids solid tiles. | path length / speed |
+| `a.walkTo(target, { speed? \| duration? })` | Walk there along the shortest path that avoids solid tiles. With `duration`, the walk takes exactly that many seconds, at whatever speed the path needs. | path length / speed, or `duration` |
 | `a.face(dir \| actor)` | Turn. | 0 |
 | `a.say(text, { hold?, gesture? })` | Speech bubble with typewriter reveal, held long enough to read. A standing speaker plays the `talk` pose while the text types out; `gesture: false` turns that off. | from text length |
 | `a.think(text, { hold?, gesture? })` / `a.shout(text, { hold?, gesture? })` | Same, different bubble. | from text length |
@@ -90,6 +90,10 @@ The view never leaves the town, down to the last pixel the renderer draws: near 
 | `a.teleport(target)` | Move instantly. | 0 |
 
 Walking speed defaults to 2.5 tiles per second; a wander strolls at 1.5.
+To make a walk end at a given moment, give `walkTo` a `duration` in seconds instead of a `speed`: a long path is then walked fast (a time-lapse) and a short one slowly.
+A walk to where the actor already stands then waits that long.
+Giving both `speed` and `duration`, or a `duration` that is not above zero, is an error.
+Getting up from a seat first adds its own time before the walk.
 Walking to an actor stops on the free tile beside them that is closest, side by side on ties, facing them.
 It aims for where they stand when the walk starts, and it makes a wandering actor stop and wait.
 Reading time is the typewriter time (30 characters per second) plus a hold of at least 1.2 seconds, or one second per 15 characters if longer.

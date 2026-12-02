@@ -48,7 +48,7 @@ With the simutown MCP server connected, `read_guide { topic: "simulation" }` ret
 - A number typed into a caption by hand. Compute it from the model and put it in with a template string.
 - A run chosen because it looks good. The rule picks it; write the rule in a doc comment.
 - Walking or doors in the model: its numbers would then depend on the staging.
-- Walks longer than a round: keep the places close, or set `walkTo(target, { speed })` from the `findPath` length so everyone arrives in time.
+- Walks longer than a round: keep the places close, or give every walk `walkTo(target, { duration })` so everyone arrives in time.
 - Long labels on people in a crowd: they collide. Use one to three characters and explain them in a caption.
 - A computed caption held for a fixed time: compute `hold` from its length (1 + characters / 15, at least 2).
 - Too many people for the frame, or a time scale so fast that people overlap at a door. Shorten the window, slow the film, or cap the run to what fits, and say so in the rule.

@@ -12,7 +12,7 @@
  * The parts, in order: the model (plain code, seeded), the runs (which week to show, chosen
  * by a rule, and the averages over many weeks), and the staging.
  */
-import { createRng, findPath, scene } from 'simutown';
+import { createRng, scene } from 'simutown';
 import type { ActorHandle } from 'simutown';
 import { willowSquare } from 'simutown/towns';
 
@@ -104,7 +104,7 @@ export function typicalSeed(p: Omit<Params, 'seed'>, seeds = 200): number {
 
 /** One visit lasts this many seconds of film: a walk, then a moment when the cold passes. */
 const ROUND = 2;
-/** Everyone has arrived this many seconds into a visit. */
+/** Everyone has arrived this many seconds into a visit: each walk takes this long, a time-lapse for the long ones. */
 const ARRIVE = 1.6;
 
 /** Each place is a patch of walkable street; a person stands on one tile of it. */
@@ -153,30 +153,6 @@ export function tiles(w: Week): number[][] {
 const tileOf = (w: Week, slots: number[][], r: number, i: number): [number, number] =>
   PLACES[w.visits[r]![i]!]!.tiles[slots[r]![i]!]!;
 
-/** Walking speed that covers a path in `seconds`, at least the usual one: a time-lapse. */
-const speedFor = (from: [number, number], to: [number, number], seconds: number) => {
-  const path = findPath(willowSquare, { tx: from[0], ty: from[1] }, { tx: to[0], ty: to[1] });
-  return Math.max(2.5, ((path?.length ?? 2) - 1) / seconds);
-};
-
-/**
- * The most the film falls behind the model: how late anyone arrives at a visit, given the
- * speeds above. Zero unless a path is so short that the usual speed is already slow enough.
- */
-export function lag(w: Week): number {
-  const slots = tiles(w);
-  let worst = 0;
-  for (let r = 1; r < w.visits.length; r++) {
-    for (let i = 0; i < CAST.length; i++) {
-      const from = tileOf(w, slots, r - 1, i);
-      const to = tileOf(w, slots, r, i);
-      const path = findPath(willowSquare, { tx: from[0], ty: from[1] }, { tx: to[0], ty: to[1] });
-      worst = Math.max(worst, ((path?.length ?? 2) - 1) / speedFor(from, to, ARRIVE) - ARRIVE);
-    }
-  }
-  return worst;
-}
-
 export default scene({ title: 'A cold in Willow Square', town: willowSquare, timeOfDay: 11 }, (s) => {
   const waitUntil = (t0: number, t: number) => {
     if (t0 + t > s.now) s.wait(t0 + t - s.now);
@@ -214,7 +190,7 @@ export default scene({ title: 'A cold in Willow Square', town: willowSquare, tim
             waitUntil(t0, start);
             const from = tileOf(week, slots, r - 1, i);
             const to = tileOf(week, slots, r, i);
-            if (from[0] !== to[0] || from[1] !== to[1]) a.walkTo(to, { speed: speedFor(from, to, ARRIVE) });
+            if (from[0] !== to[0] || from[1] !== to[1]) a.walkTo(to, { duration: ARRIVE });
           }
           if (week.caught[i] === r) {
             // the cold passes from someone at this place who had it before this visit

@@ -24,8 +24,8 @@ import { stallArt } from '../street/props-art';
 import { beachTowelArt, beachUmbrellaArt, deckChairArt, sandcastleArt, seashellsArt, starfishArt } from './beach-art';
 import { fishingBoatArt, fishingBoatGlowArt, rowboatArt, rowboatBeachedArt, sailboatArt } from './boats-art';
 import { quayWall, seaLooks, seaSwell, surf, wetSandLooks } from './ground';
-import { fishTrayArt, harborFlagArt, lighthouseArt, lighthouseGlowArt } from './landmark-art';
-import { bollardArt, buoyArt, fishCrateArt, gullPostArt, gullPostTurnArt, lifeRingArt, lobsterPotArt, netRackArt, pierPostArt } from './quay-art';
+import { fishTrayArt, harborFlagArt, lighthouseArt, lighthouseDoorArt, lighthouseGlowArt } from './landmark-art';
+import { anchorArt, bollardArt, buoyArt, fishCrateArt, gullPostArt, gullPostTurnArt, lifeRingArt, netRackArt, pierPostArt } from './quay-art';
 
 /** The rows of a text grid, trimmed, without the blank lines around it. */
 function rowsOf(art: string): string[] {
@@ -56,6 +56,18 @@ function withRows(base: Sprite, y0: number, patch: Sprite): Sprite {
   return { ...base, px };
 }
 
+/** `base` with `patch` drawn over it, its top-left corner at (x0, y0). Clear pixels of the patch leave the base as it is. */
+function inset(base: Sprite, x0: number, y0: number, patch: Sprite): Sprite {
+  const px = new Uint8Array(base.px);
+  for (let y = 0; y < patch.h; y++) {
+    for (let x = 0; x < patch.w; x++) {
+      const p = patch.px[y * patch.w + x]!;
+      if (p !== 0) px[(y0 + y) * base.w + x0 + x] = p;
+    }
+  }
+  return { ...base, px };
+}
+
 /** A single-tile solid prop. */
 function small(id: string, s: Sprite, extra: Partial<PropDef> = {}): PropDef {
   return { id, sprite: s, footprint: { w: 1, h: 1 }, ...extra };
@@ -79,6 +91,11 @@ const flag = harborFlagArt.map(standing);
 const umbrella = standing(beachUmbrellaArt);
 
 // The fish stall is the market stall with a blue awning and a tray of fish on its counter.
+// The lighthouse with its door set in the middle tile, standing on the stone foot (6 rows).
+const lighthouse = standing(lighthouseArt);
+const lighthouseDoor = sprite(lighthouseDoorArt);
+const lighthouseWithDoor = inset(lighthouse, 16, lighthouse.h - 6 - lighthouseDoor.h, lighthouseDoor);
+
 const fishStall = withRows(recolor(stallArt, { 'brick.1': 'sky.1', 'brick.0': 'sky.0' }), 33, sprite(fishTrayArt));
 
 /** A beach umbrella: no footprint, so people walk and sit under it. Its pole is the middle of its two tiles. */
@@ -104,10 +121,10 @@ function buoyProp(id: string, paint?: Paint): PropDef {
  * Afloat (place them on `sea` or `water` tiles): `rowboat` (two seats, `stern` and `bow`;
  * moor it beside a pier so a sitter has a tile to walk from), `sailboat` and `sailboat-red`,
  * `fishing-boat`, `buoy` and `buoy-yellow`, and the posts `pier-post` and `gull-post`.
- * On the quay: `bollard`, `fish-crate`, `lobster-pot`, `net-rack`, `life-ring`, `harbor-flag`,
+ * On the quay: `bollard`, `fish-crate`, `ship-anchor`, `net-rack`, `life-ring`, `harbor-flag`,
  * `fish-stall` (places `front` and `vendor`, like the market stall) and the `lighthouse`,
  * which lights its lantern at dusk. On the beach: `beach-umbrella` in four colours,
- * `deck-chair` (a seat), `beach-towel`, `sandcastle`, `seashells`, `starfish` and
+ * `deck-chair` (two tiles wide, a seat), `beach-towel`, `sandcastle`, `seashells`, `starfish` and
  * `rowboat-beached`.
  */
 export const harborProps: Record<string, PropDef> = {
@@ -137,7 +154,7 @@ export const harborProps: Record<string, PropDef> = {
   'gull-post': small('gull-post', gull, { anim: { frames: [gull, gull, gull, gullTurned], fps: 1 } }),
   bollard: small('bollard', standing(bollardArt)),
   'fish-crate': small('fish-crate', standing(fishCrateArt)),
-  'lobster-pot': small('lobster-pot', standing(lobsterPotArt)),
+  'ship-anchor': small('ship-anchor', standing(anchorArt)),
   'net-rack': { id: 'net-rack', sprite: standing(netRackArt), footprint: { w: 2, h: 1 } },
   'life-ring': small('life-ring', standing(lifeRingArt), { places: { front: { dx: 0, dy: 1 } } }),
   'harbor-flag': small('harbor-flag', flag[0]!, { anim: { frames: [flag[0]!, flag[1]!, flag[0]!, flag[2]!], fps: 2 } }),
@@ -147,25 +164,30 @@ export const harborProps: Record<string, PropDef> = {
     footprint: { w: 3, h: 1 },
     places: { front: { dx: 1, dy: 1 }, vendor: { dx: 1, dy: -1 } },
   },
-  // The landmark. The lantern is 87 pixels up, so its wide light reaches the ground weakly:
+  // The landmark, 7 tiles tall. The lantern is 95 pixels up, so its wide light reaches the ground weakly:
   // a broad, soft pool over the mole and the water at its foot.
   lighthouse: {
     id: 'lighthouse',
-    sprite: standing(lighthouseArt),
+    sprite: lighthouseWithDoor,
     emissive: standing(lighthouseGlowArt),
     footprint: { w: 3, h: 2 },
-    lights: [{ dx: 24, dy: -87, radius: 96, slot: 'ochre.2' }],
+    lights: [{ dx: 24, dy: -95, radius: 96, slot: 'ochre.2' }],
     places: { front: { dx: 1, dy: 1 } },
   },
   'beach-umbrella': umbrellaProp('beach-umbrella'),
   'beach-umbrella-blue': umbrellaProp('beach-umbrella-blue', BLUE),
   'beach-umbrella-yellow': umbrellaProp('beach-umbrella-yellow', YELLOW),
   'beach-umbrella-teal': umbrellaProp('beach-umbrella-teal', TEAL),
-  // The sitter's feet land a pixel in front of the base line, so they are drawn over the sling.
-  'deck-chair': small('deck-chair', standing(deckChairArt), {
+  // Two tiles wide, with the chair in the middle of them. The sitter's feet land a pixel in
+  // front of the base line, so they are drawn over the sling and the frame shows round them.
+  'deck-chair': {
+    id: 'deck-chair',
+    sprite: standing(deckChairArt),
+    footprint: { w: 2, h: 1 },
     places: { front: { dx: 0, dy: 1 } },
-    seats: { seat: { x: 8, y: 1, dir: 'down' } },
-  }),
+    seats: { seat: { x: 16, y: 1, dir: 'down' } },
+    castHeight: 10,
+  },
   'beach-towel': { id: 'beach-towel', sprite: standing(beachTowelArt), flat: true },
   sandcastle: small('sandcastle', standing(sandcastleArt), { castHeight: 8 }),
   seashells: { id: 'seashells', sprite: standing(seashellsArt), flat: true },

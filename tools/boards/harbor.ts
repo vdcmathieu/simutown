@@ -18,11 +18,11 @@ const boards: Board[] = [
       // behind the fish stall and in front of it
       { character: 'bo', at: [16, 4] },
       { character: 'ana', at: [16, 6], dir: 'up' },
-      // on the pier, beside the moored boat, and sitting in it
-      { character: 'otto', at: [9, 11], dir: 'right' },
+      // walking along the quay behind the net rack, and sitting in the moored boat
+      { character: 'otto', at: [7.5, 6], dir: 'right' },
       { character: 'kofi', at: onSeat(10, 11, 21, -9), pose: 'sit' },
       // on a deck chair under an umbrella, and beside the sandcastle
-      { character: 'mira', at: onSeat(23, 10, 8, 1), pose: 'sit' },
+      { character: 'mira', at: onSeat(23, 10, 16, 1), pose: 'sit' },
       { character: 'lin', at: [22, 14], dir: 'left' },
     ],
   },

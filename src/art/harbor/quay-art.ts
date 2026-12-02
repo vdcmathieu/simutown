@@ -101,56 +101,56 @@ export const gullPostTurnArt = `
   ....00000000....
 `;
 
-/** An open crate with two silver fish lying head to tail. */
+/** A crate of the morning's catch, at the built-in crate's proportions: a silver fish lying across the open top, head to the left. */
 export const fishCrateArt = `
   ................
+  ................
   ..000000000000..
-  .0wwwwwwwwwwwv0.
-  .0wf5ffffff5fv0.
-  .0wffyyyyyffyv0.
-  .0wfz0zzzzzyyv0.
-  .0wffzzzzzffyv0.
-  .0wf5fffffff5v0.
-  .0wffff5fffffv0.
-  .0wwwwwwwwwwwv0.
-  .0vvvvvvvvvvvu0.
+  .0wwwwwwwwwwvv0.
+  .0wu5544uuu3uv0.
+  .0w504444343uv0.
+  .0wu3333uuu3uv0.
   .0uuuuuuuuuuuu0.
-  .0vvvvvvvvvvvu0.
-  .0vvvvvvvvvvvu0.
+  .0wwvvvvvvvvuu0.
+  .0wwvvvvvvvvuu0.
+  .0wwuuuuuuuuuu0.
+  .0wwvvvvvvvvuu0.
+  .0wwvvvvvvvvuu0.
+  .0wwvvvvvvvvuu0.
   .0uuuuuuuuuuuu0.
   ..000000000000..
 `;
 
-/** A lobster pot: a slatted cage with a round top and a rope ring round its mouth. */
-export const lobsterPotArt = `
-  ................
-  ................
-  ................
-  .....000000.....
-  ...00wwwwww00...
-  ..0wwwuquqwwv0..
-  .0wuuwquuuwuuv0.
-  0wuquwuquqwquqv0
-  0wuuqwuuquwuquv0
-  0wuquwuquqwquqv0
-  0wquuwquuuwuuuv0
-  0wuquwuquqwquqv0
-  0wuuqwuuquwuquv0
-  0wwwwwwwwwwwwwv0
-  0vvvvvvvvvvvvuu0
-  .00000000000000.
+/** An old iron anchor stood on its crown as the quay's ornament: a ring, a stock, a shank and two arms with pointed flukes. */
+export const anchorArt = `
+  ......00000.....
+  .....0332210....
+  .....0320210....
+  .....0322110....
+  ..0000032100000.
+  ..0333332222110.
+  ..0000032100000.
+  ......03210.....
+  ......03210.....
+  ......03210.....
+  ......03210.....
+  ......03210.....
+  ..00..03210..00.
+  .0330.03210.0210
+  .033200321002210
+  .003322222221100
+  ...00322222100..
+  .....0032100....
+  .......000......
 `;
 
-/** A red buoy with a white band and a ball on a short staff. The last row is spare, for the bob. */
+/** A red conical buoy with a white band: wide at the waterline, narrowing to a point. The last row is spare, for the bob. */
 export const buoyArt = `
   ................
-  ......0000......
+  .......00.......
+  ......0zy0......
   .....0zyyx0.....
-  .....0yyyx0.....
-  ......0000......
-  ......0320......
-  ......0320......
-  ....00000000....
+  ....0zyyyyx0....
   ...0zyyyyyyx0...
   ..0zyyyyyyyyx0..
   ..0yyyyyyyyyx0..
@@ -199,7 +199,7 @@ export const lifeRingArt = `
   ....00000000....
 `;
 
-/** A teal net hung to dry on a rail between two posts, with three red floats along its foot. */
+/** A teal net hung to dry on a rail between two posts: a loose diamond mesh that sags in the middle, with three red floats along its foot. */
 export const netRackArt = `
   ..0000....................0000..
   .0wwvu0..................0wwvu0.
@@ -207,23 +207,23 @@ export const netRackArt = `
   .0wvvuwwwwwwwwwwwwwwwwwwwwwvvu0.
   .0wvvuvvvvvvvvvvvvvvvvvvvvwvvu0.
   .0wvvu00000000000000000000wvvu0.
-  .0wvvu06777677767776777670wvvu0.
-  .0wvvu07676767676767676760wvvu0.
-  .0wvvu07767776777677767770wvvu0.
-  .0wvvu07676767676767676760wvvu0.
-  .0wvvu06777677767776777670wvvu0.
-  .0wvvu07676767676767676760wvvu0.
-  .0wvvu07767776777677767770wvvu0.
-  .0wvvu07676767676767676760wvvu0.
-  .0wvvu06777677767776777670wvvu0.
-  .0wvvu07676767676767676760wvvu0.
-  .0wvvu07767776777677767770wvvu0.
-  .0wvvu07676767676767676760wvvu0.
-  .0wvvu06777677767776777670wvvu0.
-  .0wvvu07676767676767676760wvvu0.
-  .0wvvu000yy0000yy0000yy000wvvu0.
-  .0wvvu0.0yx0..0yx0..0yx0.0wvvu0.
-  .0wvvu0..00....00....00..0wvvu0.
+  .0wvvu06777776777776777770wvvu0.
+  .0wvvu07677767677767677760wvvu0.
+  .0wvvu07767677767677767670wvvu0.
+  .0wvvu07776777776777776770wvvu0.
+  .0wvvu07767677767677767670wvvu0.
+  .0wvvu07677767677767677760wvvu0.
+  .0wvvu06777776777776777770wvvu0.
+  .0wvvu07677767677767677760wvvu0.
+  .0wvvu07767677767677767670wvvu0.
+  .0wvvu00776777776777776700wvvu0.
+  .0wvvu0.0676777676777670.0wvvu0.
+  .0wvvu0..0yy67677767yy0..0wvvu0.
+  .0wvvu0..0yx067yy770yx0..0wvvu0.
+  .0wvvu0...00.00yx00.00...0wvvu0.
+  .0wvvu0........00........0wvvu0.
+  .0wvvu0..................0wvvu0.
+  .0wvvu0..................0wvvu0.
   .0wvvu0..................0wvvu0.
   .0wvvu0..................0wvvu0.
   ..0000....................0000..

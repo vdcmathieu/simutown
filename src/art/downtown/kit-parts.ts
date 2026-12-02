@@ -2,7 +2,7 @@
  * The pieces an office is painted from: wall materials, a band of glass, glass doors and a
  * seeded hash. `makeOffice` in kit.ts puts them together.
  */
-import type { Slot } from '../../core/palette';
+import { type Slot, slotIndex } from '../../core/palette';
 import { type Canvas, glazed, type Part, rect } from '../buildings/canvas';
 
 /** The wall materials of an office: concrete, cream or pale yellow plaster, brick, teal sheet metal, pale blue panels. */
@@ -37,18 +37,42 @@ export function hash(a: number, b: number, seed: number): number {
   return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 }
 
-/** A patch of wall face: the base tone, with seams or a few bricks where the material has them. */
-export function wallFace(c: Canvas, wall: Wall, x: number, y: number, w: number, h: number, seed = 0): void {
+/** A patch of wall face: the base tone, with upright seams on sheet metal. Bricks come last, with `brickMarks`. */
+export function wallFace(c: Canvas, wall: Wall, x: number, y: number, w: number, h: number): void {
   rect(c, wall.base, x, y, w, h);
   if (wall.joints === 'seams') {
     for (let sx = x + 7; sx < x + w - 1; sx += 8) rect(c, wall.shade, sx, y, 1, h);
-  } else if (wall.joints === 'bricks') {
-    // a few bricks, far apart, on 4-pixel courses
-    for (let by = y + 1; by + 2 < y + h; by += 4) {
-      for (let bx = x + 1; bx + 5 < x + w; bx += 5) {
-        if (hash(bx, by, seed) < 0.16) rect(c, wall.shade, bx, by, 4, 2);
-      }
+  }
+}
+
+/**
+ * A few whole bricks on a finished brick wall, inside the box (x, y, w, h): each 4 x 2, on
+ * 4-pixel courses, at least 2 pixels clear of every window, door, sill and edge, and far
+ * from the other bricks. Call it once the openings are painted. At most `count` bricks.
+ */
+export function brickMarks(c: Canvas, wall: Wall, x: number, y: number, w: number, h: number, seed: number, count = 9): void {
+  const base = slotIndex(wall.base);
+  const free = (bx: number, by: number): boolean => {
+    for (let py = by - 2; py < by + 4; py++) for (let px = bx - 2; px < bx + 6; px++) if (c.px[py * c.w + px] !== base) return false;
+    return true;
+  };
+  const spots: { bx: number; by: number; rank: number }[] = [];
+  for (let by = y + 2; by + 4 <= y + h; by += 4) {
+    // odd courses are shifted half a brick, as in a real bond
+    for (let bx = x + 2 + ((by - y) % 8 < 4 ? 0 : 2); bx + 6 <= x + w; bx++) {
+      if (free(bx, by)) spots.push({ bx, by, rank: hash(bx, by, seed) });
     }
+  }
+  spots.sort((a, b) => a.rank - b.rank);
+  const kept: { bx: number; by: number }[] = [];
+  for (const s of spots) {
+    if (kept.length >= count) break;
+    // never two close together on a course, nor one above the other
+    const dx = (k: { bx: number }): number => Math.abs(k.bx - s.bx);
+    const dy = (k: { by: number }): number => Math.abs(k.by - s.by);
+    if (kept.some((k) => (dx(k) < 20 && dy(k) < 8) || (dx(k) < 12 && dy(k) < 20))) continue;
+    kept.push(s);
+    rect(c, wall.shade, s.bx, s.by, 4, 2);
   }
 }
 

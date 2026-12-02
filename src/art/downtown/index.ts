@@ -141,7 +141,7 @@ export const downtownProps: Record<string, PropDef> = {
   }),
   'street-light': small('street-light', streetLightArt, {
     emissive: streetLightGlowArt,
-    lights: [{ dx: 3, dy: -34, radius: 40, slot: 'ochre.2' }, { dx: 12, dy: -34, radius: 40, slot: 'ochre.2' }],
+    lights: [{ dx: 3, dy: -35, radius: 40, slot: 'ochre.2' }, { dx: 12, dy: -35, radius: 40, slot: 'ochre.2' }],
   }),
   'recycling-bins': small('recycling-bins', recyclingBinsArt),
   'fire-hydrant': small('fire-hydrant', fireHydrantArt),

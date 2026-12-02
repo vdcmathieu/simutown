@@ -13,7 +13,7 @@ import { TILE, type LightDef, type PropDef } from '../../core/types';
 import { done, INK, Layers, rect } from '../buildings/canvas';
 import { door, type Paint } from '../buildings/doors';
 import { type AwningColor, awning, AWNING_H, awningWidth } from '../buildings/extras';
-import { glassBand, glassDoor, glassDoubleDoor, hash, type Pane, type Wall, type WallKind, wallFace, WALLS } from './kit-parts';
+import { brickMarks, glassBand, glassDoor, glassDoubleDoor, hash, type Pane, type WallKind, wallFace, WALLS } from './kit-parts';
 import { SIGNS } from './rooftop-art';
 
 /** A run of floors of one width, with the roof that closes it. */
@@ -36,6 +36,11 @@ export interface Tier {
   band?: boolean;
   /** Rows of roof top that show, 6 to 10. Default 8. */
   roof?: number;
+  /**
+   * The panes lit at dusk, as [floor, pane] with floor 0 at the top and pane 0 on the left.
+   * Without it the seed picks about a third of them.
+   */
+  lit?: [number, number][];
   /** What stands on this tier's roof: a sprite, its left edge from the building's left edge, its glow. */
   things?: { art: Sprite; at: number; glow?: Sprite }[];
 }
@@ -108,7 +113,7 @@ export function makeOffice(spec: OfficeSpec): PropDef {
   // --- the ground floor and the first tier share one face ---
   const gt = y(GROUND); // top row of the ground floor
   rect(c, INK, 0, gt, W, GROUND + 1);
-  wallFace(c, wall, 1, gt, W - 2, GROUND - 4, seed);
+  wallFace(c, wall, 1, gt, W - 2, GROUND - 4);
   rect(c, wall.shade, W - 3, gt, 2, GROUND - 4);
   rect(c, wall.shade, 1, gt, W - 2, 1);
   rect(c, 'steel.4', 1, gt + 28, W - 2, 1);
@@ -138,7 +143,7 @@ export function makeOffice(spec: OfficeSpec): PropDef {
     rect(c, wall.deep, xa, rtop + roof + 2, w, 1);
     // the facade
     const fh = HEAD + t.floors * floorH;
-    wallFace(c, wall, xa, ftop, w, fh, seed + k);
+    wallFace(c, wall, xa, ftop, w, fh);
     if (t.band) {
       rect(c, spec.accent[0], xa, ftop, w, HEAD - 1);
       rect(c, spec.accent[1], xa, ftop + HEAD - 1, w, 1);
@@ -154,9 +159,11 @@ export function makeOffice(spec: OfficeSpec): PropDef {
       rows.push(row);
     }
     rect(c, wall.shade, xa + w - 2, ftop + (t.band ? HEAD : 0), 2, fh - (t.band ? HEAD : 0));
-    // about a third of the windows are lit, with no run of three along a floor or up a column
+    // the lit windows: the spec's own picks, or about a third of them, with no run of three
+    // along a floor or up a column
     const on: boolean[][] = [];
-    rows.forEach((row, f) => {
+    for (const [f, i] of t.lit ?? []) lit.push(rows[f]?.[i] ?? fail(`tier ${k}: no pane ${i} on floor ${f}.`));
+    (t.lit ? [] : rows).forEach((row, f) => {
       on.push(row.map((_, i) => hash(i, f, seed * 31 + k) < 0.36 && !(on[f - 1]?.[i] && on[f - 2]?.[i])));
       on[f]!.forEach((v, i) => {
         if (v && on[f]![i - 1] && on[f]![i - 2]) on[f]![i] = false;
@@ -203,6 +210,12 @@ export function makeOffice(spec: OfficeSpec): PropDef {
     l.put(awning(spec.canopy, aw), Math.floor((W - aw) / 2), gt + 7 - AWNING_H);
   }
   if (spec.sign) l.put(SIGNS[spec.sign.shape], spec.sign.at, gt - 2);
+  // bricks last, so that none is cut by a window: on the facade of the first tier and the ground floor
+  if (wall.joints === 'bricks') {
+    const first = laid[0];
+    const ftop = first ? y(first.base + HEAD + first.t.floors * first.floorH - 1) : gt;
+    brickMarks(c, wall, 1, ftop, W - 2, gt + 28 - ftop, seed);
+  }
 
   // --- the glow: lit panes turn to lamplight, wherever nothing was pasted over the glass ---
   const warm = new Map([[slotIndex('sky.0'), slotIndex('ochre.2')], [slotIndex('sky.1'), slotIndex('ochre.2')], [slotIndex('sky.2'), slotIndex('ochre.3')]]);

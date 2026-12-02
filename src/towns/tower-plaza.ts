@@ -4,7 +4,8 @@
  * The offices stand along the top and step down from west to east: the glass tower (columns
  * 0-4, its base on row 9), the stepped tower (5-8, row 8), the concrete office block (10-15,
  * row 7), then the bank (17-22) and the studio (23-26) on row 6, with a billboard beside
- * them and trees on the lawn behind. In front of them lies the paved plaza (rows 7-11): the
+ * them and trees on the lawn behind, well clear of the roofs. The bank, the studio and the
+ * canteen are two tiles deep, the others three: the row behind each is free to walk. In front of them lies the paved plaza (rows 7-11): the
  * bus shelter and its sign before the stepped tower, the water wall before the office block,
  * the coffee cart, the sculpture and a bench before the bank, and the canteen in the east
  * (columns 25-29, row 10).
@@ -63,8 +64,9 @@ const PROPS: PropSpec[] = [
   { kind: 'billboard', at: [27, 6] },
   // the lawn behind the low offices
   { kind: 'tree', at: [16, 3] },
-  { kind: 'oak', at: [21, 2] },
-  { kind: 'tree', at: [26, 2] },
+  { kind: 'tree', at: [20, 1] },
+  { kind: 'tree', at: [25, 1] },
+  { kind: 'oak', at: [28, 2] },
   { kind: 'bush', at: [9, 7] },
   { kind: 'bush', at: [16, 6] },
   // the plaza

@@ -1,5 +1,5 @@
 /**
- * What stands on a flat roof: an antenna, a vent, a water tank, a stair hut, a dish, a
+ * What stands on a flat roof: an antenna, a vent, a water tank, a stair hut, a
  * skylight. Each is a small outlined sprite that `makeOffice` stands on a roof band, and
  * shape signs for a fascia. Glow grids hold only the pixels that light up at dusk.
  */
@@ -86,21 +86,6 @@ export const stairHutArt: Sprite = sprite(`
   .0442112444430
   .0442112444430
   .000000000000.
-`);
-
-/** A satellite dish on a stub, tilted to the upper left. 10 x 11. */
-export const dishArt: Sprite = sprite(`
-  ..0000....
-  .055540...
-  05544430..
-  05444330..
-  05443320..
-  .0433200..
-  ..00020...
-  ....0320..
-  ....0320..
-  ...033220.
-  ...000000.
 `);
 
 /** A skylight: a low glazed box. 16 x 7. */

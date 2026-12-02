@@ -1,5 +1,5 @@
 /**
- * Boards for the downtown pack: Tower Plaza with six townsfolk where they give scale and
+ * Boards for the downtown pack: Tower Plaza with seven townsfolk where they give scale and
  * test depth, at noon and after dusk; and a side street with what the plaza has no room for.
  */
 import { towerPlaza } from '../../src/towns/tower-plaza';
@@ -54,6 +54,8 @@ const boards: Board[] = [
       // waiting in the bus shelter, and on the plaza bench
       { character: 'pia', at: onSeat(5, 11, 24, 2), pose: 'sit' },
       { character: 'kofi', at: onSeat(22, 9, 8, 2), pose: 'sit' },
+      // on the free row behind the office block, half out at its east end: the block hides the rest
+      { character: 'lin', at: [15.6, 4], dir: 'right' },
     ],
   },
   {
@@ -64,6 +66,9 @@ const boards: Board[] = [
     actors: [
       { character: 'lin', at: [4, 6] },
       { character: 'otto', at: [12, 6], dir: 'left' },
+      // on the free rows behind the brick office and the canteen, half out at one end
+      { character: 'ana', at: [1.5, 2], dir: 'left' },
+      { character: 'mira', at: [12.6, 3], dir: 'right' },
     ],
   },
 ];

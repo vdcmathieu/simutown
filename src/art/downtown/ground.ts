@@ -10,19 +10,17 @@ import { ground } from '../terrain/ground';
 type Fringe = NonNullable<TerrainDef['fringe']>;
 
 // ---------------------------------------------------------------------------------------
-// Pavement: big square slabs, one to a tile, steel.4 with steel.3 joints along the right
-// and the bottom. Half the tiles are whole slabs; the others are cut in two, across or
-// down, or carry the one glint, so a plaza never falls into a strict grid.
+// Pavement: long slabs in a running bond, steel.4 with steel.3 joints. Two courses cross
+// every tile, on rows 7 and 15, so they run on from tile to tile; each look cuts its two
+// courses at columns of its own, and no joint ever follows the edge of a tile.
 // ---------------------------------------------------------------------------------------
 
-/** A pavement tile: a slab with its two joints, and an extra joint down column `cut` or along row `course`. */
-function slab(cut = -1, course = -1): string {
-  return Array.from({ length: TILE }, (_, y) =>
-    Array.from({ length: TILE }, (_, x) => (x === TILE - 1 || y === TILE - 1 || x === cut || y === course ? '3' : '4')).join(''),
-  ).join('\n');
+/** A pavement tile: two courses of slabs, the upper one cut at column `upper`, the lower one at `lower`. */
+function slab(upper: number, lower: number): Sprite {
+  const joint = (x: number, y: number): boolean => y % 8 === 7 || x === (y < 8 ? upper : lower);
+  return sprite(Array.from({ length: TILE }, (_, y) => Array.from({ length: TILE }, (_, x) => (joint(x, y) ? '3' : '4')).join('')).join('\n'));
 }
 
-const whole = sprite(slab());
 const glint = sprite(`
   55
   5.
@@ -35,8 +33,8 @@ function marked(s: Sprite, mark: Sprite, x: number, y: number): Sprite {
   return { ...s, px };
 }
 
-/** The looks of a pavement tile; the whole slab is listed three times, so it is the common one. */
-export const pavementLooks: Sprite[] = [whole, sprite(slab(7)), whole, marked(whole, glint, 2, 2), sprite(slab(-1, 7)), whole];
+/** The four looks of a pavement tile: their joints share no column, and one slab carries the glint. */
+export const pavementLooks: Sprite[] = [slab(3, 11), slab(9, 1), slab(13, 6), marked(slab(5, 14), glint, 8, 2)];
 
 // ---------------------------------------------------------------------------------------
 // The kerb: pavement stands a step above the road. On the tiles around it, it draws a

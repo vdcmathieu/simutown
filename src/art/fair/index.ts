@@ -13,12 +13,18 @@
  * on them) and, like a lawn with a cut edge, `cobble`, `road`, `dirt`, `soil` and `plank`.
  * Keep a tile of grass between it and `tall-grass`, `water`, `basin` and `sand`.
  */
+import type { Slot } from '../../core/palette';
 import { recolor } from '../../core/sprite';
 import type { PropDef, TerrainDef } from '../../core/types';
+import { streetProps } from '../street';
 import { straightEdge } from '../terrain/edges';
 import { balloonFrames, kiteFrames } from './air-art';
+import { carouselFrames, carouselGlow } from './carousel-art';
 import { bunting, lanternGlow, lanternString, poleLeft, poleRight } from './festoon-art';
+import { foodCart, stall } from './market-art';
 import { blanket, picnicTable } from './picnic-art';
+import { bandstand, maypole, statue } from './green-art';
+import { cheeseGoods, clothGoods, flowerGoods, toyGoods } from './goods-art';
 import { stripedLawnTiles } from './ground-art';
 import { sandpit, seesaw, slide, swingSet } from './playground-art';
 
@@ -42,6 +48,18 @@ const redBlanket = blanket();
 /** A picnic blanket: flat, two tiles wide, with a place to sit at each end. */
 function picnicBlanket(id: string, s = redBlanket): PropDef {
   return { id, sprite: s, flat: true, places: { left: { dx: 0, dy: 0 }, right: { dx: 1, dy: 0 } } };
+}
+
+/** A market stall with the built-in stall's places: `front` for the customer, `vendor` behind the counter. */
+function marketStall(id: string, sprite: PropDef['sprite']): PropDef {
+  return { id, sprite, footprint: { w: 3, h: 1 }, places: { front: { dx: 1, dy: 1 }, vendor: { dx: 1, dy: -1 } } };
+}
+
+const bench = streetProps.bench!;
+
+/** The built-in bench under a coat of paint: the same seats and places. */
+function paintedBench(id: string, light: Slot, base: Slot, shade: Slot): PropDef {
+  return { ...bench, id, sprite: recolor(bench.sprite, { 'wood.2': light, 'wood.1': base, 'wood.0': shade }) };
 }
 
 /** The fair's grounds. */
@@ -128,4 +146,52 @@ export const fairProps: Record<string, PropDef> = {
       { dx: 24, dy: -32, radius: 22, slot: 'ochre.2', flicker: 0.1 },
     ],
   },
+  carousel: {
+    id: 'carousel',
+    sprite: carouselFrames[0]!,
+    anim: { frames: carouselFrames, fps: 3 },
+    emissive: carouselGlow,
+    footprint: { w: 3, h: 2 },
+    castHeight: 40,
+    lights: [
+      { dx: 10, dy: -36, radius: 26, slot: 'ochre.2', flicker: 0.1 },
+      { dx: 38, dy: -36, radius: 26, slot: 'ochre.2', flicker: 0.1 },
+    ],
+    places: { front: { dx: 1, dy: 1 }, left: { dx: -1, dy: 0 }, right: { dx: 3, dy: 0 } },
+  },
+  // Players stand on the row behind the deck and show under the roof, as a vendor does in a stall.
+  bandstand: {
+    id: 'bandstand',
+    sprite: bandstand(),
+    footprint: { w: 3, h: 1 },
+    places: {
+      front: { dx: 1, dy: 1 },
+      stage: { dx: 1, dy: -1 },
+      'stage-left': { dx: 0, dy: -1 },
+      'stage-right': { dx: 2, dy: -1 },
+    },
+  },
+  // Dancers stand at the ends, where the outer ribbons come down to hand height.
+  maypole: {
+    id: 'maypole',
+    sprite: maypole(),
+    footprint: { w: 3, h: 1 },
+    castHeight: 30,
+    places: { left: { dx: -1, dy: 0 }, right: { dx: 3, dy: 0 }, front: { dx: 1, dy: 1 } },
+  },
+  statue: { id: 'statue', sprite: statue, footprint: { w: 1, h: 1 }, places: { front: { dx: 0, dy: 1 } } },
+  'stall-flowers': marketStall('stall-flowers', stall('rose.1', 'rose.0', flowerGoods)),
+  'stall-cheese': marketStall('stall-cheese', stall('ochre.2', 'ochre.1', cheeseGoods)),
+  'stall-cloth': marketStall('stall-cloth', stall('plum.1', 'plum.0', clothGoods)),
+  'stall-toys': marketStall('stall-toys', stall('sky.1', 'sky.0', toyGoods)),
+  'food-cart': {
+    id: 'food-cart',
+    sprite: foodCart(),
+    footprint: { w: 2, h: 1 },
+    castHeight: 22,
+    places: { front: { dx: 0, dy: 1 }, vendor: { dx: 0, dy: -1 } },
+  },
+  'bench-red': paintedBench('bench-red', 'brick.2', 'brick.1', 'brick.0'),
+  'bench-teal': paintedBench('bench-teal', 'teal.1', 'teal.1', 'teal.0'),
+  'bench-white': paintedBench('bench-white', 'steel.5', 'steel.4', 'steel.3'),
 };

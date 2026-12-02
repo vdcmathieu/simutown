@@ -6,6 +6,7 @@
  * it shows from across the room: width, storeys, roof form and colour, wall, where the
  * door sits, and one feature that names the place (a sign, an awning, a turret).
  */
+import { morePresetSpecs } from './presets-more';
 import type { BuildingSpec } from './spec';
 
 /** The spec of every built-in building, in the order of the contact sheet. */
@@ -159,4 +160,7 @@ export const presetSpecs: BuildingSpec[] = [
     sign: { icon: 'letter', at: 1 },
     chimney: 3,
   },
+
+  // --- the farm, the harbour, more of the street, and the winter village (presets-more.ts) ---
+  ...morePresetSpecs,
 ];

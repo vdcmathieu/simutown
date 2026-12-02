@@ -70,6 +70,7 @@ The second column is the slot's letter in a sprite grid (`LEGEND` in `src/core/s
   A whole sprite rarely needs more than four ramps plus ink.
 - **White is rare.** `steel.5` is the one pure white, for highlights of a few pixels, clothing and white hair; it is never a wall.
   `cream.2` and `ochre.3` are the two warm near-whites, and they are the wall colours. `ochre.3` is also the core of a lit window.
+  Winter is the one exception: the `snow` ground, the snow on a roof and the caps on snowy props are `steel.5`, shaded with `steel.4`.
 - **No hex colours in art, ever.** If a colour is missing, say so in your report; do not invent one.
 
 ## View and scale
@@ -170,6 +171,40 @@ A fringe exists only where the table says yes; any other pair meets in a hard, u
 - **A deck starts one tile inland.** A boardwalk or bridge of `plank` that reaches over water starts one tile inland on each bank, so the bank runs under it.
 - New terrain must say which row of this table it joins, and bring the fringe for it.
 
+### Grounds of the packs
+
+The expansion packs (`src/art/<pack>/`) add eighteen grounds.
+Each joins the order above at its own priority; its pack's `index.ts` describes its edge.
+
+| Priority | Ground | Pack | May touch |
+|---|---|---|---|
+| 0.5 | `straw-yard`, earth with straw trodden in | farm | grass kinds, `dirt` (no seam), `soil`, `furrows`, `wheat`, `sand`, `plank`; `cobble` and `road` end-on only |
+| 0.5 | `forest-floor`, needles and leaf mould | camp | grass kinds, `dirt`, `scree`, `plank` |
+| 1.5 | `scree`, pale broken rock | camp | grass kinds, `forest-floor`, `dirt`, `cobble`, `plank` |
+| 1.5 | `yard-concrete`, pale slabs in a broken bond | industrial | grass kinds, `road`, `cobble`, `soil`, `sand`, `plank`, `rail-bed`; `dirt` end-on only |
+| 1.75 | `asphalt`, a road two or three tiles wide | downtown | `pavement` (the kerb), grass kinds, `cobble`; `dirt` end-on only |
+| 1.75 | `rail-bed`, ballast, sleepers and one track per row | industrial | `yard-concrete`, grass kinds |
+| 2.5 | `pavement`, pale slabs a step above the road | downtown | `asphalt`, `cobble`, grass kinds, `soil`, `basin` |
+| 3.5 | `furrows`, a ploughed field | farm | grass kinds, `wheat`, `straw-yard`, `dirt`, `soil`, `cobble`, `road`, `plank` |
+| 4 | `leaf-litter`, the lawn under fallen leaves | autumn | everything `grass` may touch; no edge against `grass` and `meadow` |
+| 4 | `petal-lawn`, the lawn under fallen blossom | garden | everything `grass` may touch; no edge against `grass` and `meadow` |
+| 4.5 | `garden-gravel`, a raked path | garden | `grass`, `meadow`, `petal-lawn`, `tall-grass`, `basin`, `plank` |
+| 4.5 | `lawn-striped`, a mown lawn | fair | `grass`, `meadow`, `cobble`, `road`, `dirt`, `soil`, `plank` |
+| 5.5 | `wheat`, a ripe field | farm | grass kinds, `furrows`, `straw-yard`, `dirt`, `soil`, `cobble`, `road`, `plank` |
+| 6 | `sea`, open water behind a quay wall | harbor | `cobble`, `road`, grass kinds, `sand`, `wet-sand`, `plank` |
+| 6.5 | `wet-sand`, where the waves reach | harbor | `sea`, `sand`, `plank` |
+| 8.5 | `snow-path`, trodden snow | winter | `snow`, `ice`; `cobble`, `road` and `dirt` end-on only |
+| 9 | `snow` | winter | every built-in ground but `water` and `basin`, and `snow-path` and `ice` |
+| 10 | `ice`, a frozen pond, walkable | winter | `snow`, `snow-path` |
+
+- The grounds of one pack are drawn to meet each other and the built-in grounds, as its town shows. Grounds of two different packs were never drawn to meet: keep a tile of grass between them (or of snow, between winter grounds only).
+- `garden-gravel` and `lawn-striped` share a priority, and so do `straw-yard` and `forest-floor`, `scree` and `yard-concrete`, `asphalt` and `rail-bed`, and `sea` and `water`: each pair meets in a hard seam.
+- `asphalt` and `pavement` do not meet the built-in `road`: a street of the downtown is `asphalt` from end to end. The lane of a works is the built-in `road` or `cobble`, so the two packs' grounds never touch.
+- Road markings (`lane-line`, `zebra-crossing`, `parking-bay`) and the dock's `hazard-stripes` are flat props laid on the ground, not grounds.
+- Freeze a pond with `ice`; `water` under `snow` has no edge.
+- In this table too, "grass kinds" means `grass`, `meadow` and `tall-grass` only. `leaf-litter`, `petal-lawn` and `lawn-striped` are lawns of their own and touch what their rows list.
+- Pairs that look as if they should meet and do not: `snow` and `sea`, `snow` and `wet-sand`, `ice` and `sea`, `wet-sand` and the grass kinds, and `snow-path` and `plank` (the one exception to the `plank` row above).
+
 ## Water
 
 - Water is flat `sky.1`. Each of the four variants carries one or two `sky.2` ripples of different lengths (2 to 5 pixels), on rows and columns no other variant uses. More than two per tile reads as confetti. One variant may have a single `steel.5` sparkle.
@@ -236,6 +271,8 @@ A building is a roof, a wall and a plinth, assembled from small pieces (see `src
 - **Two storeys.** The roof does not grow with the building: keep it 36 to 40 tall, about two thirds of the wall. Prefer a hip roof on tall buildings; it keeps them from looming.
 - **Narrow buildings** (three tiles or less) take a roof of 32 to 36.
 - **Colour.** Red (`brick`) is the default; orange (`ochre`) and blue (`sky`) are the alternatives. Recolour the whole roof ramp for ramp; do not mix.
+  The kit also has slate (`steel`), teal, green (`moss`) and plum tiles, and thatch (straw in `ochre`, with no tile courses): use them to tell the buildings of one town apart, each colour once or twice in a town.
+  Any roof takes a cap of snow (`roof: { snow: true }`), for a winter town only.
 - A chimney stands on the slope, right of centre, and clears the ridge by 6 pixels.
 
 ### Walls
@@ -246,6 +283,10 @@ A building is a roof, a wall and a plinth, assembled from small pieces (see `src
   - **brick**: `brick.2` in a running bond of 4-pixel courses, with only a few bricks drawn, far apart, in `brick.1`; the eave's shadow is `brick.1`.
   - **stone**: pale dressed blocks about 10 by 6 in `steel.4`, part of the joints drawn in `steel.3`; the eave's shadow is `steel.3`.
   - **planks**: upright `wood.2` boards 6 pixels wide, a `wood.1` line between them; the eave's shadow is `wood.1`.
+- The packs brought three more walls, each for the buildings of one setting:
+  - **blue**: plaster washed pale blue, flat `sky.2` with a `sky.1` shadow under the eave. For a harbour, one building in a town; the glass of its windows is the same blue, so they need their `wood.0` frames.
+  - **log**: round logs 6 rows tall in `wood.2`, a lit back and a shaded belly, with the sawn ends showing at both corners and a `wood.1` shadow under the eave. For cabins in the woods and in the snow; never two storeys.
+  - **planks-red**: a barn's upright boards painted `brick.2`, a `brick.1` line between them and under the eave. For barns and stables.
 - A house of two storeys marks them with a 2-pixel string course in its material's light and shade (a second beam on a timber frame), and may hang `teal` or `plum` shutters beside the upstairs windows.
 - **Doors** are painted a strong colour or left in varnished wood, with inset panels (shade on the top and left of a panel, light on the bottom and right) and a brass knob in `ochre.2`.
 - **A door stands on a whole tile**, so that a person walking in lines up with it: a single door is centred on the middle of a tile, a double door covers two whole tiles. A door needs a tile clear of each corner, so the narrowest building is three tiles. The walkable tile in front of the door is the building's `door` place.
@@ -262,6 +303,24 @@ They are built from the same pieces and the same rules; each gets one feature th
 - **School.** One storey, seven or eight tiles wide, under a gable roof. Tall windows (the usual window with a third row of panes), a double door in the middle (two doors side by side, 32 wide), and a small bell turret on the ridge.
 - **Hall.** The one landmark of a town, and the only building that may rise above two storeys: two storeys and a hip roof, plus a clock turret in the middle, to at most nine tiles (144 pixels) in all. One per town. It sits on the square.
 - Everything else (a cafe, a clinic, a library) is a house or a townhouse with a sign and at most one extra: an awning, a bench, a planter.
+
+### Offices and works
+
+The `downtown` and `industrial` packs are the two places where buildings break the rules above.
+Everything else in this guide still holds for them: the ink outline, light from the upper left, three tones a ramp, a bright frame.
+
+- **Flat roofs.** An office or a works has no pitched roof. We see the top of its roof as a band 6 to 10 pixels tall in the wall's light tone (`steel.4` where the wall's ramp has nothing lighter than its face), behind a parapet 2 or 3 pixels tall with a 1-pixel pale lip. That lip, and a sill of the same tone 1 pixel tall under a band of glass, are the only `steel.5` on an office's walls: lines, never a surface. A shop awning's white stripes, and the white bands of a works (round a chimney or a tank, under a factory's parapet), are the exceptions. One or two things stand on a roof: a vent, a water tank, a stair hut, an antenna.
+- **Floors compress.** The ground floor keeps the scale of the town: 32 pixels tall, with a door a person fits (16 x 24, or a glass double door 32 wide) and a lobby window. Every floor above it is 14 to 18 pixels tall: a band of glass 8 to 10 pixels tall over a spandrel in the wall's colour. A tall building reads by the rhythm of its bands; it has no four-pane windows above the ground floor.
+- **Heights.** A small office has two or three floors. A block has four or five. A tower is the landmark of its town: at most 6 tiles wide and 10 tiles (160 pixels) tall, antenna included, and a town has one or two of them, of different heights and tops. A chimney stack is at most 8 tiles tall.
+- **Glass** is `sky.1` with a `sky.0` shadow along the top of a band and a few `sky.2` glints on a slant; mullions are the wall's shade, never ink. A band never has a glint on every pane.
+- **Walls** are concrete (`steel.4` with `steel.3` shade), brick, pale plaster, or sheet metal in a strong colour (`teal`, `sky`, `brick`) with upright seams a tone darker. `steel.5` is still never a wall. Every building carries one strong accent: a painted door, an awning, a coloured band under the parapet, a sign with a shape on it.
+- **No lettering and no logos.** A sign shows a shape of two or three colours.
+- **At dusk** about a third of the windows of a tall building are lit, in an irregular pattern that never makes a row, a column or a checkerboard.
+- **Footprints** follow the rule of the walls: as wide as the sprite and two or three tiles deep, so a person who walks behind a tower is hidden.
+- **A sawtooth roof** on a works is the one roof that shows a profile: three or four teeth, the glazed slope facing left.
+- **Smoke and steam** are two or three round puffs of `steel.5` shaded with `steel.4`, without ink, that rise over two to four slow frames. Never a grey plume across the frame.
+- **The ground stays light.** Pavement and yard concrete are pale (`steel.4` with `steel.3` joints, or the town's `cobble`). Asphalt is no darker than `steel.3`, with markings in `steel.5` or `ochre.2`, and it is a road two or three tiles wide, never the ground of a whole frame. At least a quarter of each town is green or pale paving.
+- **An office room** follows the Interiors rules: bright, at most 14 x 7 tiles. A cubicle partition is at most 20 pixels tall, so the head of whoever sits behind it shows. A desk hides the feet of the person behind it, and a screen on a desk is seen from behind or from the side, 10 to 12 pixels wide, never a tiny picture of a desktop.
 
 ## Nature
 

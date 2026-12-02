@@ -6,6 +6,7 @@ import type { DoorStyle, Paint } from './doors';
 import type { AwningColor, ShutterColor } from './extras';
 import type { RoofColor, RoofForm } from './roofs';
 import type { SignIcon } from './signs';
+import type { TurretKind } from './turrets';
 import type { WallKind } from './walls';
 import type { LitLook, WindowKind } from './windows';
 
@@ -20,8 +21,8 @@ export type At = number;
 export interface DoorSpec {
   /**
    * Centre of the door. A single door stands on one tile so that people line up with it:
-   * use `n + 0.5`, from 1.5 to width - 1.5. A double door covers two tiles: use a whole
-   * number, from 2 to width - 2.
+   * use `n + 0.5`, from 1.5 to width - 1.5. A double or barn door covers two tiles: use a
+   * whole number, from 2 to width - 2.
    */
   at: At;
   /** Default 'panelled'. */
@@ -38,7 +39,7 @@ export interface DoorSpec {
 export interface WindowSpec {
   /** Centre of the window. */
   at: At;
-  /** Default 'four-pane'. `tall` and `shop` only fit the ground floor. */
+  /** Default 'four-pane'. `tall` and `shop` only fit the ground floor. `hatch` is a shut board hatch. */
   kind?: WindowKind;
   /** Louvred shutters on both sides. Not on shop or round windows. */
   shutters?: ShutterColor;
@@ -59,6 +60,11 @@ export interface RoofChoice {
    * tiles or less, 36-40 for a hip roof or two storeys, 40-44 for a one-storey gable.
    */
   height?: number;
+  /**
+   * Winter: snow lies on the roof, on its dormers and turret, and on the chimney. A strip
+   * of the roof's own colour still shows along the eave.
+   */
+  snow?: boolean;
 }
 
 /** A hanging sign. */
@@ -112,8 +118,11 @@ export interface BuildingSpec {
   chimney?: boolean | At;
   /** Dormers with a round attic window, by their centres. */
   dormers?: At[];
-  /** A turret in the middle of the ridge: 'bell' for a school, 'clock' for the hall. */
-  turret?: 'bell' | 'clock';
+  /**
+   * A turret in the middle of the ridge: 'bell' for a school, 'clock' for the hall,
+   * 'steeple' for a chapel, 'vent' for a barn.
+   */
+  turret?: TurretKind;
   /**
    * A striped awning. A colour alone spans the door and every shop window; give `from`
    * and `to` (in tiles) to place it yourself.

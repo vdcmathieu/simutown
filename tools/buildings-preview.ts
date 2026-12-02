@@ -28,8 +28,16 @@ const hour = Number(takeOption(args, '--hour') ?? 20);
 const only = takeOption(args, '--only')?.split(',');
 
 // Tall buildings on the north street, low ones on the south, so no roof hides a door.
-const NORTH = ['townhouse', 'bakery', 'townhall', 'library', 'shop', 'school'];
-const SOUTH = ['house', 'cafe', 'cottage-blue', 'post-office', 'house-brick', 'farmhouse', 'shed'];
+const NORTH = [
+  ...['townhouse', 'bakery', 'townhall', 'library', 'shop', 'school'],
+  ...['barn', 'inn', 'chapel', 'townhouse-plum', 'house-rose', 'cobbler', 'fishmonger'],
+  ...['bakery-snow', 'townhouse-snow', 'chapel-snow'],
+];
+const SOUTH = [
+  ...['house', 'cafe', 'cottage-blue', 'post-office', 'house-brick', 'farmhouse', 'shed'],
+  ...['stable', 'cottage-thatch', 'log-cabin', 'granary', 'boathouse', 'smithy', 'flower-shop', 'surgery'],
+  ...['cottage-snow', 'cabin-snow'],
+];
 const listed = new Set([...NORTH, ...SOUTH]);
 const missing = Object.keys(buildings).filter((id) => !listed.has(id));
 if (missing.length > 0) throw new Error(`buildings-preview: add these presets to a street: ${missing.join(', ')}`);

@@ -4,15 +4,17 @@
  */
 import { describe, expect, it } from 'vitest';
 import { buildings, interiorProps, interiorTerrain, natureProps, streetProps, terrain } from '../src/art';
+import { openSides as officeOpen } from '../src/art/interior/office';
 import { slotIndex } from '../src/core/palette';
 import type { Sprite } from '../src/core/sprite';
 import { willowSquare } from '../src/towns';
+import boards from '../tools/boards/interior';
 
 const INK = slotIndex('steel.0');
 const hasInk = (s: Sprite) => s.px.includes(INK);
 
 /** Props that hang on the back wall: no footprint, no shadow, 32 pixels tall (the wall). */
-const WALL = ['window', 'window-wide', 'wall-lamp', 'picture', 'picture-flowers', 'wall-clock', 'wall-shelf', 'menu-board', 'blackboard', 'banner', 'inner-door'];
+const WALL = ['window', 'window-wide', 'wall-lamp', 'picture', 'picture-flowers', 'wall-clock', 'wall-shelf', 'menu-board', 'blackboard', 'banner', 'inner-door', 'medicine-cabinet', 'wall-mirror', 'tool-rack'];
 
 describe('interior ids', () => {
   it('do not collide with the town art', () => {
@@ -66,10 +68,13 @@ describe('interior props', () => {
       });
     } else {
       it(`${id}: no coloured pixel on the edge of its box, so its outline is closed`, () => {
+        const open: string[] = officeOpen[id] ?? [];
         for (const s of [def.sprite, ...(def.anim?.frames ?? [])]) {
           for (let y = 0; y < s.h; y++) {
             for (let x = 0; x < s.w; x++) {
               if (x > 0 && y > 0 && x < s.w - 1 && y < s.h - 1) continue;
+              // a piece of a run (a partition, a conveyor) is open where it joins the next piece
+              if ((x === 0 && open.includes('left')) || (x === s.w - 1 && open.includes('right')) || (y === 0 && open.includes('top'))) continue;
               const v = s.px[y * s.w + x]!;
               expect(v === 0 || v === INK, `${id} [${x}, ${y}]`).toBe(true);
             }
@@ -119,9 +124,77 @@ describe('interior props', () => {
       expect(interiorProps[id]!.emissive, id).toBeDefined();
       expect(interiorProps[id]!.lights, id).toBeUndefined();
     }
-    for (const id of ['wall-lamp', 'floor-lamp', 'fireplace', 'oven', 'side-table']) {
+    for (const id of ['wall-lamp', 'floor-lamp', 'fireplace', 'oven', 'side-table', 'forge', 'kitchen-stove', 'candle-table', 'decorated-fir']) {
       expect(interiorProps[id]!.emissive, id).toBeDefined();
       expect(interiorProps[id]!.lights?.length, id).toBeGreaterThan(0);
+    }
+  });
+});
+
+// The expansion: more floors and walls, the furniture of seven more rooms, colour variants.
+describe('the interior expansion', () => {
+  it('adds three floors and three wall looks, each with at least three variants', () => {
+    for (const id of ['floor-tile', 'floor-straw', 'floor-carpet', 'wall-log', 'wall-log-base', 'wall-tile', 'wall-tile-base', 'wall-green', 'wall-green-base']) {
+      expect(interiorTerrain[id], id).toBeDefined();
+      expect(interiorTerrain[id]!.variants.length, id).toBeGreaterThanOrEqual(3);
+      // the same cap as the first kit, so a room may mix old and new grounds
+      expect(interiorTerrain[id]!.fringe, id).toBe(interiorTerrain['floor-wood']!.fringe);
+    }
+  });
+
+  it('furnishes a surgery, a smithy, a barn, an inn, a kitchen, a nursery and a fish shop', () => {
+    const ids = ['surgery-bed', 'folding-screen', 'bathtub', 'anvil', 'forge', 'workbench', 'grindstone', 'stable-gate', 'hay-heap', 'manger', 'saddle-rack', 'keg-stand'];
+    ids.push('bunk-bed', 'coat-stand', 'piano', 'piano-stool', 'candle-table', 'kitchen-stove', 'kitchen-sink', 'plate-dresser', 'cradle', 'rocking-chair', 'toy-chest');
+    ids.push('decorated-fir', 'fish-counter', 'flower-buckets', 'cloth-rolls');
+    for (const id of ids) {
+      expect(interiorProps[id], id).toBeDefined();
+      expect(interiorProps[id]!.footprint, id).toBeDefined();
+    }
+  });
+
+  it('the forge burns: its sprite is the first frame of its fire', () => {
+    const forge = interiorProps.forge!;
+    expect(forge.anim!.frames.length).toBe(3);
+    expect(forge.anim!.frames[0]).toBe(forge.sprite);
+  });
+
+  it('pieces people stand behind hide their feet, and the fish counter has the places of a counter', () => {
+    for (const id of ['workbench', 'fish-counter']) expect(interiorProps[id]!.sprite.h, id).toBeGreaterThanOrEqual(22);
+    expect(interiorProps['fish-counter']!.places).toEqual(interiorProps['bakery-counter']!.places);
+    expect(interiorProps['piano-stool']!.seats!.seat!.dir).toBe('up');
+    expect(interiorProps['rocking-chair']!.seats).toBeDefined();
+  });
+
+  it('colour variants keep the size, the footprint and the seats of the piece they recolour', () => {
+    const colours = ['teal', 'plum', 'rose', 'blue'];
+    for (const [base, skip] of [['sofa', ''], ['armchair', ''], ['rug', ''], ['bed', 'teal'], ['bed-double', 'rose'], ['rug-round', 'rose']] as const) {
+      const from = interiorProps[base]!;
+      for (const colour of colours.filter((c) => c !== skip)) {
+        const def = interiorProps[`${base}-${colour}`]!;
+        expect(def, `${base}-${colour}`).toBeDefined();
+        expect([def.sprite.w, def.sprite.h]).toEqual([from.sprite.w, from.sprite.h]);
+        expect(def.footprint).toEqual(from.footprint);
+        expect(def.seats).toEqual(from.seats);
+        expect(def.flat).toBe(from.flat);
+        // recoloured, so the pixels differ
+        expect(def.sprite.px).not.toEqual(from.sprite.px);
+      }
+    }
+  });
+
+  it('its boards are rooms that fit the frame at zoom 2, with two or three people in each', () => {
+    expect(boards.length).toBeGreaterThanOrEqual(5);
+    for (const board of boards) {
+      expect(board.town.indoor, board.name).toBe(true);
+      // at most 14 x 7 tiles, plus the ink border
+      expect(board.town.w, board.name).toBeLessThanOrEqual(16);
+      expect(board.town.h, board.name).toBeLessThanOrEqual(9);
+      expect(board.actors!.length, board.name).toBeGreaterThanOrEqual(2);
+      expect(board.actors!.length, board.name).toBeLessThanOrEqual(3);
+      // whoever stands, stands on a walkable tile
+      for (const a of board.actors!.filter((b) => b.pose !== 'sit')) {
+        expect(board.town.solid[a.at[1] * board.town.w + a.at[0]], `${board.name}: ${a.character}`).toBeFalsy();
+      }
     }
   });
 });

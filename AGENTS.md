@@ -22,7 +22,7 @@ When the request is for a simulation, where rules and chance should decide what 
    pnpm tsx -e "import { describeTown, willowSquare } from 'simutown'; console.log(describeTown(willowSquare))"
    ```
 
-   Props are not places: to reach the bakery, walk to `bakery.door`. A new setting is a small `defineTown` (see `examples/market.ts`).
+   Props are not places: to reach the bakery, walk to `bakery.door`. Nine more towns of one screen each are built in, for a story set elsewhere: `mapleRow` (autumn), `frostHollow` (snow), `blossomCourt` (a garden), `gullHarbor`, `orchardFarm`, `fairGreen`, `pineCamp`, `towerPlaza` (offices) and `ironYard` (a factory and its yard). Only the last two have rooms: an open-plan office is `tower`, a cubicle farm `office-block`, a workshop floor `factory`. Any other setting is a small `defineTown` (see `examples/market.ts`).
    Every Willow Square building with a door but the shed has a room, listed after the town: name what is inside as `bakery:counter.behind`, go in with `actor.enter('bakery')` and out with `actor.exit('bakery')`, show the room with `s.camera.inside('bakery')` and the street again with `s.camera.outside()`. See "Going inside" in `docs/authoring.md`.
 3. **Cast** by role from the townsfolk table in `docs/authoring.md` (the baker is `bo`, the children `kofi` and `lin`). The same list is `townsfolk` in `src/art/characters/index.ts`. Use only those ids: `ben` and `cy` in some `docs/scene-api.md` snippets are stand-ins.
 4. **Pick the hour.** Plain daylight runs from 9 to 16; a golden late afternoon is 17 to 18 (lamps light at 17:30); sunset 19; a blue evening 19.5 to 21; night after 21.5. See "Time of day" in `docs/authoring.md`.
@@ -63,17 +63,19 @@ Changes to it are additive only (new optional fields), and only the integrator m
 | `src/art/buildings/` | The building kit (`makeBuilding`) and its presets. |
 | `src/art/characters/` | The character kit (`makeCharacter`) and the townsfolk. |
 | `src/art/street/`, `src/art/ui/`, `src/ui/` | Street furniture and fences; the font, bubbles and emotes; text drawing. |
+| `src/art/interior/` | The room kit: floors, walls and furniture. `office/` is its office pack. |
+| `src/art/autumn/`, `winter/`, `garden/`, `harbor/`, `farm/`, `fair/`, `camp/`, `downtown/`, `industrial/` | The expansion packs: props and grounds for one setting or season each, listed in `packs` in `src/art/index.ts`. See "Packs" in `docs/making-art.md`. |
 | `src/world/` | `defineTown`, `describeTown`, places, collision, pathfinding, a seeded random generator. |
 | `src/scene/` | The scripting API (`scene`) and its timeline. |
 | `src/render/` | The renderer: ground, shadows, sprites, time-of-day grade and lamps, overlays, camera. |
-| `src/towns/` | Built-in towns, such as `willow-square.ts`. |
+| `src/towns/` | Built-in towns: `willow-square.ts`, with rooms, and one town of one screen per pack (`gull-harbor.ts`, `frost-hollow.ts`, ...). `office-rooms.ts` holds the rooms of `tower-plaza.ts` and `iron-yard.ts`. |
 | `src/node/`, `src/cli/` | PNG and video export; the `simutown` command. |
 | `src/mcp/` | The MCP server (`simutown mcp`): the stdio protocol, the tools, resources and the `scene` prompt. See `docs/mcp.md`. |
 | `src/player/`, `web/` | The browser player (`mount`); the gallery with its Scenes and Atlas views. |
 | `src/fixtures/` | A hand-built town and scene for developing modules in isolation. |
 | `scenes/` | Scenes: each file default-exports a `Scene`. The CLI finds them by name and the gallery lists them. |
 | `examples/` | The runnable samples shown in the docs; `test/docs.test.ts` builds them all. |
-| `tools/` | Developer scripts: contact sheets, the style key, previews, the docs check, the package build and its test. |
+| `tools/` | Developer scripts: contact sheets, the pack review tool (`pack.ts`) and its boards (`boards/`), the style key, previews, the docs check, the package build and its test. |
 | `skills/` | The Claude Code skills, `simutown-scene` and `simutown-simulation`, shipped with the package; `.claude/skills/` links to them. |
 | `docs/` | `authoring.md` (writing scenes), `scene-api.md` (the API), `making-art.md` (the kits), `STYLE.md` (art direction), `simulation.md` (scenes a model decides), `mcp.md` (the MCP server). |
 | `dist/` | Built, not committed: the package (`pnpm build`) and the gallery site (`dist/web`). |
@@ -114,13 +116,14 @@ pnpm build:web                         # the gallery as a static site -> dist/we
 pnpm build                             # the package: bundles and types -> dist/ (tools/build.ts)
 pnpm test:package                      # pack it, install it in a new project, render there (needs ffmpeg)
 pnpm sheet <group>                     # contact sheet PNG of built-in art -> out/sheets/<group>.png
+pnpm tsx tools/pack.ts <pack>          # one pack: its sheet, a lint of the style rules, its boards -> out/packs/<pack>/
 pnpm still 4                           # one frame of the fixture scene -> out/still.png
 pnpm tsx tools/stylekey.ts             # regenerate the style pictures in docs/style/
 pnpm tsx tools/docs-check.ts           # check that the docs match examples/ and their links resolve
 ```
 
 `<scene>` is a name in `scenes/` (`hello`) or a path to a `.ts` or `.js` file (`examples/haggle.ts`).
-`pnpm sheet` groups: `terrain`, `nature`, `street`, `buildings`, `characters`, `ui`, `all`.
+`pnpm sheet` groups: `terrain`, `nature`, `street`, `buildings`, `characters`, `ui`, `interior`, the packs (`autumn`, `winter`, `garden`, `harbor`, `farm`, `fair`, `camp`, `downtown`, `industrial`), `all`.
 Add `--only <text>` to filter and `--scale <n>` to zoom.
 The gallery picks up edits to a scene, and new files in `scenes/`, at once.
 

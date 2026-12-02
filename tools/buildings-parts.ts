@@ -4,13 +4,13 @@
  *   pnpm tsx tools/buildings-parts.ts [--scale 6] [--row 5]
  *
  * Writes out/buildings-parts.png. Rows: 1 doors, 2 windows (by day, then each lit look on
- * a dark wall), 3 wall materials with roofs, 4 wall extras, 5 signs, 6 rooftop pieces.
+ * a dark wall), 3 wall materials with roofs (the last two under snow), 4 wall extras,
+ * 5 signs, 6 rooftop pieces (every turret bare, then under snow).
  * `--row` keeps one row, for a closer look.
  */
 import {
   awning,
   AWNING_COLORS,
-  bellTurret,
   chimney,
   clockFace,
   clockTurret,
@@ -24,9 +24,13 @@ import {
   roof,
   ROOF_COLORS,
   shutter,
+  SHUTTER_COLORS,
   sign,
   SIGN_ICONS,
+  snowChimney,
   step,
+  TURRET_KINDS,
+  TURRETS,
   wall,
   WALL_KINDS,
   WINDOW_KINDS,
@@ -66,27 +70,30 @@ function cell(p: Part | Sprite | { w: number; h: number; px: Uint8Array }, lit =
 }
 
 /** A swatch of wall under a strip of roof. */
-function swatch(kind: (typeof WALL_KINDS)[number], color: (typeof ROOF_COLORS)[number], form: 'gable' | 'hip'): Cell {
+function swatch(kind: (typeof WALL_KINDS)[number], color: (typeof ROOF_COLORS)[number], form: 'gable' | 'hip', snow = false): Cell {
   const w = 64;
   const c = { w, h: 60, px: new Uint8Array(w * 60) };
   wall(c, { kind, x: 3, w: w - 6, top: 16, base: 59, storeys: 1 });
-  const r = roof({ w, h: 40, form, color });
+  const r = roof({ w, h: 40, form, color, snow });
   for (let y = 0; y < 18; y++) for (let x = 0; x < w; x++) c.px[y * w + x] = r.px[(y + 22) * w + x]!;
   return cell(c, false, 'moss.2');
 }
 
 const allRows: Cell[][] = [
-  DOOR_STYLES.flatMap((style) => PAINTS.slice(0, style === 'panelled' ? 6 : 2).map((paint) => cell(door(style, paint)))),
+  DOOR_STYLES.flatMap((style) => PAINTS.slice(0, style === 'panelled' ? PAINTS.length : 2).map((paint) => cell(door(style, paint)))),
   [
     ...WINDOW_KINDS.map((k) => cell(windowPart(k))),
     ...WINDOW_KINDS.flatMap((k) => [cell(windowPart(k, 'warm'), true), cell(windowPart(k, 'curtains'), true)]),
     cell(door('shop', 'teal'), true),
   ],
-  WALL_KINDS.map((k, i) => swatch(k, ROOF_COLORS[i % 3]!, i % 2 ? 'hip' : 'gable')),
+  [
+    ...WALL_KINDS.map((k, i) => swatch(k, ROOF_COLORS[i % ROOF_COLORS.length]!, i % 2 ? 'hip' : 'gable')),
+    swatch('plaster', 'red', 'gable', true),
+    swatch('log', 'thatch', 'hip', true),
+  ],
   [
     ...AWNING_COLORS.map((c) => cell(awning(c, 38))),
-    cell(shutter('teal')),
-    cell(shutter('plum', 16)),
+    ...SHUTTER_COLORS.map((c, i) => cell(shutter(c, i % 2 ? 16 : 11))),
     cell(flowerBox),
     cell(lantern),
     cell(lantern, true),
@@ -97,10 +104,12 @@ const allRows: Cell[][] = [
   SIGN_ICONS.map((icon) => cell(sign(icon))),
   [
     cell(chimney, false, 'moss.2'),
-    ...ROOF_COLORS.map((c) => cell(bellTurret(c), false, 'moss.2')),
-    ...ROOF_COLORS.map((c) => cell(clockTurret(c), false, 'moss.2')),
+    cell(snowChimney, false, 'moss.2'),
+    ...TURRET_KINDS.map((k, i) => cell(TURRETS[k](ROOF_COLORS[i % ROOF_COLORS.length]!), false, 'moss.2')),
+    ...TURRET_KINDS.map((k, i) => cell(TURRETS[k](ROOF_COLORS[(i + 3) % ROOF_COLORS.length]!, true), false, 'moss.2')),
     cell(clockTurret('red'), true),
-    ...ROOF_COLORS.map((c) => cell(dormer(c), false, 'brick.1')),
+    ...ROOF_COLORS.slice(0, 4).map((c) => cell(dormer(c), false, 'brick.1')),
+    cell(dormer('plum', 'warm', true), false, 'brick.1'),
     cell(dormer('blue'), true),
   ],
 ];

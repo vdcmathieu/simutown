@@ -7,18 +7,37 @@ import { type Slot, slotIndex } from '../../core/palette';
 import { recolor, sprite } from '../../core/sprite';
 import { type Canvas, canvas, done, fill, INK, rect } from './canvas';
 import { roofFace } from './roof-face';
+import { snowOn } from './snow';
+import { thatchRoof } from './thatch';
 
 /** Gable: straight sides with cream bargeboards. Hip: the sides lean in towards the ridge. */
 export type RoofForm = 'gable' | 'hip';
-/** The three roof colours STYLE.md allows. Red is the default of the town. */
-export type RoofColor = 'red' | 'orange' | 'blue';
+/**
+ * Roof colours. Red is the default of the town; orange and blue are its alternatives.
+ * `slate` is grey stone, `teal`, `green` and `plum` are painted tiles, and `thatch` is
+ * straw, with its own face instead of tiles (see thatch.ts).
+ */
+export type RoofColor = 'red' | 'orange' | 'blue' | 'slate' | 'teal' | 'green' | 'plum' | 'thatch';
 
 /** Every roof form and colour, for menus and error messages. */
 export const ROOF_FORMS: readonly RoofForm[] = ['gable', 'hip'];
-export const ROOF_COLORS: readonly RoofColor[] = ['red', 'orange', 'blue'];
+export const ROOF_COLORS: readonly RoofColor[] = ['red', 'orange', 'blue', 'slate', 'teal', 'green', 'plum', 'thatch'];
 
-/** The palette ramp behind each roof colour. The art is drawn in `brick` and recoloured ramp for ramp. */
-export const ROOF_RAMP: Record<RoofColor, 'brick' | 'ochre' | 'sky'> = { red: 'brick', orange: 'ochre', blue: 'sky' };
+/**
+ * Shade, base and light of each roof colour. The art is drawn in `brick` and recoloured
+ * tone for tone. Two-slot ramps (teal, plum) have no third tone to borrow: their light is
+ * their base, so those roofs stay calm, with shade lines only.
+ */
+export const ROOF_TONES: Record<RoofColor, readonly [Slot, Slot, Slot]> = {
+  red: ['brick.0', 'brick.1', 'brick.2'],
+  orange: ['ochre.0', 'ochre.1', 'ochre.2'],
+  blue: ['sky.0', 'sky.1', 'sky.2'],
+  slate: ['steel.1', 'steel.2', 'steel.3'],
+  teal: ['teal.0', 'teal.1', 'teal.1'],
+  green: ['moss.0', 'moss.1', 'moss.2'],
+  plum: ['plum.0', 'plum.1', 'plum.1'],
+  thatch: ['ochre.1', 'ochre.2', 'ochre.3'],
+};
 
 /** The roof face is this wide; a wider roof restarts it (see `join`). */
 export const FACE_W = roofFace.w;
@@ -64,14 +83,15 @@ export interface RoofSpec {
   join?: number;
   /** Hip roofs only: pixels each side leans in. Default 8; small turret caps use less. */
   lean?: number;
+  /** Lay snow on it: white down to a strip of the roof's own colour at the eave. */
+  snow?: boolean;
 }
 
 /** Recolour anything drawn in the red (brick) ramp into a roof colour. */
 export function tint(c: Canvas, color: RoofColor): Canvas {
-  const ramp = ROOF_RAMP[color];
-  if (ramp === 'brick') return c;
-  const to = (i: number) => `${ramp}.${i}` as Slot;
-  const tinted = recolor(done(c), { 'brick.0': to(0), 'brick.1': to(1), 'brick.2': to(2) });
+  if (color === 'red') return c;
+  const [shade, base, light] = ROOF_TONES[color];
+  const tinted = recolor(done(c), { 'brick.0': shade, 'brick.1': base, 'brick.2': light });
   return { w: c.w, h: c.h, px: new Uint8Array(tinted.px) };
 }
 
@@ -80,6 +100,13 @@ export function roof(spec: RoofSpec): Canvas {
   const { w, h } = spec;
   const hip = spec.form === 'hip' ? (spec.lean ?? HIP_LEAN) : 0;
   const join = w > FACE_W ? (spec.join ?? FACE_W) : w;
+  const bare = spec.color === 'thatch' ? tint(thatchRoof(w, h, hip, join), spec.color) : tiled(spec, hip, join);
+  return spec.snow ? snowOn(bare) : bare;
+}
+
+/** A roof of tiles: the approved face, a ridge cap, an eave, and bargeboards or hip bands. */
+function tiled(spec: RoofSpec, hip: number, join: number): Canvas {
+  const { w, h } = spec;
   const c = canvas(w, h);
 
   // The face, from its top-left corner; right of the join it starts again 10 rows down.

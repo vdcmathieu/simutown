@@ -122,7 +122,7 @@ function buoyProp(id: string, paint?: Paint): PropDef {
  * moor it beside a pier so a sitter has a tile to walk from), `sailboat` and `sailboat-red`,
  * `fishing-boat`, `buoy` and `buoy-yellow`, and the posts `pier-post` and `gull-post`.
  * On the quay: `bollard`, `fish-crate`, `ship-anchor`, `net-rack`, `life-ring`, `harbor-flag`,
- * `fish-stall` (places `front` and `vendor`, like the market stall) and the `lighthouse`,
+ * `stall-fish` (places `front` and `vendor`, like the market stall) and the `lighthouse`,
  * which lights its lantern at dusk. On the beach: `beach-umbrella` in four colours,
  * `deck-chair` (two tiles wide, a seat), `beach-towel`, `sandcastle`, `seashells`, `starfish` and
  * `rowboat-beached`.
@@ -158,8 +158,8 @@ export const harborProps: Record<string, PropDef> = {
   'net-rack': { id: 'net-rack', sprite: standing(netRackArt), footprint: { w: 2, h: 1 } },
   'life-ring': small('life-ring', standing(lifeRingArt), { places: { front: { dx: 0, dy: 1 } } }),
   'harbor-flag': small('harbor-flag', flag[0]!, { anim: { frames: [flag[0]!, flag[1]!, flag[0]!, flag[2]!], fps: 2 } }),
-  'fish-stall': {
-    id: 'fish-stall',
+  'stall-fish': {
+    id: 'stall-fish',
     sprite: fishStall,
     footprint: { w: 3, h: 1 },
     places: { front: { dx: 1, dy: 1 }, vendor: { dx: 1, dy: -1 } },

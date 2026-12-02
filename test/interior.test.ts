@@ -139,7 +139,7 @@ describe('the interior expansion', () => {
   });
 
   it('furnishes a surgery, a smithy, a barn, an inn, a kitchen, a nursery and a fish shop', () => {
-    const ids = ['surgery-bed', 'folding-screen', 'bathtub', 'anvil', 'forge', 'workbench', 'grindstone', 'stall-gate', 'hay-heap', 'manger', 'saddle-rack', 'keg-stand'];
+    const ids = ['surgery-bed', 'folding-screen', 'bathtub', 'anvil', 'forge', 'workbench', 'grindstone', 'stable-gate', 'hay-heap', 'manger', 'saddle-rack', 'keg-stand'];
     ids.push('bunk-bed', 'coat-stand', 'piano', 'piano-stool', 'candle-table', 'kitchen-stove', 'kitchen-sink', 'plate-dresser', 'cradle', 'rocking-chair', 'toy-chest');
     ids.push('decorated-fir', 'fish-counter', 'flower-buckets', 'cloth-rolls');
     for (const id of ids) {

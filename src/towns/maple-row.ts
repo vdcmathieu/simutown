@@ -95,7 +95,7 @@ const park: PropSpec[] = [
   // east of the path: birches, a bare tree, a log
   { kind: 'tree-golden', at: [23, 11] },
   { kind: 'tree-golden', at: [27, 14] },
-  { kind: 'tree-bare', at: [26, 10] },
+  { kind: 'bare-tree', at: [26, 10] },
   { kind: 'log', at: [24, 15] },
   { kind: 'berry-bush', at: [28, 11] },
   // on the ground

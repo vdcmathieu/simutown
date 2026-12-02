@@ -110,7 +110,7 @@ const woodyard: PropSpec[] = [
   ...each('snowy-fence-h', [[22, 14], [23, 14]]),
   { kind: 'snowy-fence-h-right', at: [24, 14] },
   ...each('snowy-fence-v', [[21, 15], [21, 16]]),
-  { kind: 'snowy-firewood', at: [23, 15], id: 'firewood' },
+  { kind: 'snowy-woodpile', at: [23, 15], id: 'firewood' },
   { kind: 'snowy-log', at: [22, 16] },
 ];
 

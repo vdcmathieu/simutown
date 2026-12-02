@@ -81,8 +81,8 @@ const north: PropSpec[] = [
   { kind: 'cottage-blue', at: [2, 4], id: 'cottage' },
   { kind: 'glasshouse', at: [13, 4], id: 'glasshouse' },
   { kind: 'shed', at: [24, 4], id: 'shed' },
-  { kind: 'lemon-tree', at: [12, 4] },
-  { kind: 'lemon-tree', at: [16, 4] },
+  { kind: 'potted-lemon', at: [12, 4] },
+  { kind: 'potted-lemon', at: [16, 4] },
   // the sunflower bed
   { kind: 'sunflowers', at: [7, 3] },
   { kind: 'daffodils', at: [8, 3] },

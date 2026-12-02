@@ -65,7 +65,7 @@ const PROPS: PropSpec[] = [
   { kind: 'bollard', at: [11, 7] },
   { kind: 'life-ring', at: [10, 5] },
   { kind: 'bollard', at: [15, 7] },
-  { kind: 'fish-stall', at: [15, 5] },
+  { kind: 'stall-fish', at: [15, 5] },
   { kind: 'fish-crate', at: [18, 5] },
   { kind: 'fish-crate', at: [17, 7] },
   { kind: 'barrel', at: [16, 7] },

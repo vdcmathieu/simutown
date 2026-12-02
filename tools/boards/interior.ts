@@ -70,7 +70,7 @@ const barn = room('Barn', 14, ['wall-log', 'wall-log-base', 'floor-straw'], [
   // behind the gates, a stall with its bedding
   { kind: 'hay-heap', at: [10, 3] },
   { kind: 'hay-heap', at: [13, 3] },
-  ...[10, 11, 12, 13, 14].map((tx) => ({ kind: 'stall-gate', at: [tx, 4] as [number, number] })),
+  ...[10, 11, 12, 13, 14].map((tx) => ({ kind: 'stable-gate', at: [tx, 4] as [number, number] })),
   { kind: 'hay-heap', at: [1, 7] },
   { kind: 'keg-stand', at: [14, 6] },
   { kind: 'doormat', at: [7, 7] },

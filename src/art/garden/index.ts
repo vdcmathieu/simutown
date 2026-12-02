@@ -79,7 +79,7 @@ const defs: PropDef[] = [
     places: { door: { dx: 1, dy: 1 } },
   },
   // pots and tools
-  standing('lemon-tree', lemonTree),
+  standing('potted-lemon', lemonTree),
   standing('watering-can', wateringCan),
   // butterflies: no footprint and no shadow, a slow flutter
   { id: 'butterflies', sprite: butterflyFrames[0]!, anim: { frames: butterflyFrames, fps: 3 }, castHeight: 0 },

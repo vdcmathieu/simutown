@@ -114,7 +114,7 @@ const defs: PropDef[] = [
     ],
     places: { front: { dx: 0, dy: 1 } },
   }),
-  solid('snowy-firewood', firewood, 2),
+  solid('snowy-woodpile', firewood, 2),
   // on the ice: solid, so nobody walks into the water
   { id: 'ice-hole', sprite: iceHole, flat: true, footprint: { w: 1, h: 1 }, places: { front: { dx: 0, dy: 1 }, side: { dx: 1, dy: 0 } } },
 ];

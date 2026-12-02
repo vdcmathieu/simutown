@@ -34,7 +34,7 @@ const defs: PropDef[] = [
   standing('maple-red', redMaple),
   standing('tree-golden', goldenTree),
   standing('oak-autumn', autumnOak),
-  standing('tree-bare', bareTree),
+  standing('bare-tree', bareTree),
   // shrubs
   standing('bush-autumn', autumnBush),
   standing('berry-bush', berryBush, 2),

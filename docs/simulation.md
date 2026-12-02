@@ -14,6 +14,7 @@ Customers arrive at random and Bo serves them one at a time.
 On a quiet morning he is busy 6 minutes in 10 and the wait is 3 minutes.
 On Saturday, with half as many customers again, he is busy 9 minutes in 10 and the wait is 17 minutes.
 Every number in its captions, and every person in its line, comes from the model.
+A second example, [`scenes/cold-week.ts`](../scenes/cold-week.ts), shows the other common shape: twelve people moving between six places, and a cold passing between those who meet.
 
 ## The shape of a simulation scene
 
@@ -23,7 +24,7 @@ One file, in three parts, in this order:
 2. **The runs**: which parameters and which seed the film shows, and the numbers the captions quote, computed from many runs.
 3. **The staging**: the log turned into film times, tiles and townsfolk, and played with the scene API.
 
-Export the model's functions from the scene file next to the default export.
+Export the model's functions from the scene file next to the default export: `simulate`, the averages, the rule that picks the run, the staging pass, and anything else you want to print from the shell.
 That lets you run and test the model on its own, and the gallery and the CLI still find the scene.
 
 ## 1. Write the model
@@ -69,6 +70,7 @@ pnpm tsx -e "import { simulate } from './scenes/busy-bakery.ts'; console.log(sim
 - Compare with a known result where one exists. The bakery is the textbook M/M/1 queue, whose average wait is 3 minutes at 18 customers an hour and 18 at 27; the model gives 2.9 and 17.2.
 - Try the extremes: no customers, an instant baker, nobody infectious. The model should do the obvious thing.
 - Look at several seeds. If runs differ wildly, as a busy queue's do, the choice of run below matters.
+- Print the average course of a run over time, and check that it still moves for most of the film. A cold that has reached everyone by the third day of a seven-day film leaves half the film with nothing to show. Where the request leaves room, tune what it leaves open (the number of places, people or rounds) until the interesting part fills the runtime, and say what you chose.
 
 ## 3. Choose the run honestly
 
@@ -77,7 +79,7 @@ So:
 
 - **Quote numbers from many runs, never from the one shown.** The bakery's `averageWait` runs 2000 mornings. Compute such numbers in the scene and put them into the captions with a template string. Never type a number in by hand.
 - **Pick the run shown by a rule, and write the rule down.** The bakery's `typicalSeed` takes, of the first 200 seeds, the one whose line is closest to the average line, among those that fit in the picture. Do not browse seeds for the most dramatic one. If you do show an extreme run on purpose, say so on screen.
-- **Contrast two runs that differ in one parameter.** It is the clearest way to show what a rule does: 18 against 27 customers an hour, with everything else the same.
+- **Contrast two runs that differ in one parameter** when there is room. It is the clearest way to show what a rule does: 18 against 27 customers an hour, with everything else the same. When the request names a single scenario, show that run, and give the contrast as one computed line instead ("with one chance in ten: 7.2 of 12").
 
 The scene builds whenever it is loaded (by the gallery, the CLI and the tests), and every run happens then.
 Keep the total under about a tenth of a second: the bakery's runs take 50 ms.
@@ -88,9 +90,11 @@ The model speaks in its own units.
 The staging maps them onto the film, with one decision for each:
 
 - **Time**: one constant, such as `SECONDS_PER_MINUTE = 1`, and a window of model time to show (20 minutes of each morning).
-- **Space**: a function from the model's places to tiles. The bakery's line is `slot(k) = [7 + k, 10]`, running right from below the door. Find the tiles with `describeTown`, and keep them walkable and in frame.
+- **Space**: a function from the model's places to tiles. The bakery's line is `slot(k) = [7 + k, 10]`, running right from below the door. Find the tiles with `describeTown`, and keep them walkable and in frame. For places outside you need only the first map and the place list it prints; the rooms come after them.
+- **Groups**: when several people share a place, give the place a list of free tiles, and give each person a tile of their own for each round: someone who stays keeps theirs, someone arriving takes the first free one (`tiles()` in `cold-week.ts`). Street and square tiles work best. Avoid tiles under a tree's canopy or behind a roof, which hide people, and check every place in a still.
 - **People**: a pool of townsfolk, leaving out anyone who has a part of their own (Bo serves, so he does not queue). Give every actor an id that names the run, `${run}-${i}`, so a second copy of a character is allowed and two runs never share an actor.
 - **Movement**: the model has no walking, so schedule each walk to *end* when the model's event happens. Someone who must set off before the window starts begins part of the way along.
+- **Long walks**: when everyone crosses the town every round, a walk at the usual 2.5 tiles a second takes longer than a round. Either keep the places close together, or time-lapse: work out each walk's length with `findPath(town, from, to)` (exported by `simutown`) and pass `walkTo(target, { speed })` so that everyone arrives by a fixed moment of the round (`speedFor` in `cold-week.ts`). Say on screen that time is sped up if it shows.
 
 The film also cannot always keep up with the model.
 In the bakery, going through the door takes 0.8 s, but Bo sometimes serves a customer in less.
@@ -148,6 +152,8 @@ Each track waits until the film time of its next event, then acts:
 
 - **Say the rules on screen** before the run, in a caption: "about 18 customers an hour, at random", "Bo serves one at a time". The viewer must know that rules, not the author, decide.
 - **Show the state as a number.** Nobody can count a moving line. A label that updates whenever the state changes (`5 waiting` over the door) does the counting for them.
+- **Mark each person's state briefly.** `s.label(actor, text)` stays on them until `s.unlabel(actor)`. When five or more people share a place, longer labels collide: use one to three characters (`!` for a cold) and explain the mark in the first caption.
+- **Hold each caption long enough to read**: a second, plus a second per 15 characters. A computed caption has a length you do not know in advance, so compute its `hold` from the text.
 - **Say the result after the run**, with the number from many runs.
 - **Keep one camera on the action.** A run that happens in one place gets one still shot, at zoom 2 when it fits (15 tiles across). A model spread over the town needs zoom 1, or cuts between places at the moments the model marks as important.
 - **Keep the cast to what the frame can hold.** Fit the window and the time scale to that: at most a dozen or so people at once.
@@ -166,6 +172,6 @@ Check it as you would any scene ([Check stills](authoring.md#5-check-stills)), a
 The same three parts fit most ideas.
 Some starting points:
 
-- **Spread** (news, a cold, a habit): people move between a few places on a schedule, and when someone who has it meets someone who does not, it passes with a chance `p`. Log each move and each passing. Stage the places as groups of tiles, play each round as everyone walking to their place, then the passings as `s.link` and `s.ring`, and count `n of N` in a caption or label.
+- **Spread** (news, a cold, a habit): people move between a few places on a schedule, and when someone who has it meets someone who does not, it passes with a chance `p`. Log where everyone is each round and when each person caught it. Stage the places as groups of tiles, play each round as everyone walking to their place, then the passings as `s.link` and a short mark, and count `n of N` in a label. `scenes/cold-week.ts` is this pattern, whole.
 - **Choices** (which stall, which bench, which path): each person picks by a rule from what they see. Log the picks; show the totals as labels at the places.
 - **Markets** (offers and prices): rounds of offers between buyers and sellers. Log the offers; show a few as short speech bubbles and the rest as a running price label.

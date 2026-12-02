@@ -7,20 +7,45 @@
  * around the room's edge. Wall pieces (windows, pictures, the clock, shelves, the menu
  * board, the wall lamp) have no footprint and stand on the base row of the wall. See
  * "Interiors" in docs/STYLE.md and "A room" in docs/making-art.md.
+ *
+ * The first kit furnishes a home, a bakery, a cafe, a shop, a school, a post office and a
+ * hall. The expansion adds three floors and three wall looks (more-grounds.ts) and the
+ * furniture of a surgery, a smithy, a barn, an inn, a kitchen, a nursery and a fish shop,
+ * plus the soft furniture in four more colours (variants.ts).
  */
 import type { PropDef, TerrainDef } from '../../core/types';
+import { barnProps } from './barn';
 import { civicProps } from './civic';
+import { clinicProps } from './clinic';
+import { marketProps } from './fishshop';
 import { interiorTerrain as grounds } from './grounds';
 import { homeProps } from './home';
+import { innProps } from './inn';
+import { kitchenProps } from './kitchen';
 import { livingProps } from './living';
 import { moreTerrain } from './more-grounds';
-import { clinicProps } from './clinic';
-import { smithyProps } from './smithy';
+import { nurseryProps } from './nursery';
 import { shellProps } from './shell';
 import { shopProps } from './shops';
+import { smithyProps } from './smithy';
+import { variantProps } from './variants';
 
 /** The grounds of a room: floors, wall faces, and the ink outside the walls. */
-export const interiorTerrain: Record<string, TerrainDef> = { ...grounds, ...moreTerrain, ...smithyProps };
+export const interiorTerrain: Record<string, TerrainDef> = { ...grounds, ...moreTerrain };
 
 /** What stands in a room: furniture, windows, lamps, rugs, doormats. */
-export const interiorProps: Record<string, PropDef> = { ...shellProps, ...homeProps, ...livingProps, ...shopProps, ...civicProps, ...clinicProps, ...smithyProps };
+export const interiorProps: Record<string, PropDef> = {
+  ...shellProps,
+  ...homeProps,
+  ...livingProps,
+  ...shopProps,
+  ...civicProps,
+  ...clinicProps,
+  ...smithyProps,
+  ...barnProps,
+  ...innProps,
+  ...kitchenProps,
+  ...nurseryProps,
+  ...marketProps,
+  ...variantProps,
+};

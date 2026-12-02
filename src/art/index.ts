@@ -3,10 +3,12 @@ import { autumnProps, autumnTerrain } from './autumn';
 import { buildings } from './buildings';
 import { campProps, campTerrain } from './camp';
 import { characters } from './characters';
+import { downtownProps, downtownTerrain } from './downtown';
 import { fairProps, fairTerrain } from './fair';
 import { farmProps, farmTerrain } from './farm';
 import { gardenProps, gardenTerrain } from './garden';
 import { harborProps, harborTerrain } from './harbor';
+import { industrialProps, industrialTerrain } from './industrial';
 import { interiorProps, interiorTerrain } from './interior';
 import { natureProps } from './nature';
 import { streetProps } from './street';
@@ -29,6 +31,8 @@ export const packs: Record<string, { props: Record<string, PropDef>; terrain: Re
   farm: { props: farmProps, terrain: farmTerrain },
   fair: { props: fairProps, terrain: fairTerrain },
   camp: { props: campProps, terrain: campTerrain },
+  downtown: { props: downtownProps, terrain: downtownTerrain },
+  industrial: { props: industrialProps, terrain: industrialTerrain },
 };
 const packList = Object.values(packs);
 

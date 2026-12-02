@@ -74,7 +74,8 @@ export function lintProp(def: PropDef, key: string, open: Side[]): string[] {
       const share = (count.get(ground) ?? 0) / Math.max(1, coloured - (count.get('steel.0') ?? 0));
       if (share > 0.4) out.push(`${Math.round(share * 100)}% of it is ${ground}, a ground colour${tag}`);
     }
-    if ((count.get('steel.0') ?? 0) / Math.max(1, coloured) > 0.5 && coloured > 60) out.push(`more than half of it is ink${tag}`);
+    // a piece of a run (a fence post seen end-on) may be little more than its outline
+    if (!open.length && (count.get('steel.0') ?? 0) / Math.max(1, coloured) > 0.5 && coloured > 60) out.push(`more than half of it is ink${tag}`);
   });
   return out;
 }

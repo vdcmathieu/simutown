@@ -20,6 +20,7 @@
  */
 import type { Town } from '../core/types';
 import { defineTown, type PropSpec } from '../world/town';
+import { ironYardRooms } from './office-rooms';
 
 const LEGEND: Record<string, string> = {
   g: 'grass',
@@ -79,7 +80,7 @@ const PROPS: PropSpec[] = [
   { kind: 'container-stack', at: [0, 10] },
   { kind: 'oil-drum', at: [4, 9] },
   { kind: 'oil-drum-yellow', at: [4, 10] },
-  { kind: 'oil-drum-blue', at: [3, 9] },
+  { kind: 'oil-drum-blue', at: [5, 9] },
   { kind: 'lorry', at: [8, 9] },
   { kind: 'pallet-boxes', at: [12, 8] },
   { kind: 'forklift', at: [13, 8] },
@@ -131,6 +132,7 @@ const PROPS: PropSpec[] = [
 /** Iron Yard, the industrial pack's town. `describeTown(ironYard)` prints its map and places. */
 export const ironYard: Town = defineTown({
   name: 'Iron Yard',
+  interiors: ironYardRooms,
   terrain: TERRAIN,
   legend: LEGEND,
   props: PROPS,

@@ -48,7 +48,7 @@ A scene imports the library by name:
 | Import | What it has |
 |---|---|
 | `simutown` | The engine, safe in a browser: `scene`, `defineTown`, `describeTown`, the renderer, the built-in art and town, and the kits `makeCharacter` and `makeBuilding`. |
-| `simutown/towns` | The built-in towns: `willowSquare`, and seven one-screen settings (`mapleRow`, `frostHollow`, `blossomCourt`, `gullHarbor`, `orchardFarm`, `fairGreen`, `pineCamp`). |
+| `simutown/towns` | The built-in towns: `willowSquare`, and nine one-screen settings (`mapleRow`, `frostHollow`, `blossomCourt`, `gullHarbor`, `orchardFarm`, `fairGreen`, `pineCamp`, `towerPlaza`, `ironYard`). |
 | `simutown/player` | `mount`, which plays a scene in a web page. |
 | `simutown/node` | `renderVideo`, `renderStill` and `writePNG`, to render from your own Node scripts. |
 
@@ -133,7 +133,8 @@ Its doorways and corners have names such as `cafe.door`, which a script uses as 
 
 ![The map of Willow Square](docs/media/willow-square-map.png)
 
-Seven smaller towns, one screen each, set a scene somewhere else: an autumn street (`mapleRow`), a village under snow (`frostHollow`), a spring garden (`blossomCourt`), a harbour (`gullHarbor`), a farm (`orchardFarm`), a fair (`fairGreen`) and a camp in the woods (`pineCamp`).
+Nine smaller towns, one screen each, set a scene somewhere else: an autumn street (`mapleRow`), a village under snow (`frostHollow`), a spring garden (`blossomCourt`), a harbour (`gullHarbor`), a farm (`orchardFarm`), a fair (`fairGreen`), a camp in the woods (`pineCamp`), a business district of office towers (`towerPlaza`) and an industrial zone (`ironYard`).
+The last two have rooms: an open-plan floor, a cubicle farm, a meeting room, a lobby and a workshop floor.
 Each comes with a pack of art of its own, listed in [Making art](docs/making-art.md#packs).
 
 ![Gull Harbor at noon](docs/images/towns/gull-harbor.png)

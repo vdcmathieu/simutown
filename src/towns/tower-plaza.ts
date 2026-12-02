@@ -18,6 +18,7 @@
  */
 import type { Town } from '../core/types';
 import { defineTown, type PropSpec } from '../world/town';
+import { breakRoom, meetingRoom, receptionLobby, towerPlazaRooms } from './office-rooms';
 
 const LEGEND: Record<string, string> = {
   g: 'grass',
@@ -125,6 +126,7 @@ const PROPS: PropSpec[] = [
 /** Tower Plaza, the downtown pack's town. `describeTown(towerPlaza)` prints its map and places. */
 export const towerPlaza: Town = defineTown({
   name: 'Tower Plaza',
+  interiors: { ...towerPlazaRooms, 'tower-stepped': meetingRoom, bank: receptionLobby, canteen: breakRoom },
   terrain: TERRAIN,
   legend: LEGEND,
   props: PROPS,

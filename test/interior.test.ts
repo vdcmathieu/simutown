@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { buildings, interiorProps, interiorTerrain, natureProps, streetProps, terrain } from '../src/art';
+import { openSides as officeOpen } from '../src/art/interior/office';
 import { slotIndex } from '../src/core/palette';
 import type { Sprite } from '../src/core/sprite';
 import { willowSquare } from '../src/towns';
@@ -67,10 +68,13 @@ describe('interior props', () => {
       });
     } else {
       it(`${id}: no coloured pixel on the edge of its box, so its outline is closed`, () => {
+        const open: string[] = officeOpen[id] ?? [];
         for (const s of [def.sprite, ...(def.anim?.frames ?? [])]) {
           for (let y = 0; y < s.h; y++) {
             for (let x = 0; x < s.w; x++) {
               if (x > 0 && y > 0 && x < s.w - 1 && y < s.h - 1) continue;
+              // a piece of a run (a partition, a conveyor) is open where it joins the next piece
+              if ((x === 0 && open.includes('left')) || (x === s.w - 1 && open.includes('right')) || (y === 0 && open.includes('top'))) continue;
               const v = s.px[y * s.w + x]!;
               expect(v === 0 || v === INK, `${id} [${x}, ${y}]`).toBe(true);
             }

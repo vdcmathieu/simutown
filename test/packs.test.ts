@@ -7,14 +7,15 @@ import { describe, expect, it } from 'vitest';
 import { art, packs } from '../src/art';
 import { openSides as fairOpen } from '../src/art/fair';
 import { openSides as gardenOpen } from '../src/art/garden';
+import { openSides as industrialOpen } from '../src/art/industrial';
 import { openSides as winterOpen } from '../src/art/winter';
 import { FRAME_H, FRAME_W, TILE, type Town } from '../src/core/types';
-import { blossomCourt, fairGreen, frostHollow, gullHarbor, mapleRow, orchardFarm, pineCamp } from '../src/towns';
+import { blossomCourt, fairGreen, frostHollow, gullHarbor, ironYard, mapleRow, orchardFarm, pineCamp, towerPlaza } from '../src/towns';
 import { fmtTile, isWalkable, reachable } from '../src/world';
 import { lintProp, lintTerrain, type Side } from '../tools/pack-lint';
 
 /** Pieces that join a neighbour (a fence run, a string of bunting) leave their outline open on those sides. */
-const OPEN: Record<string, Record<string, Side[]>> = { fair: fairOpen, garden: gardenOpen, winter: winterOpen };
+const OPEN: Record<string, Record<string, Side[]>> = { fair: fairOpen, garden: gardenOpen, industrial: industrialOpen, winter: winterOpen };
 
 const TOWNS: Record<string, Town> = {
   autumn: mapleRow,
@@ -24,6 +25,8 @@ const TOWNS: Record<string, Town> = {
   farm: orchardFarm,
   fair: fairGreen,
   camp: pineCamp,
+  downtown: towerPlaza,
+  industrial: ironYard,
 };
 
 describe('expansion packs', () => {

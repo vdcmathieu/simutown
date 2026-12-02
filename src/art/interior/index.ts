@@ -11,7 +11,9 @@
  * The first kit furnishes a home, a bakery, a cafe, a shop, a school, a post office and a
  * hall. The expansion adds three floors and three wall looks (more-grounds.ts) and the
  * furniture of a surgery, a smithy, a barn, an inn, a kitchen, a nursery and a fish shop,
- * plus the soft furniture in four more colours (variants.ts).
+ * plus the soft furniture in four more colours (variants.ts). The office pack (office/)
+ * furnishes an open-plan floor, cubicles, a meeting room, a lobby, a break room, a server
+ * room and a workshop floor.
  */
 import type { PropDef, TerrainDef } from '../../core/types';
 import { barnProps } from './barn';
@@ -25,13 +27,14 @@ import { kitchenProps } from './kitchen';
 import { livingProps } from './living';
 import { moreTerrain } from './more-grounds';
 import { nurseryProps } from './nursery';
+import { officeProps, officeTerrain } from './office';
 import { shellProps } from './shell';
 import { shopProps } from './shops';
 import { smithyProps } from './smithy';
 import { variantProps } from './variants';
 
 /** The grounds of a room: floors, wall faces, and the ink outside the walls. */
-export const interiorTerrain: Record<string, TerrainDef> = { ...grounds, ...moreTerrain };
+export const interiorTerrain: Record<string, TerrainDef> = { ...grounds, ...moreTerrain, ...officeTerrain };
 
 /** What stands in a room: furniture, windows, lamps, rugs, doormats. */
 export const interiorProps: Record<string, PropDef> = {
@@ -48,4 +51,5 @@ export const interiorProps: Record<string, PropDef> = {
   ...nurseryProps,
   ...marketProps,
   ...variantProps,
+  ...officeProps,
 };

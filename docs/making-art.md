@@ -14,7 +14,7 @@ There are two ways to add to it:
 - **For one scene or a few**, make the art in a file of your own and register it at run time: `art.characters.lena = lena`. The scene imports that file before it uses the new id. This is what the samples on this page do.
 - **Without touching the built-in registry**, build your own (`const mine = { ...art, characters: { ...art.characters, lena } }`) and pass it to both `defineTown(spec, mine)` and `scene({ ..., art: mine }, ...)`. The film, the stills and the player all draw the scene with the art it was built with.
 - **For good**, add it to the built-in art under `src/art/`: a person to the cast in `src/art/characters/index.ts`, a building spec to `src/art/buildings/presets.ts`, a prop to `src/art/street/` or `src/art/nature/`, a ground to `src/art/terrain/`. Then `pnpm sheet` draws it and `pnpm check` tests its size and anchor (`test/art-contract.test.ts`).
-- **As a pack**, when the art belongs to a setting or a season of its own: a folder `src/art/<pack>/` whose `index.ts` exports its props and grounds, listed in `packs` in `src/art/index.ts`, with a one-screen town in `src/towns/` that shows it off. The seven built-in packs (`autumn`, `winter`, `garden`, `harbor`, `farm`, `fair`, `camp`) are the worked examples; see [Packs](#packs).
+- **As a pack**, when the art belongs to a setting or a season of its own: a folder `src/art/<pack>/` whose `index.ts` exports its props and grounds, listed in `packs` in `src/art/index.ts`, with a one-screen town in `src/towns/` that shows it off. The nine built-in packs (`autumn`, `winter`, `garden`, `harbor`, `farm`, `fair`, `camp`, `downtown`, `industrial`) are the worked examples; see [Packs](#packs).
 
 `scene()` and `defineTown()` take an `art` option of their own, but only to check names: the renderers of the CLI and the gallery always draw from the shared registry.
 Art that is passed that way and not registered builds without an error and is then skipped, with a warning such as `simutown render: unknown character "lena" skipped`.
@@ -339,8 +339,13 @@ A pack is a set of art for one setting or season, drawn together so that it read
 | `farm` | `orchardFarm` | `wheat`, `furrows` and `straw-yard`; hens, sheep, cows, a pig, ducks, a windmill, a silo, haystacks, crops and beehives. |
 | `fair` | `fairGreen` | A playground, a carousel, a bandstand, a maypole, market stalls, bunting and lantern strings, picnic blankets, painted benches, `lawn-striped`. |
 | `camp` | `pineCamp` | `forest-floor` and `scree`; firs and birches, tents, a campfire, a cave, a lookout, a deer, a rabbit and an owl. |
+| `downtown` | `towerPlaza` | `pavement` and `asphalt`; two glass towers, an office block, a studio, a brick office, a bank and a canteen from `makeOffice`; cars, a taxi and a van, a bus shelter, traffic lights, street lights, a water wall, a coffee cart, a sculpture, road markings. |
+| `industrial` | `ironYard` | `yard-concrete` and `rail-bed`; a factory with a chimney and its smoke, warehouses, a workshop, a gatehouse, a tank and a water tower; containers, a forklift, a lorry, wagons, a gantry crane, a chain-link fence and gate, floodlights. |
 
 The building kit and the interior kit grew with them: `pnpm sheet buildings` and `pnpm sheet interior` show the snow-roofed, thatched, slate, log and painted buildings, and the furniture of a surgery, a smithy, a barn, an inn, a kitchen, a nursery and a fish shop.
+The office pack (`src/art/interior/office/`, `pnpm tsx tools/pack.ts office`) is part of the interior kit: carpets, a window wall on the sky and a sheet-metal wall, desks and swivel chairs, cubicle partitions that join into runs, a meeting table, a reception desk, lift doors, a kitchenette, server racks, and a press, a conveyor and lockers for a workshop floor.
+It furnishes the rooms behind the doors of Tower Plaza and Iron Yard (`src/towns/office-rooms.ts`).
+The office buildings themselves come from `makeOffice` in `src/art/downtown/kit.ts`, which stacks a lobby, floors of glass and a flat roof from a short spec, as `makeBuilding` does for houses; the rules are in [Offices and works](STYLE.md#offices-and-works).
 
 To add a pack:
 

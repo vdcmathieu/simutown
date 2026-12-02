@@ -40,8 +40,8 @@ Two or three people carry the idea; anyone else is background, wandering, and sh
 **Willow Square** is the built-in town (`willowSquare`, exported by `simutown` and `simutown/towns`), with a square, shops, houses, a pond and a park, and a room behind every door but the shed's (see [Going inside](#going-inside)).
 Use it when the story fits a town square, which is most of the time.
 
-Seven smaller towns are built in too, each one screen (30 x 17 tiles) in a setting of its own.
-None of them has rooms: their doors are places to walk to, and `enter` works only in Willow Square.
+Nine smaller towns are built in too, each one screen (30 x 17 tiles) in a setting of its own.
+Tower Plaza and Iron Yard have rooms behind their doors, as Willow Square does; in the other seven a door is a place to walk to, and `enter` does not work.
 
 | Town | Setting |
 |---|---|
@@ -52,8 +52,14 @@ None of them has rooms: their doors are places to walk to, and `enter` works onl
 | `orchardFarm` | A farmyard with a windmill, a wheat field, a paddock, a pond and an orchard. |
 | `fairGreen` | A fair on the green: a playground, a market row, a bandstand, a carousel. |
 | `pineCamp` | A clearing in the woods: tents round a campfire by a stream, a cave across the bridge. |
+| `towerPlaza` | A business district: two office towers, an office block, a bank, a studio and a canteen round a paved plaza, a street with a crossing and a bus stop. Rooms: an open-plan floor (`tower`), a cubicle farm (`office-block`), a meeting room (`tower-stepped`), a reception lobby (`bank`), a studio and a break room (`canteen`). |
+| `ironYard` | An industrial zone: a factory with a chimney, warehouses, a yard of containers under a crane, a rail siding, a gatehouse at the fence. Rooms: the workshop floor (`factory`) and the gatehouse. |
 
 ![Frost Hollow at noon](images/towns/frost-hollow.png)
+
+![Tower Plaza at noon](images/towns/tower-plaza.png)
+
+![The open-plan floor behind the tower's door](images/towns/tower-floor.png)
 
 Whatever town you use, list its places before you script.
 `describeTown` prints the map, the props and every place name, so you can plan without seeing the picture:

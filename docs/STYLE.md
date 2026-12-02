@@ -173,7 +173,7 @@ A fringe exists only where the table says yes; any other pair meets in a hard, u
 
 ### Grounds of the packs
 
-The expansion packs (`src/art/<pack>/`) add fourteen grounds.
+The expansion packs (`src/art/<pack>/`) add eighteen grounds.
 Each joins the order above at its own priority; its pack's `index.ts` describes its edge.
 
 | Priority | Ground | Pack | May touch |
@@ -181,6 +181,10 @@ Each joins the order above at its own priority; its pack's `index.ts` describes 
 | 0.5 | `straw-yard`, earth with straw trodden in | farm | grass kinds, `dirt` (no seam), `soil`, `furrows`, `wheat`, `sand`, `plank`; `cobble` and `road` end-on only |
 | 0.5 | `forest-floor`, needles and leaf mould | camp | grass kinds, `dirt`, `scree`, `plank` |
 | 1.5 | `scree`, pale broken rock | camp | grass kinds, `forest-floor`, `dirt`, `cobble`, `plank` |
+| 1.5 | `yard-concrete`, pale slabs in a broken bond | industrial | grass kinds, `road`, `cobble`, `soil`, `sand`, `plank`, `rail-bed`; `dirt` end-on only |
+| 1.75 | `asphalt`, a road two or three tiles wide | downtown | `pavement` (the kerb), grass kinds, `cobble`; `dirt` end-on only |
+| 1.75 | `rail-bed`, ballast, sleepers and one track per row | industrial | `yard-concrete`, grass kinds |
+| 2.5 | `pavement`, pale slabs a step above the road | downtown | `asphalt`, `cobble`, grass kinds, `soil`, `basin` |
 | 3.5 | `furrows`, a ploughed field | farm | grass kinds, `wheat`, `straw-yard`, `dirt`, `soil`, `cobble`, `road`, `plank` |
 | 4 | `leaf-litter`, the lawn under fallen leaves | autumn | everything `grass` may touch; no edge against `grass` and `meadow` |
 | 4 | `petal-lawn`, the lawn under fallen blossom | garden | everything `grass` may touch; no edge against `grass` and `meadow` |
@@ -194,7 +198,9 @@ Each joins the order above at its own priority; its pack's `index.ts` describes 
 | 10 | `ice`, a frozen pond, walkable | winter | `snow`, `snow-path` |
 
 - The grounds of one pack are drawn to meet each other and the built-in grounds, as its town shows. Grounds of two different packs were never drawn to meet: keep a tile of grass between them (or of snow, between winter grounds only).
-- `garden-gravel` and `lawn-striped` share a priority, and so do `straw-yard` and `forest-floor`, and `sea` and `water`: each pair meets in a hard seam.
+- `garden-gravel` and `lawn-striped` share a priority, and so do `straw-yard` and `forest-floor`, `scree` and `yard-concrete`, `asphalt` and `rail-bed`, and `sea` and `water`: each pair meets in a hard seam.
+- `asphalt` and `pavement` do not meet the built-in `road`: a street of the downtown is `asphalt` from end to end. The lane of a works is the built-in `road` or `cobble`, so the two packs' grounds never touch.
+- Road markings (`lane-line`, `zebra-crossing`, `parking-bay`) and the dock's `hazard-stripes` are flat props laid on the ground, not grounds.
 - Freeze a pond with `ice`; `water` under `snow` has no edge.
 - In this table too, "grass kinds" means `grass`, `meadow` and `tall-grass` only. `leaf-litter`, `petal-lawn` and `lawn-striped` are lawns of their own and touch what their rows list.
 - Pairs that look as if they should meet and do not: `snow` and `sea`, `snow` and `wet-sand`, `ice` and `sea`, `wet-sand` and the grass kinds, and `snow-path` and `plank` (the one exception to the `plank` row above).
@@ -303,7 +309,7 @@ They are built from the same pieces and the same rules; each gets one feature th
 The `downtown` and `industrial` packs are the two places where buildings break the rules above.
 Everything else in this guide still holds for them: the ink outline, light from the upper left, three tones a ramp, a bright frame.
 
-- **Flat roofs.** An office or a works has no pitched roof. We see the top of its roof as a band 6 to 10 pixels tall in the wall's light tone, behind a parapet 2 or 3 pixels tall, with one or two things standing on it: a vent, a water tank, a stair hut, an antenna.
+- **Flat roofs.** An office or a works has no pitched roof. We see the top of its roof as a band 6 to 10 pixels tall in the wall's light tone (`steel.4` where the wall's ramp has nothing lighter than its face), behind a parapet 2 or 3 pixels tall with a 1-pixel pale lip, the one line of `steel.5` a building may carry. One or two things stand on a roof: a vent, a water tank, a stair hut, an antenna.
 - **Floors compress.** The ground floor keeps the scale of the town: 32 pixels tall, with a door a person fits (16 x 24, or a glass double door 32 wide) and a lobby window. Every floor above it is 14 to 18 pixels tall: a band of glass 8 to 10 pixels tall over a spandrel in the wall's colour. A tall building reads by the rhythm of its bands; it has no four-pane windows above the ground floor.
 - **Heights.** A small office has two or three floors. A block has four or five. A tower is the landmark of its town: at most 6 tiles wide and 10 tiles (160 pixels) tall, antenna included, and a town has one or two of them, of different heights and tops. A chimney stack is at most 8 tiles tall.
 - **Glass** is `sky.1` with a `sky.0` shadow along the top of a band and a few `sky.2` glints on a slant; mullions are the wall's shade, never ink. A band never has a glint on every pane.

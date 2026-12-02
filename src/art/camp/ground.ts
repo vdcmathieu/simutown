@@ -79,32 +79,37 @@ export const strayNeedles: Fringe = {
 };
 
 // ---------------------------------------------------------------------------------------
-// Scree: pale broken rock at the foot of a crag. Flat steel.4 with a few loose stones,
-// each a white top over a slate underside, and a hairline crack.
+// Scree: pale broken rock at the foot of a crag. Flat steel.4 with a few loose stones a
+// tone darker, each on a slate underside, a hairline crack and now and then a warm pebble.
+// No white in it: white chips on pale grey read as snow.
 // ---------------------------------------------------------------------------------------
 
 const stone = sprite(`
-  .55.
-  5553
   .33.
+  3333
+  .22.
 `);
 const chip = sprite(`
-  5
   3
+  2
 `);
 const crack = sprite(`
   33.
   ..3
 `);
 const grit = sprite('3.3');
+const pebble = sprite(`
+  aa
+  .2
+`);
 
 /** Four variants; marks sit on different rows and columns in each. */
 export const screeTiles: Sprite[] = [
   ground('steel.4', [stone, 2, 2], [grit, 10, 5], [chip, 12, 11], [crack, 4, 12]),
   ground('steel.4', [chip, 3, 4], [crack, 12, 1], [stone, 9, 8]),
-  ground('steel.4', [chip, 6, 1], [stone, 1, 9], [grit, 10, 14]),
-  ground('steel.4', [crack, 7, 6], [chip, 14, 8], [stone, 5, 12]),
+  ground('steel.4', [pebble, 6, 1], [stone, 1, 9], [grit, 10, 14]),
+  ground('steel.4', [crack, 7, 6], [pebble, 13, 8], [stone, 5, 12]),
 ];
 
-/** Rubble creeping over lower ground: the turf's lumps in stone, a white lip where they face the light. */
-export const rubble: Fringe = recolorFringe(turf, { 'moss.2': 'steel.4', 'moss.1': 'steel.5', 'moss.0': 'steel.3' });
+/** Rubble creeping over lower ground: the turf's lumps in stone, closed by a darker line that is slate on the shaded sides. */
+export const rubble: Fringe = recolorFringe(turf, { 'moss.2': 'steel.4', 'moss.1': 'steel.3', 'moss.0': 'steel.2' });

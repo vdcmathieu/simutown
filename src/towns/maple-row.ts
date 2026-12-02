@@ -100,8 +100,9 @@ const park: PropSpec[] = [
   { kind: 'berry-bush', at: [28, 11] },
   // on the ground
   ...each('acorns', [[4, 13], [7, 12]]),
-  ...each('fallen-leaves-red', [[10, 12], [12, 12], [9, 11], [28, 5]]),
-  ...each('fallen-leaves-gold', [[22, 12], [24, 12], [26, 15], [28, 13], [7, 4], [21, 3]]),
+  // a few thicker drifts, each under the tree that shed it
+  ...each('fallen-leaves-red', [[10, 12], [28, 5]]),
+  ...each('fallen-leaves-gold', [[24, 12], [26, 15], [7, 4]]),
   ...each('mushrooms-brown', [[2, 13], [25, 14]]),
 ];
 

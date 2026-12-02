@@ -5,16 +5,16 @@ import { compose, outlined } from './kit';
 // The harvest table: a trestle table with a red runner, and the harvest laid out on it.
 
 // The table alone, 18 pixels tall like the tables indoors: a 6-row top with one board
-// line, a 3-row apron, two stout legs. The runner lies across the middle and hangs over
-// the front.
+// line, a 3-row apron, two stout legs. The runner lies across the middle, light on the
+// top and a tone darker where it hangs over the front.
 const table = outlined(`
   ................................
-  .wwwwwwwwwwcyyyyyyyycwwwwwwwwwv.
-  .wwwwwwwwwwcyyyyyyyycwwwwwwwwwv.
-  .vvvvvvvvvvcyyyyyyyycvvvvvvvvvv.
-  .wwwwwwwwwwcyyyyyyyycwwwwwwwwwv.
-  .wwwwwwwwwwcyyyyyyyycwwwwwwwwwv.
-  .wwwwwwwwwwcyyyyyyyycwwwwwwwwwv.
+  .wwwwwwwwwwczzzzzzzzcwwwwwwwwwv.
+  .wwwwwwwwwwczzzzzzzzcwwwwwwwwwv.
+  .vvvvvvvvvvczzzzzzzzcvvvvvvvvvv.
+  .wwwwwwwwwwczzzzzzzzcwwwwwwwwwv.
+  .wwwwwwwwwwczzzzzzzzcwwwwwwwwwv.
+  .wwwwwwwwwwczzzzzzzzcwwwwwwwwwv.
   .vvvvvvvvvvaxxxxxxxxavvvvvvvvvu.
   .vvvvvvvvvvcyyyyyyyycvvvvvvvvvu.
   .uuuuuuuuuucyyyyyyyycuuuuuuuuuu.

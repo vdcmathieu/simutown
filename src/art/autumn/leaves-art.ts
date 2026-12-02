@@ -38,24 +38,27 @@ export const leafLitterTiles: Sprite[] = [
   ground('moss.2', [leafOrange, 6, 12]),
 ];
 
-// A raked pile of leaves: a mound with a sunlit top, loose leaves showing as flecks of
-// its light and shade. The red and gold piles are this drawing recoloured.
+// A raked pile of leaves: a flat mound with a sunlit rim along the upper left, shade along
+// the right and the foot, three whole leaves lying on it, and three leaf tips of different
+// sizes that break the outline: two on the crown, one on the right flank. The red and
+// gold piles are this drawing recoloured.
 export const leafPile = sprite(
   `
-  .......000......
-  .....00qqp00....
-  ...00qqqqppp0...
-  ..0qqqpqqpppo0..
-  .0qqppqqppoppo0.
-  .0qpppppqqppoo0.
-  0qqpoopppqppppo0
-  0qpppopppppoopo0
-  0ppqqpppoopppoo0
-  0oppqpppopppooo0
-  .0ooooooooooooo0
-  ..0000000000000.
+  .....0..........
+  ....0q0.........
+  ....0qq000000...
+  ...0qqqqqqppp00.
+  .00qqqqppqqppop0
+  0qqqppppppqopp0.
+  .0qpqqpppppppoo0
+  0qpppqoppppppo0.
+  0qppppppqqpppoo0
+  0ppppppppqoppoo0
+  0oooooooooooooo0
+  .0oooooooooooo0.
+  ..000000000000..
 `,
-  { anchor: [0, 12] },
+  { anchor: [0, 13] },
 );
 
 // A scatter of red maple leaves on the ground: seven of the lawn's red leaves, some of

@@ -3,26 +3,24 @@ import { sprite } from '../../core/sprite';
 // Autumn shrubs, on the recipe of the built-in bush: flat lobes, a shaded underside, a lit
 // rim along the upper left, a closed ink outline and a flat foot.
 
-// A shrub that has turned red, thin enough at the foot to show its two woody stems: a
-// tall lobe on the left, a small one tucked against its right side.
+// A shrub that has turned red: a tall lobe on the left and a small one tucked against
+// its right side, with one seam between them that runs down into the shaded foot.
 export const autumnBush = sprite(
   `
   .....0000.......
-  ...00zzyy00.00..
-  ..0zzyyyyyy0zy0.
+  ...00zzzy00.00..
+  ..0zzyyyyyy0zz0.
+  .0zyyyyyyyyxyyy0
   .0zyyyyyyyyxyyx0
-  .0zyyyyyyyyxyyx0
-  0zzyyyyyyyxxyyx0
-  0zyyxxyyyxzyyxx0
-  0zyyyyxxxyyyyyx0
-  0yyyyyyxyyyyyxx0
-  0xyyyyyxyyyyxx0.
-  .0xxxxxxxxxxx0..
-  ..000vu0vu000...
-  ....0vu0vu0.....
-  ....0000000.....
+  0zzyyyyyyyyxyyx0
+  0zyyyyyyyyyxyyx0
+  0zyyyyyyyyxxyyx0
+  0zyyyyyyyxxyyxx0
+  0xxyyyyxxxxyxxx0
+  .0xxxxxxxxxxxx0.
+  ..000000000000..
 `,
-  { anchor: [0, 14] },
+  { anchor: [0, 12] },
 );
 
 // A low, wide bush heavy with red berries: three green lobes, the middle one tallest,

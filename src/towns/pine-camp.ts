@@ -58,7 +58,7 @@ function each(kind: string, tiles: [number, number][]): PropSpec[] {
 
 const buildings: PropSpec[] = [
   { kind: 'log-cabin', at: [1, 5], id: 'ranger-cabin' },
-  { kind: 'boathouse', at: [24, 12], id: 'boat-shed' },
+  { kind: 'boathouse', at: [24, 12], id: 'boathouse' },
   ...each('stepping-stones', [[3, 6], [3, 7], [26, 13]]),
 ];
 
@@ -77,7 +77,7 @@ const camp: PropSpec[] = [
   { kind: 'sleeping-bag', at: [2, 12] },
   { kind: 'camp-lantern', at: [15, 8], id: 'lantern.camp' },
   { kind: 'camp-lantern', at: [7, 11], id: 'lantern.west' },
-  { kind: 'camp-lantern', at: [28, 14], id: 'lantern.shed' },
+  { kind: 'camp-lantern', at: [28, 14], id: 'lantern.boathouse' },
   { kind: 'campfire-ashes', at: [6, 13], id: 'old-fire' },
   { kind: 'woodpile', at: [14, 13] },
   { kind: 'chopping-block', at: [16, 13], id: 'chopping-block' },

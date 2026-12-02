@@ -104,7 +104,7 @@ export const canteen: PropDef = makeOffice({
   door: { tile: 2, kind: 'glass' },
   lobby: 'glass',
   canopy: 'orange',
-  tiers: [{ floors: 1, floorH: 11, glass: 8, panes: 6, band: true, roof: 9, things: [{ art: ventArt, at: 60 }] }],
+  tiers: [{ floors: 1, floorH: 14, glass: 8, panes: 6, band: true, roof: 9, things: [{ art: ventArt, at: 60 }] }],
   depth: 2,
   seed: 7,
 });

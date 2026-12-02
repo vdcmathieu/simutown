@@ -216,7 +216,7 @@ export const serverRoom = room('Server room', 9, ['wall-office', 'floor-vinyl'],
 export const managerOffice = room('Manager office', 10, ['wall-office', 'floor-carpet-sky'], 8, [
   { kind: 'trophy-shelf', at: [2, 2] },
   { kind: 'window-blinds', at: [5, 2] },
-  { kind: 'picture-flowers', at: [8, 2] },
+  { kind: 'picture-flowers', at: [7, 2] },
   { kind: 'office-plant', at: [1, 3] },
   { kind: 'binder-cupboard', at: [9, 3], id: 'binders' },
   { kind: 'floor-lamp', at: [8, 3] },

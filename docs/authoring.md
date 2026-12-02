@@ -53,7 +53,10 @@ Tower Plaza and Iron Yard have rooms behind their doors, as Willow Square does; 
 | `fairGreen` | A fair on the green: a playground, a market row, a bandstand, a carousel. |
 | `pineCamp` | A clearing in the woods: tents round a campfire by a stream, a cave across the bridge. |
 | `towerPlaza` | A business district: two office towers, an office block, a bank, a studio and a canteen round a paved plaza, a street with a crossing and a bus stop. Rooms: an open-plan floor (`tower`), a cubicle farm (`office-block`), a meeting room (`tower-stepped`), a reception lobby (`bank`), a studio and a break room (`canteen`). |
-| `ironYard` | An industrial zone: a factory with a chimney, warehouses, a yard of containers under a crane, a rail siding, a gatehouse at the fence. Rooms: the workshop floor (`factory`) and the gatehouse. |
+| `ironYard` | An industrial zone: a factory with a chimney, a warehouse and a workshop, a yard of containers under a crane, a rail siding, a gatehouse at the fence. Rooms: the workshop floor (`factory`) and the gatehouse. |
+
+Two more office rooms stand on their own, with no town around them: `serverRoom` and `managerOffice` (from `simutown/towns`).
+Pass one as a scene's `town` to set the whole scene inside it; its places have plain names, such as `door`.
 
 ![Frost Hollow at noon](images/towns/frost-hollow.png)
 

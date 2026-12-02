@@ -71,10 +71,10 @@ const defs: PropDef[] = [
     id: 'glasshouse',
     sprite: glasshouse,
     emissive: glasshouseGlow,
-    footprint: { w: 3, h: 1 },
+    footprint: { w: 3, h: 2 },
     lights: [
-      { dx: 10, dy: -14, radius: 30 },
-      { dx: 38, dy: -14, radius: 30 },
+      { dx: 10, dy: -18, radius: 32 },
+      { dx: 38, dy: -18, radius: 32 },
     ],
     places: { door: { dx: 1, dy: 1 } },
   },

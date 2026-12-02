@@ -155,7 +155,7 @@ describe('simutown MCP tools', () => {
     expect(await build(base.replace('{ scene, willowSquare }', '{ scene }'))).toMatch(
       /willowSquare comes from simutown: add it to the import, as in import \{ scene, willowSquare \}/,
     );
-    expect(await build(base.replace("bo.say('Hi');", 'bo.say(42 as never);'))).toMatch(/wrong type.*breaks after "fade in", at "bo says 42"/s);
+    expect(await build(base.replace("bo.say('Hi');", 'bo.say(42 as never);'))).toMatch(/bo\.say takes text in quotes, got 42/);
     const syntax = await build(base.trimEnd().slice(0, -3));
     expect(syntax).toMatch(/does not build/);
     expect(syntax).not.toContain(root);

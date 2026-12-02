@@ -62,7 +62,7 @@ describe('simutown MCP tools', () => {
     expect(text(await call('read_guide', { topic: 'style' }, { root }))).toMatch(/#/);
     const bad = await call('read_guide', { topic: 'nope' }, { root });
     expect(bad.isError).toBe(true);
-    expect(text(bad)).toMatch(/authoring, scene-api, making-art, style, mcp/);
+    expect(text(bad)).toMatch(/authoring, scene-api, simulation, making-art, style, mcp/);
     expect(text(guide)).toMatch(/Reading this through MCP: .*scene_info/);
     expect(text(await call('read_guide', { topic: 'mcp' }, { root }))).toMatch(/^# Using Simutown from an agent/);
 
@@ -295,7 +295,7 @@ describe('simutown MCP resources and prompt', () => {
     const root = project();
     const res = simutownResources();
     expect(res.map((r) => r.uri)).toEqual(expect.arrayContaining([
-      'simutown://docs/authoring', 'simutown://docs/scene-api', 'simutown://docs/making-art', 'simutown://docs/style', 'simutown://docs/mcp',
+      'simutown://docs/authoring', 'simutown://docs/scene-api', 'simutown://docs/simulation', 'simutown://docs/making-art', 'simutown://docs/style', 'simutown://docs/mcp',
       'simutown://townsfolk', 'simutown://towns/willowSquare',
     ]));
     const folk = JSON.parse(await res.find((r) => r.uri === 'simutown://townsfolk')!.read({ root })) as { id: string }[];

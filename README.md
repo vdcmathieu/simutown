@@ -224,12 +224,21 @@ With a bundler such as Vite, import it and the scene:
 ## Asking a coding agent to write a scene
 
 Simutown is built to be scripted by coding agents as well as by people.
-[`AGENTS.md`](AGENTS.md) tells any agent (OpenAI Codex reads it) how to write, check and render a scene, and Claude Code also loads the `simutown-scene` skill in [`.claude/skills/`](.claude/skills/simutown-scene/SKILL.md).
+[`AGENTS.md`](AGENTS.md) tells any agent (OpenAI Codex reads it) how to write, check and render a scene, and Claude Code also loads two skills from [`skills/`](skills/): [`simutown-scene`](skills/simutown-scene/SKILL.md) for scripted scenes, and [`simutown-simulation`](skills/simutown-simulation/SKILL.md) for scenes a seeded model decides, such as the queue in `scenes/busy-bakery.ts` (the guide is [Simulations](docs/simulation.md)).
+
+The skills come with the package, so a project that installed simutown can give them to Claude Code too:
+
+```bash
+mkdir -p .claude/skills && cp -R node_modules/simutown/skills/* .claude/skills/
+```
+
 Open the repository in your agent and ask for the scene in a sentence:
 
 > Write and render a 30-second scene in which Yuki explains to Kofi and Lin why the pond freezes from the top down.
 
 > Make a scene for my lesson on network effects: one person in the square starts using a new noticeboard, and more join each day.
+
+> Simulate a cold going round Willow Square: each day people visit three places, and anyone who meets someone with a cold catches it one time in four. Show a week, and the same week with half as many visits.
 
 The agent finds the places with `describeTown`, casts from the townsfolk, renders stills to check its work, and renders the film.
 Ask it for the stills too: they are the quickest way to review a scene.

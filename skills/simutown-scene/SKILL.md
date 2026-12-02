@@ -1,6 +1,6 @@
 ---
 name: simutown-scene
-description: Write, check and render a Simutown scene from a one-line request such as "a scene where a child asks the baker for bread". Use whenever someone asks for a new scene, film, animation or clip in this repository, or asks to change, fix, re-time or re-render one in scenes/.
+description: Write, check and render a Simutown scene from a one-line request such as "a scene where a child asks the baker for bread". Use whenever someone asks for a new scene, film, animation or clip in this repository, or asks to change, fix, re-time or re-render one in scenes/. When the events should come out of rules and chance (a queue, something spreading), use simutown-simulation instead.
 ---
 
 # Writing a Simutown scene
@@ -17,6 +17,12 @@ Your job: turn the request into a short, clear film, check it by looking at stil
 - The built-in town: `willowSquare` (`src/towns/willow-square.ts`), imported from `simutown`.
 - `scenes/`: the example scenes to copy from, such as `hello.ts`; `pnpm simutown list` lists them.
 - `examples/haggle.ts`: the worked example of the guide, in a town of its own (`examples/market.ts`).
+
+These paths are those of the Simutown repository, where the CLI runs as `pnpm simutown`.
+In a project that installed simutown, run `npx simutown` (or `pnpm simutown`), read the guides in `node_modules/simutown/docs/`, and list the places with `node --input-type=module -e "import { describeTown, willowSquare } from 'simutown'; console.log(describeTown(willowSquare))"`.
+With the simutown MCP server connected, its tools do every step: `read_guide`, `describe_town`, `list_townsfolk`, `write_scene`, `still`, `render`.
+
+If the scene should show what rules and chance produce, so that a model rather than you decides who does what, follow the `simutown-simulation` skill and `docs/simulation.md`.
 
 ## The loop
 
@@ -65,7 +71,7 @@ Your job: turn the request into a short, clear film, check it by looking at stil
    Check that the people who matter are in frame and not behind a roof or a tree, that bubbles and labels do not cover each other, that each caption is up when its beat needs it, and that dialogue is shot at zoom 2.
    Fix the script and look again until every beat reads.
 7. **Render**: `pnpm simutown render <name>` writes `out/<name>.mp4` (add `-o out/<name>.gif` for a GIF).
-8. **Run `pnpm check`**: it must pass with the new scene in `scenes/`.
+8. **Run `pnpm check`** in the Simutown repository: it must pass with the new scene in `scenes/`.
 
 ## Pacing rules
 

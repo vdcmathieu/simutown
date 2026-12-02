@@ -8,11 +8,12 @@ coverage/
 *.tgz
 
 # Agent and editor files: keep them local.
-# The one exception is the scene-writing skill, which the docs point readers to.
+# The exceptions are the links to the skills in skills/, which Claude Code loads from here.
 .claude/*
 !.claude/skills/
 .claude/skills/*
-!.claude/skills/simutown-scene/
+!.claude/skills/simutown-scene
+!.claude/skills/simutown-simulation
 .codex/
 .cursor/
 .aider*

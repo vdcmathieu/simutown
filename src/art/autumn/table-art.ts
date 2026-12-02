@@ -36,17 +36,17 @@ const pie = sprite(`
   0pppppppo0
   .00000000.
 `);
-// A stoneware jug of cider.
+// A stoneware jug of cider with a blue mark.
 const jug = sprite(`
   ..000..
-  ..0z0..
-  .00y00.
-  .0zyx0.
-  0zzyyx0
-  0zyyyx0
-  0zyyyx0
-  0zyyyx0
-  .0xxx0.
+  ..0c0..
+  .00b00.
+  .0cba0.
+  0ccbba0
+  0c99ba0
+  0cbbba0
+  0cbbba0
+  .0aaa0.
   ..000..
 `);
 // An apple.
@@ -58,4 +58,4 @@ const apple = sprite(`
 `);
 
 /** The table with a pumpkin, a pie, a jug and two apples standing on its top. */
-export const harvestTable = compose(32, 26, [table, 0, 8], [pumpkinSmall, 0, 4], [pie, 11, 8], [jug, 20, 2], [apple, 25, 7], [apple, 27, 10]);
+export const harvestTable = compose(32, 26, [table, 0, 8], [pumpkinSmall, 0, 4], [pie, 11, 8], [jug, 19, 2], [apple, 25, 8], [apple, 23, 10]);

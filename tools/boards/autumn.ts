@@ -11,16 +11,16 @@ const boards: Board[] = [
     town: mapleRow,
     hours: [12, 20.5],
     actors: [
-      // at the harvest table: a customer in front of it, the seller at its end
-      { character: 'bo', at: [16, 7], dir: 'up' },
+      // at the harvest table: the seller at one end, a customer at the other
       { character: 'ana', at: [18, 6], dir: 'left' },
+      { character: 'bo', at: [15, 6], dir: 'right' },
       // on the bench by the bonfire (the seat is 2 pixels in front of the bench's base line)
       { character: 'kofi', at: [19, 11.375], pose: 'sit' },
       // warming up beside the fire
       { character: 'lin', at: [17, 13], dir: 'right' },
-      // behind the oak's canopy, and in front of the barrow of leaves
+      // behind the oak's canopy, and at the handles of the barrow of leaves
       { character: 'otto', at: [4, 11] },
-      { character: 'mira', at: [8, 14], dir: 'up' },
+      { character: 'mira', at: [10, 13], dir: 'left' },
     ],
   },
 ];

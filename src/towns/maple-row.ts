@@ -70,7 +70,7 @@ const street: PropSpec[] = [
   { kind: 'lamp', at: [21, 6] },
   // after the rain
   { kind: 'rain-puddle', at: [4, 7] },
-  { kind: 'rain-puddle', at: [26, 8] },
+  { kind: 'rain-puddle', at: [22, 7] },
 ];
 
 const park: PropSpec[] = [
@@ -100,7 +100,7 @@ const park: PropSpec[] = [
   { kind: 'berry-bush', at: [28, 11] },
   // on the ground
   ...each('acorns', [[4, 13], [7, 12]]),
-  ...each('fallen-leaves-red', [[10, 12], [12, 12], [9, 11], [28, 6]]),
+  ...each('fallen-leaves-red', [[10, 12], [12, 12], [9, 11], [28, 5]]),
   ...each('fallen-leaves-gold', [[22, 12], [24, 12], [26, 15], [28, 13], [7, 4], [21, 3]]),
   ...each('mushrooms-brown', [[2, 13], [25, 14]]),
 ];

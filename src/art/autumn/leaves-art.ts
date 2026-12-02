@@ -1,5 +1,6 @@
-import { sprite, type Sprite } from '../../core/sprite';
+import { flipX, sprite, type Sprite } from '../../core/sprite';
 import { ground } from '../terrain/ground';
+import { compose } from './kit';
 
 // Fallen leaves: the lawn strewn with them (a ground), flat patches in red and gold, a
 // raked pile, acorns under the oak and a puddle after the rain. Grounds and flat patches
@@ -8,9 +9,9 @@ import { ground } from '../terrain/ground';
 // Three leaves, each in one ramp: an orange lozenge, a red one that leans and a gold one.
 // Three or four pixels across, so they read as leaves and not as speckle.
 const leafOrange = sprite(`
-  .pq.
+  pq..
   oppq
-  .op.
+  ..op
 `);
 const leafRed = sprite(`
   .zy
@@ -23,15 +24,17 @@ const leafGold = sprite(`
   .pq
 `);
 
-// The lawn in October: flat moss.2 with one to three fallen leaves a tile. Seven variants
-// whose leaves sit on different rows and columns, so a park shows no grid.
+// The lawn in October: flat moss.2 with nought, one or two fallen leaves a tile, a little
+// over one on average. Eight variants whose leaves sit on different rows and columns, so a
+// park shows no grid and stays calm under people.
 export const leafLitterTiles: Sprite[] = [
   ground('moss.2', [leafOrange, 2, 3], [leafRed, 10, 10]),
-  ground('moss.2', [leafGold, 11, 2], [leafOrange, 4, 9]),
-  ground('moss.2', [leafRed, 5, 1], [leafGold, 1, 11], [leafOrange, 10, 6]),
+  ground('moss.2', [leafGold, 11, 2]),
+  ground('moss.2', [leafRed, 5, 1], [leafOrange, 9, 7]),
   ground('moss.2', [leafOrange, 11, 5]),
-  ground('moss.2', [leafRed, 2, 6], [leafGold, 12, 12]),
-  ground('moss.2', [leafGold, 4, 8], [leafRed, 9, 2]),
+  ground('moss.2', [leafGold, 3, 11]),
+  ground('moss.2', [leafGold, 4, 8], [leafRed, 12, 13]),
+  ground('moss.2'),
   ground('moss.2', [leafOrange, 6, 12]),
 ];
 
@@ -55,50 +58,32 @@ export const leafPile = sprite(
   { anchor: [0, 12] },
 );
 
-// A scatter of red maple leaves on the ground.
-export const fallenLeavesRed = sprite(
-  `
-  ................
-  ..zy.......zy...
-  .yx.......yx....
-  ......zy........
-  .......yx...z...
-  ..z.........yy..
-  ..yy....zy...x..
-  ...x...yx.......
-  .............zy.
-  ....zy......yx..
-  ...yx....z......
-  .........yy.....
-  .zy.......x.....
-  ..yx...zy.......
-  ......yx........
-  ................
-`,
-  { anchor: [0, 16] },
+// A scatter of red maple leaves on the ground: seven of the lawn's red leaves, some of
+// them turned over.
+const leafRedTurned = flipX(leafRed);
+export const fallenLeavesRed = compose(
+  16,
+  16,
+  [leafRed, 1, 1],
+  [leafRedTurned, 8, 2],
+  [leafRed, 12, 6],
+  [leafRedTurned, 4, 6],
+  [leafRed, 8, 10],
+  [leafRedTurned, 1, 11],
+  [leafRed, 12, 12],
 );
 
-// A looser drift of small golden birch leaves.
-export const fallenLeavesGold = sprite(
-  `
-  ................
-  .....rq.........
-  ....qp.....r....
-  ...........qq...
-  ..r.........p...
-  ..qq...rq.......
-  ...p..qp........
-  .............rq.
-  .........r..qp..
-  ...rq....qq.....
-  ..qp......p.....
-  .............r..
-  .rq...rq.....qq.
-  ..qp...qp.....p.
-  ................
-  ................
-`,
-  { anchor: [0, 16] },
+// A looser drift of golden birch leaves, set lower in the tile.
+const leafGoldTurned = flipX(leafGold);
+export const fallenLeavesGold = compose(
+  16,
+  16,
+  [leafGold, 5, 2],
+  [leafGoldTurned, 11, 4],
+  [leafGold, 1, 6],
+  [leafGoldTurned, 7, 8],
+  [leafGold, 12, 10],
+  [leafGoldTurned, 3, 12],
 );
 
 // Acorns under the oak: three of them in their cups, and two brown oak leaves.

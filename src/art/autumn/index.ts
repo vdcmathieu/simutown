@@ -71,7 +71,7 @@ const defs: PropDef[] = [
     anim: { frames: bonfireFrames, fps: 3 },
     emissive: bonfireGlow,
     footprint: { w: 1, h: 1 },
-    lights: [{ dx: 8, dy: -9, radius: 48, slot: 'ochre.2', flicker: 0.4 }],
+    lights: [{ dx: 8, dy: -9, radius: 60, slot: 'ochre.2', flicker: 0.4 }],
     places: { front: { dx: 0, dy: 1 }, left: { dx: -1, dy: 0 }, right: { dx: 1, dy: 0 } },
   },
   // on the ground

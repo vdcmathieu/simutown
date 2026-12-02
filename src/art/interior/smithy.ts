@@ -21,9 +21,9 @@ const anvilArt = `
   ..wwwwwwwwwwwv..
   ..wwwwwwwwwwvv..
   ..vvvvvvvvvvvu..
-  ..vvuvvvvvvvvu..
-  ..vvuvvvvvuvvu..
-  ..vvvvvvvvuvvu..
+  ..vvvvvvvvvvvu..
+  ..vvvvvvvvvvvu..
+  ..vvvvvvuuuuvu..
   ..vvvvvvvvvvvu..
   ...uuuuuuuuuu...
   ................

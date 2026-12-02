@@ -7,7 +7,7 @@ import { Canvas, outlined } from './draw';
 const ENAMEL = ['5', '4', '3'] as const;
 
 // The surgery bed, head to the wall: a white iron frame, a pillow on a white sheet, and a
-// pale blue blanket with a red cross folded over the foot.
+// pale blue blanket with a green cross folded over the foot.
 function surgeryBedArt(): string {
   const c = new Canvas(16, 40);
   c.rect(2, 1, 12, 1, '5').rect(1, 2, 14, 4, '4').rect(14, 2, 1, 4, '3').rect(1, 6, 14, 1, '3').rect(1, 7, 14, 1, '0');
@@ -15,7 +15,7 @@ function surgeryBedArt(): string {
   c.rect(1, 8, 1, 25, '4').rect(14, 8, 1, 25, '3');
   c.rect(2, 8, 12, 14, '5').rect(3, 9, 10, 3, 'c').rect(3, 12, 10, 1, 'b').rect(2, 20, 12, 1, '4');
   c.rect(2, 21, 12, 10, 'f').rect(13, 21, 1, 10, '9').rect(2, 21, 12, 1, '5');
-  c.rect(7, 23, 2, 6, 'y').rect(5, 25, 6, 2, 'y');
+  c.rect(7, 23, 2, 6, 'h').rect(5, 25, 6, 2, 'h');
   c.rect(2, 31, 12, 2, '9');
   c.box(1, 33, 14, 1, 3, ENAMEL);
   c.rect(1, 37, 2, 2, '3').rect(13, 37, 2, 2, '2');
@@ -38,13 +38,13 @@ function screenArt(): string {
   return c.text();
 }
 
-// A medicine cabinet on the wall: a white box with one door, a red cross on it.
+// A medicine cabinet on the wall: a white box with one door, a green cross on it.
 function cabinetArt(): string {
   const c = new Canvas(16, 32);
   c.rect(1, 5, 14, 2, '5').rect(14, 5, 1, 2, '4').rect(2, 7, 12, 1, '3');
   c.rect(2, 8, 12, 15, '5').rect(13, 8, 1, 15, '4').rect(2, 22, 12, 1, '4');
   c.rect(3, 9, 10, 12, '4').rect(4, 10, 9, 11, '5');
-  c.rect(7, 12, 2, 7, 'y').rect(5, 14, 6, 3, 'y').rect(8, 12, 1, 7, 'x').rect(5, 16, 6, 1, 'x');
+  c.rect(7, 12, 2, 7, 'h').rect(5, 14, 6, 3, 'h').rect(8, 12, 1, 7, 'g').rect(5, 16, 6, 1, 'g');
   c.px(12, 15, '2');
   return c.text();
 }

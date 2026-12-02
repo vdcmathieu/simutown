@@ -1,11 +1,11 @@
 // More grounds for rooms: three floors and three wall looks.
 //
-//   floor-tile     pale blue and white checks, for a surgery, a fish shop, a bathroom
+//   floor-tile     white tiles with a pale blue one here and there, for a surgery or a bathroom
 //   floor-straw    trodden earth strewn with straw, for a barn or a stable
-//   floor-carpet   a warm golden carpet with a small woven motif, for an inn or a parlour
+//   floor-carpet   a warm golden carpet with a sparse woven motif, for an inn or a parlour
 //   wall-log       round logs laid on their side          (+ wall-log-base)
 //   wall-tile      white glazed tiles over a blue frieze  (+ wall-tile-base)
-//   wall-green     pale green paper, tone on tone         (+ wall-green-base)
+//   wall-green     cream paper with a pale green trellis  (+ wall-green-base)
 //
 // They follow grounds.ts: priority 21, not solid for floors, solid for walls, and the
 // wooden cap of the room as their fringe on the ink. Any upper row goes with any base row.
@@ -31,11 +31,17 @@ const marked = (base: Paint, marks: Mark[]): Paint => (x, y) => marks.find((m) =
 
 // --- floors -----------------------------------------------------------------------------
 
-// Checks of 8 pixels in white and the palest blue. The variants differ only by one small
-// mark (a glint in the corner of a blue tile, a worn corner on a white one), so the checks
-// run on from tile to tile and most tiles stay plain.
-const check: Paint = (x, y) => (((x >> 3) + (y >> 3)) % 2 === 0 ? 'c' : 'f');
-const tileFloor = [tile(check), tile(marked(check, [[9, 1, '5'], [10, 1, '5'], [9, 2, '5']])), tile(check), tile(marked(check, [[14, 14, 'b'], [13, 14, 'b'], [14, 13, 'b']]))];
+// White tiles of 8 pixels with the faintest joints (cream.1 on cream.2, on the right column
+// and the bottom row of each tile), so the floor stays quiet under people. Two looks in four
+// carry one pale blue tile, each at its own place, with a glint in its top-left corner:
+// about one blue tile to every two tiles of floor.
+const paved = (blue?: [tx: number, ty: number]): Paint => (x, y) => {
+  if (x % 8 === 7 || y % 8 === 7) return 'b';
+  if (!blue || x >> 3 !== blue[0] || y >> 3 !== blue[1]) return 'c';
+  const [gx, gy] = [x % 8, y % 8];
+  return (gx === 1 && (gy === 1 || gy === 2)) || (gx === 2 && gy === 1) ? '5' : 'f';
+};
+const tileFloor = [tile(paved()), tile(paved([1, 0])), tile(paved()), tile(paved([0, 1]))];
 
 // Trodden earth strewn with straw: pale stalks 4 to 6 pixels long with one bright end,
 // lying flat or leaning, one or two to a tile, on rows and columns of their own in each
@@ -54,16 +60,11 @@ const strawFloor = [
 ];
 
 // A fitted carpet the colour of straw gold (ochre.3), light and quiet like every floor,
-// with a small woven motif: a plus of ochre.2 around a brick heart, two to a tile on a
-// loose diagonal at a different offset in each variant.
+// with a small woven motif: a diamond of ochre.2, 3 pixels across. One to a tile on
+// average (none, one, one, two), each on rows and columns of its own.
 const pile: Paint = () => 'r';
-const motif = (x: number, y: number): Mark[] => [[x, y, 'z'], [x - 1, y, 'q'], [x + 1, y, 'q'], [x, y - 1, 'q'], [x, y + 1, 'q']];
-const carpetFloor = [
-  tile(marked(pile, [...motif(3, 4), ...motif(11, 12)])),
-  tile(marked(pile, [...motif(7, 2), ...motif(13, 9)])),
-  tile(marked(pile, [...motif(2, 10), ...motif(10, 6)])),
-  tile(marked(pile, [...motif(5, 13), ...motif(12, 3)])),
-];
+const motif = (x: number, y: number): Mark[] => [[x, y, 'q'], [x - 1, y, 'q'], [x + 1, y, 'q'], [x, y - 1, 'q'], [x, y + 1, 'q']];
+const carpetFloor = [tile(pile), tile(marked(pile, motif(4, 5))), tile(marked(pile, motif(11, 9))), tile(marked(pile, [...motif(7, 2), ...motif(13, 13)]))];
 
 // --- walls ------------------------------------------------------------------------------
 
@@ -92,12 +93,16 @@ const tileLooks = [glazed([0, 1]), glazed(), glazed([1, 0]), glazed(), glazed([1
 const frieze = (face: Paint): Paint => (x, y) => (y === 2 || y === 3 ? (x % 8 < 4 ? '9' : 'f') : y === 1 || y === 4 ? '4' : y > 4 ? face(x, y + 2) : face(x, y));
 const tileBaseLooks = [frieze(glazed()), frieze(glazed()), frieze(glazed())];
 
-// Pale green paper with a trellis of a deeper green, tone on tone, and here and there a
-// blossom on a crossing: four cream petals around a rose heart.
-const trellis = (bx: number, by: number): Paint => (x, y) => (x === bx && y === by ? '*' : Math.abs(x - bx) + Math.abs(y - by) === 1 ? 'c' : (x + y) % 8 === 0 || (x - y + 16) % 8 === 0 ? 'i' : 'j');
-// (-9, -9) is off the tile: three looks in four carry no blossom
-const greenLooks = [trellis(4, 4), trellis(-9, -9), trellis(-9, -9), trellis(-9, -9)];
-const dado: Paint = (x, y) => (y < 3 ? 'j' : y === 3 ? 'w' : y < 6 || y === 14 ? 'v' : y === 15 ? 'u' : x % 4 === 3 ? 'v' : 'w');
+// Cream paper with a trellis of the palest green, tone on tone: 1-pixel diagonals that
+// cross once a tile, so the lattice runs on from tile to tile and stays quiet behind what
+// hangs on the wall. Each look grows two leaves on the lattice (2 x 2, the same green), on
+// a loose diagonal at its own offset. The dado under it is panelled wood, with the paper
+// showing above.
+const lattice: Paint = (x, y) => ((x + y) % 16 === 0 || (x - y + 16) % 16 === 0 ? 'j' : 'c');
+const trellis = (...leaves: [x: number, y: number][]): Paint => (x, y) =>
+  leaves.some(([lx, ly]) => (x === lx || x === lx + 1) && (y === ly || y === ly + 1)) ? 'j' : lattice(x, y);
+const greenLooks = [trellis([3, 4], [11, 12]), trellis([12, 5], [5, 10]), trellis([6, 6], [13, 13]), trellis([2, 13], [10, 7])];
+const dado: Paint = (x, y) => (y < 3 ? lattice(x, y) : y === 3 ? 'w' : y < 6 || y === 14 ? 'v' : y === 15 ? 'u' : x % 4 === 3 ? 'v' : 'w');
 
 /** A floor or a wall of a room: the same priority and cap as the built-in ones. */
 function room(id: string, variants: Sprite[], solid: boolean): TerrainDef {
@@ -114,6 +119,6 @@ export const moreTerrain: Record<string, TerrainDef> = {
   'wall-log-base': room('wall-log-base', logBaseLooks.map((f) => skirted(f, ['u'])), true),
   'wall-tile': room('wall-tile', tileLooks.map((f) => upper('4', f)), true),
   'wall-tile-base': room('wall-tile-base', tileBaseLooks.map((f) => skirted(f, ['4', '9', '9', '9', '8'])), true),
-  'wall-green': room('wall-green', greenLooks.map((f) => upper('i', f)), true),
+  'wall-green': room('wall-green', greenLooks.map((f) => upper('b', f)), true),
   'wall-green-base': room('wall-green-base', [0, 1, 2].map(() => tile(dado)), true),
 };

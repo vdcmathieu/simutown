@@ -3,14 +3,15 @@
 import type { PropDef } from '../../core/types';
 import { Canvas, glow, outlined } from './draw';
 
-// A cradle seen from its side: a hood at the head, a pillow under it, a rose blanket, rockers.
+// A cradle seen from its side: a hood at the head, dark inside, the baby's bonnet at its
+// mouth against a rose blanket, on one thick rocker that curves up at both ends.
 const cradleArt = `
   ................
   ..wwwww.........
   .wwvvvvw........
-  .wvvuuvv........
-  .wvuccuv.**+**..
-  .wvuc5uv*****+..
+  .wvuuuuvv.......
+  .wvuuuccc**+**..
+  .wvuuuccc***+*..
   .wwwwwwwwwwwwww.
   .wvvvvvvvvvvvvu.
   .wvvvvvvvvvvvvu.
@@ -18,10 +19,10 @@ const cradleArt = `
   .wvvvvvvvvvvvvu.
   .wvvvvvvvvvvvvu.
   ..uuuuuuuuuuuu..
-  .w..v......u..u.
-  .wv..........vu.
-  ..wvv......vvu..
-  ....vvvvvvvv....
+  .wwwwwwwwwwwwwv.
+  .uvvvvvvvvvvvvu.
+  ...uuvvvvvvuu...
+  .....uuuuuu.....
   ................
 `;
 

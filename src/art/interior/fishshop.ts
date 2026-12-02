@@ -1,5 +1,5 @@
 // Shops: the fishmonger's counter with its bed of ice, buckets of cut flowers for a
-// florist, and rolls of cloth for a draper.
+// florist, and bolts of cloth for a draper.
 import type { PropDef } from '../../core/types';
 import { Canvas, outlined } from './draw';
 import { counterPlaces } from './shops';
@@ -66,29 +66,37 @@ const bunch = (a: string, b: string) => `
   ...hghg..
 `;
 
-// Three buckets of cut flowers: red, yellow and blue.
+// Three buckets of cut flowers: red, yellow and blue. The two at the sides stand on the
+// base line, the middle one a step behind them.
 function flowerBucketsArt(): string {
   const c = new Canvas(32, 21);
   [[2, 'y', 'x'], [12, 'q', 'p'], [22, '9', '8']].forEach(([x, a, b], i) => {
     const bx = x as number;
-    const y = i === 1 ? 1 : 3;
+    const y = i === 1 ? 5 : 7;
     c.stamp(bunch(a as string, b as string), bx - 1, y);
     c.stamp(bucket, bx, y + 6);
   });
   return c.text();
 }
 
-// Rolls of cloth standing in a low crate: five bolts of different heights and colours,
-// each with its pale cardboard core showing on top.
+/**
+ * A bolt of cloth lying on its side, 5 rows thick and `len` long: its round end turned to
+ * the viewer at the left, with the pale core it is wound on, then the cloth itself with a
+ * lit top row and a shaded underside. `l`, `b` and `s` are its light, base and shade letters.
+ */
+const bolt = (len: number, l: string, b: string, s: string): string =>
+  [`.${l.repeat(3)}${s}${l.repeat(len - 5)}`, `${l.repeat(5)}${s}${b.repeat(len - 6)}`, `${l.repeat(2)}c${l.repeat(2)}${s}${b.repeat(len - 6)}`, `${l.repeat(5)}${s}${b.repeat(len - 6)}`, `.${l.repeat(3)}${s.repeat(len - 4)}`].join('\n');
+
+// Bolts of cloth on a low crate, lying on their sides in a pile of three and two: teal,
+// rose and blue under plum and yellow, a loose end of the rose hanging over the front.
 function clothRollsArt(): string {
-  const c = new Canvas(32, 28);
-  const rolls: [x: number, top: number, base: string, shade: string][] = [[3, 4, '7', '6'], [9, 1, '*', '+'], [15, 5, 'e', 'd'], [21, 2, 'q', 'p'], [26, 6, '9', '8']];
-  for (const [x, top, base, shade] of rolls) {
-    c.rect(x, top + 1, 5, 20 - top, base).rect(x + 4, top + 1, 1, 20 - top, shade).rect(x + 1, top, 3, 1, base);
-    c.rect(x, top + 3, 5, 1, shade).px(x + 2, top + 1, 'c').px(x + 2, top + 2, 'b');
-  }
-  c.box(1, 17, 30, 2, 8, ['w', 'v', 'u']);
-  c.rect(1, 21, 29, 1, 'u').rect(10, 19, 1, 2, 'u').rect(21, 22, 1, 3, 'u');
+  const c = new Canvas(32, 22);
+  c.box(1, 11, 30, 2, 8, ['w', 'v', 'u']);
+  c.rect(1, 15, 29, 1, 'u').rect(10, 13, 1, 2, 'u').rect(21, 16, 1, 3, 'u');
+  c.stamp(bolt(10, '7', '7', '6'), 1, 7).stamp(bolt(10, '*', '*', '+'), 11, 7).stamp(bolt(10, 'f', '9', '8'), 21, 7);
+  c.stamp(bolt(11, 'e', 'e', 'd'), 5, 2).stamp(bolt(11, 'q', 'q', 'p'), 16, 2);
+  // a loose end of the rose cloth hangs over the front of the crate
+  c.rect(15, 12, 5, 5, '*').rect(19, 12, 1, 5, '+').rect(15, 16, 5, 1, '+');
   return c.text();
 }
 

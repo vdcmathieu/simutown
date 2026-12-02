@@ -47,23 +47,24 @@ function mangerArt(): string {
   return c.text();
 }
 
-// A saddle on its rack: red-brown leather over a teal blanket, an iron stirrup, a trestle.
+// A saddle on its rack, seen from the side: a low cantle at the left, a higher pommel at
+// the right and a seat that dips between them, over a teal blanket that hangs down both
+// sides of the trestle; the flap and an iron stirrup hang in front of the blanket.
 const saddleRackArt = `
   ................
-  ...yy...........
-  ..yzzy....yyyy..
-  ..yzyyyyyyzzyyx.
-  ..yzyyyyyyyyyyx.
-  .77yyyyyyyyyyx6.
-  .777yyyyyyyyx66.
-  .wwwyyyyyyyxwwv.
-  .vvvxyyyyyyxvvu.
-  ....xyyyyyyx....
-  ...wxyy33yyxu...
-  ...wvxx32xxvu...
+  ...........zz...
+  ...........yyx..
+  ..zzz......yyx..
+  ..yyyz.....yyx..
+  ..yyyyzzzzzyyx..
+  ..xyyyyyyyyyyx..
+  .7777yyyyyx7776.
+  .7777yyyyyx7776.
+  .7777yyyyyx7776.
+  .77777xxxx77776.
+  .66666632666666.
   ...wv.3..2.vu...
-  ..wv..3222..vu..
-  ..wv........vu..
+  ...wv.3222.vu...
   ..wv........vu..
   ..wv........vu..
   .wwv........vuu.

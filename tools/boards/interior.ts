@@ -38,6 +38,7 @@ const surgery = room('Surgery', 13, ['wall-tile', 'wall-tile-base', 'floor-tile'
   { kind: 'wall-mirror', at: [12, 2] },
   { kind: 'surgery-bed', at: [1, 4] },
   { kind: 'surgery-bed', at: [4, 4] },
+  { kind: 'candle-table', at: [6, 3] },
   { kind: 'chair', at: [7, 4] },
   { kind: 'teacher-desk', at: [7, 5] },
   { kind: 'folding-screen', at: [10, 3] },
@@ -122,8 +123,7 @@ const market = room('Market hall', 13, ['wall-plaster', 'wall-tile-base', 'floor
   { kind: 'window-wide', at: [5, 2] },
   { kind: 'wall-lamp', at: [9, 2] },
   { kind: 'flower-buckets', at: [7, 3] },
-  { kind: 'cloth-rolls', at: [10, 3] },
-  { kind: 'cloth-rolls', at: [12, 3] },
+  { kind: 'cloth-rolls', at: [11, 3] },
   { kind: 'fish-counter', at: [2, 5] },
   { kind: 'shop-counter', at: [9, 5] },
   { kind: 'flower-buckets', at: [1, 6] },
@@ -138,7 +138,7 @@ const boards: Board[] = [
   { name: 'smithy', town: smithy, actors: [{ character: 'idris', at: [3, 5], dir: 'right' }, { character: 'raj', at: [9, 4] }, { character: 'kofi', at: [6, 6], dir: 'left' }] },
   { name: 'barn', town: barn, actors: [{ character: 'otto', at: [5, 4], dir: 'up' }, { character: 'lin', at: [8, 5] }, { character: 'emil', at: [12, 5], dir: 'up' }] },
   // the innkeeper behind the bar, someone at the piano, a guest on the sofa
-  { name: 'inn', town: inn, actors: [{ character: 'tomas', at: [12, 4] }, seated('yuki', [4, 4], [8, 2], 'up'), seated('zara', [5, 6], [10, 0])] },
+  { name: 'inn', town: inn, actors: [{ character: 'tomas', at: [12, 4] }, seated('yuki', [4, 4], [8, -10], 'up'), seated('zara', [5, 6], [10, 0])] },
   // cooking at the range, rocking the cradle, a child by the tree
   { name: 'home', town: home, actors: [{ character: 'ana', at: [1, 4], dir: 'up' }, seated('pia', [7, 6], [8, 2], 'right'), { character: 'lin', at: [10, 5], dir: 'up' }] },
   // the fishmonger and a customer, the draper behind her counter

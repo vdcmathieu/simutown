@@ -139,8 +139,9 @@ export const innProps: Record<string, PropDef> = {
     id: 'piano-stool',
     sprite: outlined(pianoStoolArt()),
     footprint: { w: 1, h: 1 },
-    // the player faces the piano, their back to the room
-    seats: { seat: { x: 8, y: 2, dir: 'up' } },
+    // the player faces the piano, their back to the room, and sits behind the stool's base
+    // line like someone on a bar stool: the cushion shows under them and the leg below
+    seats: { seat: { x: 8, y: -10, dir: 'up' } },
   },
   'candle-table': {
     id: 'candle-table',

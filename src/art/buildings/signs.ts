@@ -4,12 +4,13 @@
  */
 import { sprite, type Sprite } from '../../core/sprite';
 import { canvas, done, paste } from './canvas';
+import { MORE_ICONS, MORE_SIGN_ICONS, type MoreSignIcon } from './sign-icons';
 
 /** The pictures a sign can carry. */
-export type SignIcon = 'cup' | 'loaf' | 'book' | 'letter' | 'bell' | 'scissors' | 'basket' | 'key';
+export type SignIcon = 'cup' | 'loaf' | 'book' | 'letter' | 'bell' | 'scissors' | 'basket' | 'key' | MoreSignIcon;
 
 /** Every icon, for menus and error messages. */
-export const SIGN_ICONS: readonly SignIcon[] = ['cup', 'loaf', 'book', 'letter', 'bell', 'scissors', 'basket', 'key'];
+export const SIGN_ICONS: readonly SignIcon[] = ['cup', 'loaf', 'book', 'letter', 'bell', 'scissors', 'basket', 'key', ...MORE_SIGN_ICONS];
 
 /** A sign, bracket included, is this big. */
 export const SIGN_W = 14;
@@ -35,6 +36,7 @@ const board = sprite(`
 
 // Icons are 8 wide and up to 7 tall, and sit centred on the board.
 const ICONS: Record<SignIcon, string> = {
+  ...MORE_ICONS,
   // a teal mug with a handle and a curl of steam
   cup: `
     ..3.3...

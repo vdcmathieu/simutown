@@ -15,12 +15,14 @@ import { makeBuilding } from './make';
 import { presetSpecs } from './presets';
 
 export { type Canvas, Layers, type Part } from './canvas';
-export { door, DOOR_STYLES, type DoorStyle, type Paint, PAINTS } from './doors';
+export { door, DOOR_STYLES, type DoorStyle, doorHeight, doorWidth, type Paint, PAINTS } from './doors';
 export { awning, AWNING_COLORS, type AwningColor, awningWidth, flowerBox, lantern, shutter, SHUTTER_COLORS, type ShutterColor, step } from './extras';
 export { makeBuilding } from './make';
 export { presetSpecs } from './presets';
 export { roof, ROOF_COLORS, ROOF_FORMS, type RoofColor, type RoofForm, type RoofSpec } from './roofs';
 export { bellTurret, chimney, clockFace, clockTurret, dormer, type RoofPiece } from './rooftop';
+export { snowChimney } from './snow';
+export { steeple, TURRET_KINDS, type TurretKind, TURRETS, ventTurret } from './turrets';
 export { sign, SIGN_ICONS, type SignIcon } from './signs';
 export { type Plan, planBuilding } from './plan';
 export type { At, BuildingSpec, DoorSpec, RoofChoice, SignSpec, WindowSpec } from './spec';

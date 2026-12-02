@@ -6,17 +6,19 @@
  * grid, and their base is the light tone of the ramp.
  */
 import type { Slot } from '../../core/palette';
-import { sprite, type Sprite } from '../../core/sprite';
+import { flipX, sprite, type Sprite } from '../../core/sprite';
 import { type Canvas, fill, INK, rect } from './canvas';
 
 /**
  * Wall materials. `plaster` is cream, `yellow` pale yellow plaster, `timber` cream plaster in a
  * wood frame; `brick`, `stone` and `planks` show a few joints of their material.
+ * `blue` and `rose` are washed plaster in pale blue and pale pink, `log` is a cabin wall of
+ * round logs with their ends showing at the corners, and `planks-red` is a barn's painted boards.
  */
-export type WallKind = 'plaster' | 'yellow' | 'timber' | 'brick' | 'stone' | 'planks';
+export type WallKind = 'plaster' | 'yellow' | 'timber' | 'brick' | 'stone' | 'planks' | 'blue' | 'rose' | 'log' | 'planks-red';
 
 /** Every wall kind, for menus and error messages. */
-export const WALL_KINDS: readonly WallKind[] = ['plaster', 'yellow', 'timber', 'brick', 'stone', 'planks'];
+export const WALL_KINDS: readonly WallKind[] = ['plaster', 'yellow', 'timber', 'brick', 'stone', 'planks', 'blue', 'rose', 'log', 'planks-red'];
 
 /** Height of a ground storey, its 4-pixel plinth included, and of the storey above it. */
 export const GROUND = 32;
@@ -80,6 +82,49 @@ const stone = sprite(`
 
 // Upright boards, 6 pixels wide.
 const planks = sprite('wwwwwv');
+// The same boards under red paint.
+const redPlanks = sprite('zzzzzy');
+
+// Round logs, 6 rows each: a lit back, a shaded belly and the dark gap to the next log.
+// A few short checks in the grain, far apart, at a different place on every log.
+const logs = sprite(`
+  wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+  wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+  wwwwwwwwvvvvvwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+  wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+  uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu
+  wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+  wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwvvvvwwwwwwwwww
+  wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+  wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+  uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu
+  wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+  wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+  wwwwwwwwwwwwwwwwwwwwwvvvvvvwwwwwwwwwwwwwwwwwwwww
+  wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+  uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu
+  wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+  wwwvvvvwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+  wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwvvvvvww
+  wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+  uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu
+`);
+// The sawn end of each log at a corner of the cabin: a ring around its heart, 4 wide, and
+// the dark line where the end wall's logs cross the front's.
+const logEnds = sprite(`
+  uwwuu
+  wvvwu
+  wvvwu
+  wvvwu
+  uwwuu
+  uuuuu
+`);
+/** A log wall's corners are this wide: the log ends and their line. */
+export const LOG_CORNER = logEnds.w;
 
 const flat = (ch: string): Sprite => sprite(ch);
 
@@ -87,9 +132,11 @@ interface WallLook {
   fill: Sprite;
   /** The eave's shadow on this material. */
   shade: Slot;
-  /** The 2-pixel string course between storeys: its lit row and its shade row. */
-  course: readonly [Slot, Slot];
+  /** The 2-pixel string course between storeys: its lit row and its shade row. Logs have none. */
+  course?: readonly [Slot, Slot];
   timber?: boolean;
+  /** Log ends at both corners. */
+  logs?: boolean;
 }
 
 const LOOKS: Record<WallKind, WallLook> = {
@@ -99,6 +146,10 @@ const LOOKS: Record<WallKind, WallLook> = {
   brick: { fill: brick, shade: 'brick.1', course: ['cream.2', 'cream.0'] },
   stone: { fill: stone, shade: 'steel.3', course: ['steel.5', 'steel.3'] },
   planks: { fill: planks, shade: 'wood.1', course: ['wood.2', 'wood.0'] },
+  blue: { fill: flat('f'), shade: 'sky.1', course: ['cream.2', 'sky.1'] },
+  rose: { fill: flat('l'), shade: 'skin.a.0', course: ['cream.2', 'skin.a.0'] },
+  log: { fill: logs, shade: 'wood.1', logs: true },
+  'planks-red': { fill: redPlanks, shade: 'brick.1', course: ['cream.2', 'cream.0'] },
 };
 
 const beam = sprite(`
@@ -131,12 +182,17 @@ export interface WallSpec {
 export function wall(c: Canvas, s: WallSpec): void {
   const look = LOOKS[s.kind];
   fill(c, look.fill, s.x, s.top, s.w, s.base - s.top);
+  if (look.logs) {
+    // the right corner is the left one mirrored, so the dark line faces the wall on both
+    fill(c, logEnds, s.x, s.top, LOG_CORNER, s.base - s.top);
+    fill(c, flipX(logEnds), s.x + s.w - LOG_CORNER, s.top, LOG_CORNER, s.base - s.top);
+  }
   rect(c, look.shade, s.x, s.top, s.w, EAVE_SHADE);
   if (look.timber) fill(c, beam, s.x, s.top + EAVE_SHADE, s.w, TIMBER);
   if (s.storeys === 2) {
     const line = s.top + UPPER;
     if (look.timber) fill(c, beam, s.x, line - TIMBER, s.w, TIMBER);
-    else {
+    else if (look.course) {
       rect(c, look.course[0], s.x, line - 2, s.w, 1);
       rect(c, look.course[1], s.x, line - 1, s.w, 1);
     }
@@ -158,3 +214,6 @@ export function wallOutline(c: Canvas, s: WallSpec): void {
 
 /** Whether a wall kind has a timber frame (posts at the corners and beside the door). */
 export const isTimber = (kind: WallKind): boolean => LOOKS[kind].timber === true;
+
+/** Pixels at each end of the wall that its corners take: timber posts, or the ends of logs. */
+export const cornerWidth = (kind: WallKind): number => (LOOKS[kind].timber ? TIMBER : LOOKS[kind].logs ? LOG_CORNER : 0);

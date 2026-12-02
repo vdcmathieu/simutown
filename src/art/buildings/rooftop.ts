@@ -81,8 +81,8 @@ const belfry = sprite(`
 `);
 
 /** The school's bell turret, 22x23. It stands on the ridge. */
-export function bellTurret(color: RoofColor): RoofPiece {
-  const cap = roof({ w: 22, h: 12, form: 'hip', color, lean: 4 });
+export function bellTurret(color: RoofColor, snow = false): RoofPiece {
+  const cap = roof({ w: 22, h: 12, form: 'hip', color, lean: 4, snow });
   const l = new Layers(22, cap.h - 2 + belfry.h);
   l.put(belfry, 2, cap.h - 2);
   l.put(cap, 0, 0);
@@ -98,8 +98,8 @@ const finial = sprite(`
 `);
 
 /** The hall's clock turret, 31 wide: a plastered box with a clock face under a small hip roof. */
-export function clockTurret(color: RoofColor): RoofPiece {
-  const cap = roof({ w: 31, h: 14, form: 'hip', color, lean: 6 });
+export function clockTurret(color: RoofColor, snow = false): RoofPiece {
+  const cap = roof({ w: 31, h: 14, form: 'hip', color, lean: 6, snow });
   const boxW = 25;
   const boxH = 23;
   const box = canvas(boxW, boxH);
@@ -129,8 +129,10 @@ const dormerCap = sprite(`
 `);
 
 /** A dormer with a round attic window, 19x20. It sits on the slope, just above the eave. */
-export function dormer(color: RoofColor, lit: LitLook = 'warm'): RoofPiece {
+export function dormer(color: RoofColor, lit: LitLook = 'warm', snow = false): RoofPiece {
   const cap = tint({ w: dormerCap.w, h: dormerCap.h, px: new Uint8Array(dormerCap.px) }, color);
+  // under snow the cap's top turns white; its shade line keeps the roof's colour
+  if (snow) rect(cap, 'steel.5', 1, 1, cap.w - 2, 4);
   const boxW = 15;
   const boxH = 15;
   const box = canvas(boxW, boxH);

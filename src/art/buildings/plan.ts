@@ -4,13 +4,15 @@
  * what is valid, so an author (often a language model) can fix the spec in one go.
  */
 import { TILE } from '../../core/types';
-import { DOOR_H, DOOR_STYLES, type DoorStyle, doorWidth, type Paint, PAINTS } from './doors';
+import { DOOR_H, DOOR_STYLES, type DoorStyle, doorHeight, doorWidth, type Paint, PAINTS } from './doors';
 import { AWNING_COLORS, type AwningColor, awningWidth, lantern as lanternPart, SHUTTER_COLORS, SHUTTER_W, type ShutterColor } from './extras';
 import { FACE_W, HIP_LEAN, OVERHANG, ROOF_COLORS, ROOF_FORMS, type RoofColor, type RoofForm } from './roofs';
-import { bellTurret, chimney, CHIMNEY_RISE, clockFace, clockTurret, dormer } from './rooftop';
+import { chimney, CHIMNEY_RISE, clockFace, dormer } from './rooftop';
+import { SNOW_CHIMNEY_EXTRA } from './snow';
+import { TURRET_KINDS, type TurretKind, TURRETS } from './turrets';
 import { SIGN_ICONS, SIGN_W, type SignIcon } from './signs';
 import type { At, BuildingSpec, WindowSpec } from './spec';
-import { GROUND, isTimber, TIMBER, UPPER, WALL_KINDS, type WallKind } from './walls';
+import { cornerWidth, GROUND, isTimber, UPPER, WALL_KINDS, type WallKind } from './walls';
 import { LIT_LOOKS, type LitLook, WINDOW_KINDS, type WindowKind, windowSize } from './windows';
 
 
@@ -35,7 +37,7 @@ export interface Plan {
   tiles: number;
   storeys: 1 | 2;
   wall: WallKind;
-  roof: { form: RoofForm; color: RoofColor; h: number; join?: number };
+  roof: { form: RoofForm; color: RoofColor; h: number; join?: number; snow: boolean };
   /** Rows above the roof for a chimney or a turret. */
   top: number;
   /** First row of the wall (the eave covers two rows of it) and the row of the ink base line. */
@@ -47,7 +49,7 @@ export interface Plan {
   windows: PlannedWindow[];
   chimneyX?: number;
   dormerXs: number[];
-  turret?: 'bell' | 'clock';
+  turret?: TurretKind;
   awning?: { x: number; y: number; w: number; color: AwningColor };
   sign?: { x: number; y: number; icon: SignIcon };
   clock?: { x: number; y: number };
@@ -57,10 +59,7 @@ export interface Plan {
 const CHIMNEY_W = chimney.w;
 const DORMER_W = dormer('red').day.w;
 const DORMER_H = dormer('red').day.h;
-const TURRET = {
-  bell: { w: bellTurret('red').day.w, rise: bellTurret('red').rise },
-  clock: { w: clockTurret('red').day.w, rise: clockTurret('red').rise },
-} as const;
+const TURRET = Object.fromEntries(TURRET_KINDS.map((kind) => [kind, { w: TURRETS[kind]('red').day.w, rise: TURRETS[kind]('red').rise }])) as Record<TurretKind, { w: number; rise: number }>;
 const LANTERN_W = lanternPart.day.w;
 const CLOCK_W = clockFace.day.w;
 /** Pieces on a wall keep at least this many pixels apart. */
@@ -109,7 +108,9 @@ export function planBuilding(spec: BuildingSpec): Plan {
 
   // --- roof ---
   const roofSpec = spec.roof ?? {};
-  keys(roofSpec, ['form', 'color', 'height'], '"roof"');
+  keys(roofSpec, ['form', 'color', 'height', 'snow'], '"roof"');
+  if (roofSpec.snow !== undefined && typeof roofSpec.snow !== 'boolean') fail(`"roof.snow" must be true or false, got ${JSON.stringify(roofSpec.snow)}.`);
+  const snow = roofSpec.snow === true;
   const form = oneOf(roofSpec.form ?? (storeys === 2 ? 'hip' : 'gable'), ROOF_FORMS, 'roof form');
   const color = oneOf(roofSpec.color ?? 'red', ROOF_COLORS, 'roof colour');
   const narrow = spec.width <= 3;
@@ -122,7 +123,7 @@ export function planBuilding(spec: BuildingSpec): Plan {
   const lean = form === 'hip' ? HIP_LEAN : 0;
 
   // --- rooftop ---
-  const turret = spec.turret === undefined ? undefined : oneOf(spec.turret, ['bell', 'clock'] as const, 'turret');
+  const turret = spec.turret === undefined ? undefined : oneOf(spec.turret, TURRET_KINDS, 'turret');
   const wide = W > FACE_W;
   // A wide roof restarts its tiles at the join: under the turret if there is one, else at 80 pixels.
   const join = wide ? (turret ? W / 2 : FACE_W) : undefined;
@@ -179,7 +180,7 @@ export function planBuilding(spec: BuildingSpec): Plan {
   apart(roofSpans, 'on the roof');
 
   // --- rows ---
-  const top = Math.max(chimneyX !== undefined ? CHIMNEY_RISE : 0, turret ? TURRET[turret].rise : 0);
+  const top = Math.max(chimneyX !== undefined ? CHIMNEY_RISE + (snow ? SNOW_CHIMNEY_EXTRA : 0) : 0, turret ? TURRET[turret].rise : 0);
   const wallTop = top + roofH - 2;
   const wallH = GROUND + (storeys === 2 ? UPPER : 0);
   const base = wallTop + wallH;
@@ -189,7 +190,7 @@ export function planBuilding(spec: BuildingSpec): Plan {
 
   // --- the facade ---
   // Pieces stay clear of the wall's edge, and of the corner posts of a timber frame.
-  const edge = OVERHANG + (timber ? TIMBER : 0) + GAP;
+  const edge = OVERHANG + cornerWidth(wall) + GAP;
   const xMin = edge;
   const xMax = W - 1 - edge;
   /** Left edge of a piece `w` wide centred on `at`. Pieces lean outwards by the odd half pixel, so a facade can be mirror-symmetric. */
@@ -201,7 +202,7 @@ export function planBuilding(spec: BuildingSpec): Plan {
     if (s.x0 < xMin || s.x1 > xMax) {
       const half = w / 2;
       fail(
-        `${s.what} does not fit in the wall${timber ? ' between the corner posts' : ''}: it would cover ${tiles(s.x0)} to ${tiles(s.x1 + 1)} tiles. ` +
+        `${s.what} does not fit in the wall${timber ? ' between the corner posts' : cornerWidth(wall) ? ' between the log ends' : ''}: it would cover ${tiles(s.x0)} to ${tiles(s.x1 + 1)} tiles. ` +
           `Its centre "at" can be from ${tiles(xMin + half)} to ${tiles(xMax + 1 - half)} on this ${spec.width}-tile building.`,
       );
     }
@@ -214,11 +215,12 @@ export function planBuilding(spec: BuildingSpec): Plan {
   const paint = oneOf(spec.door.paint ?? 'red', PAINTS, 'door paint');
   const doorAt = num(spec.door.at, '"door.at"');
   const dw = doorWidth(style);
-  if (style === 'double') {
+  const wideDoor = dw === 32;
+  if (wideDoor) {
     if (!Number.isInteger(doorAt) || doorAt < 2 || doorAt > spec.width - 2) {
       const valid = Array.from({ length: Math.max(0, spec.width - 3) }, (_, i) => i + 2);
       fail(
-        `a double door covers two whole tiles, so "door.at" must be a whole number${valid.length ? `: ${list(valid)}` : ''}. Got ${doorAt}.` +
+        `a ${style} door covers two whole tiles, so "door.at" must be a whole number${valid.length ? `: ${list(valid)}` : ''}. Got ${doorAt}.` +
           (valid.length ? '' : ` A ${spec.width}-tile building is too narrow for one: use at least 4 tiles.`),
       );
     }
@@ -256,7 +258,7 @@ export function planBuilding(spec: BuildingSpec): Plan {
       const lit = oneOf(ws.lit ?? 'warm', LIT_LOOKS, 'lit look');
       const shutters = ws.shutters === undefined ? undefined : oneOf(ws.shutters, SHUTTER_COLORS, 'shutter colour');
       if (isUpper && (kind === 'tall' || kind === 'shop')) fail(`${what}: a ${kind} window only fits the ground floor. Upstairs use four-pane or round.`);
-      if (shutters && (kind === 'shop' || kind === 'round')) fail(`${what}: shutters hang on four-pane and tall windows, not on a ${kind} one.`);
+      if (shutters && (kind === 'shop' || kind === 'round' || kind === 'hatch')) fail(`${what}: shutters hang on four-pane and tall windows, not on a ${kind} one.`);
       if (ws.box && (kind !== 'four-pane' || isUpper)) fail(`${what}: a flower box goes under a four-pane window on the ground floor.`);
       const { w, h } = windowSize(kind);
       const x = leftOf(num(ws.at, `${what} "at"`), w);
@@ -336,12 +338,12 @@ export function planBuilding(spec: BuildingSpec): Plan {
     tiles: spec.width,
     storeys,
     wall,
-    roof: { form, color, h: roofH, join },
+    roof: { form, color, h: roofH, join, snow },
     top,
     wallTop,
     base,
     depth,
-    door: { x: doorX, y: base - DOOR_H, w: dw, style, paint, step: spec.door.step === true, lanternXs, tile: style === 'double' ? doorAt - 1 : doorAt - 0.5 },
+    door: { x: doorX, y: base - doorHeight(style), w: dw, style, paint, step: spec.door.step === true, lanternXs, tile: wideDoor ? doorAt - 1 : doorAt - 0.5 },
     windows,
     chimneyX,
     dormerXs,

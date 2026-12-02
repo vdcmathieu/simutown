@@ -6,7 +6,9 @@ import { done, Layers } from './canvas';
 import { door } from './doors';
 import { awning, flowerBox, lantern, shutter, SHUTTER_W, step, STEP_H } from './extras';
 import { OVERHANG, roof } from './roofs';
-import { bellTurret, chimney, CHIMNEY_RISE, clockFace, clockTurret, dormer, type RoofPiece } from './rooftop';
+import { chimney, CHIMNEY_RISE, clockFace, dormer, type RoofPiece } from './rooftop';
+import { SNOW_CHIMNEY_EXTRA, snowChimney } from './snow';
+import { TURRETS } from './turrets';
 import { sign } from './signs';
 import { planBuilding } from './plan';
 import type { BuildingSpec } from './spec';
@@ -19,6 +21,7 @@ const GLASS: Record<WindowKind, { radius: number; cx: number; cy: number }> = {
   tall: { radius: 30, cx: 7, cy: 8 },
   shop: { radius: 36, cx: 14, cy: 5 },
   round: { radius: 20, cx: 5, cy: 5 },
+  hatch: { radius: 0, cx: 7, cy: 5 },
 };
 
 /**
@@ -70,14 +73,15 @@ export function makeBuilding(spec: BuildingSpec): PropDef {
 
   // --- openings ---
   for (const w of p.windows) {
-    l.put(windowPart(w.kind, w.lit), w.x, w.y);
+    const part = windowPart(w.kind, w.lit);
+    l.put(part, w.x, w.y);
     if (w.shutters) {
       const s = shutter(w.shutters, w.h - 2);
       l.put(s, w.x - (SHUTTER_W - 1), w.y);
       l.put(s, w.x + w.w - 1, w.y);
     }
     if (w.box) l.put(flowerBox, w.x, w.y + 11);
-    if (w.lit !== 'dark') {
+    if (part.lit) {
       const g = GLASS[w.kind];
       light(w.x + g.cx, w.y + g.cy, w.upper ? g.radius - 4 : g.radius, w.upper ? { ground: false } : {});
     }
@@ -97,19 +101,23 @@ export function makeBuilding(spec: BuildingSpec): PropDef {
   wallOutline(l.day, ws);
 
   // --- roof ---
-  l.put(roof({ w: W, h: p.roof.h, form: p.roof.form, color: p.roof.color, join: p.roof.join }), 0, p.top);
+  const { snow } = p.roof;
+  l.put(roof({ w: W, h: p.roof.h, form: p.roof.form, color: p.roof.color, join: p.roof.join, snow }), 0, p.top);
   const stand = (piece: RoofPiece, x: number, y: number): void => {
     l.put(piece, x, y);
     if (piece.lit && piece.glowAt) light(x + piece.glowAt[0], y + piece.glowAt[1], 16, { ground: false });
   };
   // a dormer sits on the slope with its sill just above the eave
   for (const x of p.dormerXs) {
-    const d = dormer(p.roof.color);
+    const d = dormer(p.roof.color, 'warm', snow);
     stand(d, x, p.top + p.roof.h - 5 - d.day.h);
   }
-  if (p.chimneyX !== undefined) l.put(chimney, p.chimneyX, p.top - CHIMNEY_RISE);
+  if (p.chimneyX !== undefined) {
+    if (snow) l.put(snowChimney, p.chimneyX, p.top - CHIMNEY_RISE - SNOW_CHIMNEY_EXTRA);
+    else l.put(chimney, p.chimneyX, p.top - CHIMNEY_RISE);
+  }
   if (p.turret) {
-    const t = p.turret === 'bell' ? bellTurret(p.roof.color) : clockTurret(p.roof.color);
+    const t = TURRETS[p.turret](p.roof.color, snow);
     stand(t, W / 2 - Math.floor(t.day.w / 2), p.top - t.rise);
   }
 
@@ -133,7 +141,7 @@ export function makeBuilding(spec: BuildingSpec): PropDef {
   const ridge = wallH + p.roof.h - 2;
 
   const places: Record<string, { dx: number; dy: number }> = { door: { dx: p.door.tile, dy: 1 } };
-  if (p.door.style === 'double') places['door-right'] = { dx: p.door.tile + 1, dy: 1 };
+  if (p.door.w === 32) places['door-right'] = { dx: p.door.tile + 1, dy: 1 };
 
   return {
     id: p.id,

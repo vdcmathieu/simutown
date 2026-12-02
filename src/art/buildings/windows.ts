@@ -11,8 +11,10 @@ import { litFrom, type Part, WARM } from './canvas';
  * - `tall`: the same with a third row of panes, 15x18. Ground floor only (schools, halls).
  * - `shop`: two windows side by side sharing a sill, 28x13. Ground floor only.
  * - `round`: an 11x11 attic window. Small walls, upper storeys and dormers.
+ * - `hatch`: a shut board hatch the size of a window, 15x13, for a hayloft or a store. No
+ *   glass, so it never lights up.
  */
-export type WindowKind = 'four-pane' | 'tall' | 'shop' | 'round';
+export type WindowKind = 'four-pane' | 'tall' | 'shop' | 'round' | 'hatch';
 /**
  * How a window looks when the lights are on.
  * `warm` is plain lamplight, `curtains` adds drawn-back drapes, `dark` stays unlit:
@@ -21,7 +23,7 @@ export type WindowKind = 'four-pane' | 'tall' | 'shop' | 'round';
 export type LitLook = 'warm' | 'curtains' | 'dark';
 
 /** Every window kind and lit look, for menus and error messages. */
-export const WINDOW_KINDS: readonly WindowKind[] = ['four-pane', 'tall', 'shop', 'round'];
+export const WINDOW_KINDS: readonly WindowKind[] = ['four-pane', 'tall', 'shop', 'round', 'hatch'];
 export const LIT_LOOKS: readonly LitLook[] = ['warm', 'curtains', 'dark'];
 
 const FOUR_PANE = `
@@ -91,7 +93,23 @@ const ROUND = `
   ...uuuuu...
 `;
 
-const ART: Record<WindowKind, string> = { 'four-pane': FOUR_PANE, tall: TALL, shop: SHOP, round: ROUND };
+const HATCH = `
+  .uuuuuuuuuuuuu.
+  .uwwwvwwwvwwwu.
+  .uwwwvwwwvwwwu.
+  .uvvvvvvvvvvvu.
+  .uwwwvwwwvwwwu.
+  .uwwwvwwwvwwwu.
+  .uwwwvwwwvwwwu.
+  .uwwwvwwwvqqwu.
+  .uvvvvvvvvvvvu.
+  .uwwwvwwwvwwwu.
+  .uuuuuuuuuuuuu.
+  wwwwwwwwwwwwwww
+  uuuuuuuuuuuuuuu
+`;
+
+const ART: Record<WindowKind, string> = { 'four-pane': FOUR_PANE, tall: TALL, shop: SHOP, round: ROUND, hatch: HATCH };
 
 /**
  * Drawn-back curtains: the top row of the glass and its two outer columns turn to a deeper
@@ -130,7 +148,7 @@ function curtains(art: string): Sprite {
 export function windowPart(kind: WindowKind = 'four-pane', lit: LitLook = 'warm'): Part {
   const art = ART[kind];
   const day = sprite(art);
-  if (lit === 'dark') return { day };
+  if (lit === 'dark' || kind === 'hatch') return { day };
   return { day, lit: lit === 'curtains' ? curtains(art) : litFrom(art, WARM) };
 }
 

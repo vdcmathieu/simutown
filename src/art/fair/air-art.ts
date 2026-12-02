@@ -1,0 +1,91 @@
+/**
+ * Things in the air: a kite that rides the wind above the green and a bunch of balloons
+ * tied to a peg. Both sway slowly; frames are the same pieces set a pixel apart.
+ */
+import { type Sprite, sprite } from '../../core/sprite';
+import { bar, canvas, inked, paste } from './kit';
+
+// A diamond kite in red and yellow quarters, short above the spar and long below it.
+const diamond = sprite(`
+  .....00.....
+  ....0zq0....
+  ...0zyqq0...
+  ..0zyyqqq0..
+  .0zyyyqqqq0.
+  0zyyyyqqqqp0
+  .0rqqqyyyx0.
+  .0rqqqyyyx0.
+  ..0qqqyyx0..
+  ..0qqqyyx0..
+  ...0qqyx0...
+  ...0qqyx0...
+  ....0qx0....
+  ....0qx0....
+  .....00.....
+`);
+const bowBlue = sprite(`
+  f9
+  98
+`);
+const bowPink = sprite(`
+  **
+  *+
+`);
+
+/** One frame of the kite, 16 x 64: the kite at the top, its tail swung `sway` pixels. */
+function kiteFrame(lift: number, sway: number): Sprite {
+  let s = canvas(16, 64);
+  const y0 = 2 + lift;
+  // the tail: an ink line that snakes down from the foot of the kite, with two bows
+  for (let i = 0; i < 16; i++) {
+    const x = 7 + Math.round(Math.sin((i + sway * 3) / 2.6) * 2) + (i > 8 ? sway : 0);
+    s = bar(s, x, y0 + 15 + i, 1, 1, '0');
+    if (i === 5) s = paste(s, bowBlue, x - 2, y0 + 15 + i);
+    if (i === 12) s = paste(s, bowPink, x + 1, y0 + 15 + i);
+  }
+  s = paste(s, diamond, 2 + (lift ? 1 : 0), y0);
+  return inked(s);
+}
+
+/** The kite's slow loop: it lifts and drifts a pixel while the tail swings. */
+export const kiteFrames: Sprite[] = [kiteFrame(0, 0), kiteFrame(1, 1), kiteFrame(0, 1), kiteFrame(1, 0)];
+
+// One balloon, 7 x 8, in role letters: L light, B base, S shade.
+const balloonArt = `
+  ..LBB..
+  .L5BBB.
+  .LBBBB.
+  LBBBBBS
+  LBBBBBS
+  .BBBBS.
+  .BBBSS.
+  ..BSS..
+`;
+const balloon = (L: string, B: string, S: string): Sprite =>
+  sprite(balloonArt.replace(/L/g, L).replace(/B/g, B).replace(/S/g, S));
+
+const peg = sprite(`
+  .ww.
+  wwvv
+  wvvu
+  .vu.
+`);
+
+/** One frame of the bunch, 16 x 36: three balloons leaning `dx` pixels on strings from a peg. */
+function bunchFrame(dx: number, dy: number): Sprite {
+  let s = canvas(16, 36);
+  // three strings from the peg to the knots
+  for (let r = 14; r < 31; r++) {
+    const t = (30 - r) / 16;
+    for (const reach of [-4, 0, 4]) s = bar(s, 7 + Math.round((reach + dx) * t), r, 1, 1, '0');
+  }
+  s = paste(s, peg, 6, 31);
+  s = inked(s);
+  s = paste(s, inked(paste(canvas(9, 10), balloon('f', '9', '8'), 1, 1)), 6 + dx, 5 + dy);
+  s = paste(s, inked(paste(canvas(9, 10), balloon('z', 'y', 'x'), 1, 1)), dx, 4 + dy);
+  s = paste(s, inked(paste(canvas(9, 10), balloon('r', 'q', 'p'), 1, 1)), 3 + dx, dy);
+  return s;
+}
+
+/** The bunch's slow sway: right, up, back. */
+export const balloonFrames: Sprite[] = [bunchFrame(0, 0), bunchFrame(1, 0), bunchFrame(1, 1), bunchFrame(0, 1)];

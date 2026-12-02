@@ -19,7 +19,7 @@ const warehouse = (id: string, wall: 'teal' | 'blue', roller: 'yellow' | 'red'):
 
 /** The buildings a `makeShed` spec can describe, by id. */
 export const shedSpecs: ShedSpec[] = [
-  // The landmark: brick, three teeth of glass and a stack six tiles tall.
+  // The landmark: brick, three teeth of glass and a stack nearly six tiles tall.
   {
     id: 'factory',
     width: 8,
@@ -30,7 +30,7 @@ export const shedSpecs: ShedSpec[] = [
     door: { at: 1, paint: 'blue' },
     windows: [{ x: 37, w: 24, lit: [0, 2] }],
     roller: { at: 4, w: 2, h: 28, paint: 'teal' },
-    chimney: 102,
+    chimney: 92,
     depth: 2,
   },
   warehouse('warehouse', 'teal', 'yellow'),

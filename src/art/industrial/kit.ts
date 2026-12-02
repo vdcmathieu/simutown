@@ -136,6 +136,11 @@ export class Works {
     for (const i of edge) px[i] = ink;
   }
 
+  /** The picture as it is, without an outline: for smoke and other things that carry no ink. */
+  plain(): Sprite {
+    return done(this.l.day, [0, this.H]);
+  }
+
   /** Outline the picture and return it as a prop anchored at its bottom-left corner. */
   finish(id: string, more: Partial<PropDef> = {}): PropDef {
     this.outline();

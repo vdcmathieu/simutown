@@ -1,0 +1,145 @@
+/**
+ * What moves goods about the yard, painted with the kit and seen from the side: a forklift,
+ * a lorry four tiles long, and a goods wagon and a tank wagon for the siding.
+ */
+import { sprite } from '../../core/sprite';
+import type { PropDef } from '../../core/types';
+import { PAINT, type PaintName, Works } from './kit';
+
+// A rubber tyre and an iron wagon wheel, each with its own ink.
+const tyre = sprite(`
+  ..0000..
+  .011110.
+  01122110
+  01245210
+  01244210
+  01122110
+  .011110.
+  ..0000..
+`);
+const railWheel = sprite(`
+  .00000.
+  0233320
+  0324230
+  0342230
+  0232220
+  .00000.
+`);
+
+/** A forklift facing right: mast and forks in front, a painted body under an overhead guard. */
+export function forklift(id: string, paint: PaintName): PropDef {
+  const t = PAINT[paint];
+  const k = new Works(2, 30);
+  // the mast and the fork carriage
+  k.rect('steel.2', 24, 1, 4, 26);
+  k.rect('steel.3', 24, 1, 1, 26);
+  k.rect('steel.1', 27, 1, 1, 26);
+  k.rect('steel.3', 28, 25, 3, 2);
+  k.rect('steel.2', 28, 12, 1, 13);
+  // the overhead guard and its posts
+  k.rect('steel.2', 4, 3, 19, 2);
+  k.rect('steel.3', 4, 3, 19, 1);
+  k.rect('steel.2', 4, 5, 2, 9);
+  k.rect('steel.2', 20, 5, 2, 9);
+  // the seat and the steering column
+  k.rect('brick.1', 7, 8, 3, 6);
+  k.rect('brick.0', 7, 12, 6, 2);
+  k.rect('steel.2', 16, 9, 2, 5);
+  k.rect('steel.1', 14, 8, 5, 1);
+  // the body, heavy at the back
+  k.rect(t.base, 2, 14, 21, 10);
+  k.rect(t.light, 2, 14, 21, 2);
+  k.rect(t.shade, 2, 22, 21, 2);
+  k.rect(t.shade, 21, 16, 2, 8);
+  k.rect('steel.1', 3, 18, 4, 3);
+  k.put(tyre, 3, 21);
+  k.put(tyre, 15, 21);
+  return k.finish(id, {
+    footprint: { w: 2, h: 1 },
+    places: { side: { dx: 0, dy: 1 } },
+    seats: { seat: { x: 11, y: -3, dir: 'right' } },
+    castHeight: 14,
+  });
+}
+
+/** A lorry facing right: a pale box body with a stripe behind a painted cab. */
+export function lorry(id: string, paint: PaintName): PropDef {
+  const t = PAINT[paint];
+  const k = new Works(4, 33);
+  // the chassis
+  k.rect('steel.2', 3, 24, 58, 3);
+  // the box body: a lid, then the side with a stripe
+  k.rect('cream.2', 1, 2, 44, 22);
+  k.rect('steel.5', 1, 2, 44, 3);
+  k.rect('cream.1', 1, 5, 44, 1);
+  k.rect('cream.1', 43, 6, 2, 18);
+  for (let x = 11; x < 43; x += 11) k.rect('cream.1', x, 7, 1, 16);
+  k.rect(t.base, 1, 13, 44, 4);
+  k.rect(t.shade, 1, 16, 44, 1);
+  k.ink(45, 2, 1, 23);
+  // the cab
+  k.rect(t.base, 46, 8, 16, 16);
+  k.rect(t.light, 46, 8, 16, 2);
+  k.rect(t.shade, 46, 22, 16, 2);
+  k.rect(t.shade, 51, 10, 1, 12);
+  k.rect('sky.1', 53, 11, 8, 6);
+  k.rect('sky.0', 53, 11, 8, 1);
+  k.dot('sky.2', 55, 14);
+  k.dot('sky.2', 56, 13);
+  k.rect('ochre.3', 61, 19, 1, 3);
+  k.rect('steel.4', 58, 24, 5, 3);
+  k.put(tyre, 6, 24);
+  k.put(tyre, 15, 24);
+  k.put(tyre, 49, 24);
+  return k.finish(id, { footprint: { w: 4, h: 1 }, places: { cab: { dx: 3, dy: 1 }, back: { dx: -1, dy: 0 } }, castHeight: 22 });
+}
+
+/** The underframe of a wagon: a sole bar, buffers at both ends and four iron wheels. */
+function underframe(k: Works): void {
+  const y = k.H - 9;
+  k.rect('steel.2', 3, y, 42, 3);
+  k.rect('steel.3', 3, y, 42, 1);
+  k.rect('steel.3', 1, y, 2, 3);
+  k.rect('steel.3', 45, y, 2, 3);
+  for (const x of [5, 13, 28, 36]) k.put(railWheel, x, y + 2);
+}
+
+/** A goods wagon: a plank van under a curved iron roof, with a painted sliding door. */
+export function goodsWagon(id: string, doorPaint: PaintName): PropDef {
+  const t = PAINT[doorPaint];
+  const k = new Works(3, 31);
+  k.rect('wood.1', 3, 6, 42, 16);
+  for (let x = 8; x < 45; x += 5) k.rect('wood.0', x, 7, 1, 15);
+  k.rect('wood.2', 3, 6, 2, 16);
+  k.rect('wood.0', 43, 6, 2, 16);
+  // the door
+  k.ink(17, 7, 14, 15);
+  k.rect(t.base, 18, 8, 12, 14);
+  k.rect(t.light, 18, 8, 12, 1);
+  k.rect(t.shade, 24, 9, 1, 13);
+  k.rect(t.shade, 18, 14, 12, 1);
+  // the roof
+  k.ink(1, 5, 46, 1);
+  k.rect('steel.3', 2, 2, 44, 3);
+  k.rect('steel.4', 4, 1, 40, 2);
+  k.rect('steel.5', 6, 1, 12, 1);
+  underframe(k);
+  return k.finish(id, { footprint: { w: 3, h: 1 }, places: { load: { dx: 1, dy: -1 } }, castHeight: 22 });
+}
+
+/** A tank wagon: a painted drum with a white band and a filler dome. */
+export function tankWagon(id: string, paint: PaintName): PropDef {
+  const t = PAINT[paint];
+  const k = new Works(3, 31);
+  k.rect('steel.3', 21, 2, 6, 4);
+  k.rect('steel.4', 21, 2, 6, 1);
+  k.ellipse(t.base, 2, 5, 14, 17);
+  k.ellipse(t.base, 32, 5, 14, 17);
+  k.rect(t.base, 9, 5, 30, 17);
+  k.tint(t.base, t.light, 2, 6, 44, 3);
+  k.tint(t.base, t.shade, 2, 17, 44, 5);
+  k.rect('steel.5', 22, 5, 4, 12);
+  k.rect('steel.4', 22, 17, 4, 5);
+  underframe(k);
+  return k.finish(id, { footprint: { w: 3, h: 1 }, castHeight: 20 });
+}

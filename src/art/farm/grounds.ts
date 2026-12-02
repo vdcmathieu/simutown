@@ -7,55 +7,66 @@ import { ground } from '../terrain/ground';
 // variants of one ground no two marks share a row and a column.
 
 // ---------------------------------------------------------------------------------------
-// Wheat: stands like tall grass, in sunny ochre.2. Three ears a tile: a pale, fat head
-// on an orange stalk, some of them leaning.
+// Wheat: stands like tall grass, in sunny ochre.2. Three ears a tile, each a pale head of
+// grains in two tiers on an orange stalk; one of the three leans.
 // ---------------------------------------------------------------------------------------
 
 const ear = sprite(`
-  rr
-  rr
-  .p
-  .p
+  .r.
+  rrr
+  .r.
+  rrr
+  .p.
+  .p.
 `);
 const earLean = sprite(`
-  .rr
-  rr.
-  p..
-  p..
+  ..r.
+  .rrr
+  .r..
+  rrr.
+  .p..
+  p...
 `);
-const earPair = sprite(`
-  r..r
-  r..r
-  .pp.
+const earShort = sprite(`
+  .r.
+  rrr
+  .p.
+  .p.
 `);
 
 /** Ripe wheat, four looks. */
 export const wheatTiles: Sprite[] = [
-  ground('ochre.2', [ear, 2, 1], [earLean, 10, 4], [earPair, 4, 11]),
-  ground('ochre.2', [earLean, 4, 5], [earPair, 10, 12], [ear, 12, 0]),
-  ground('ochre.2', [earPair, 1, 3], [ear, 8, 7], [earLean, 12, 10]),
-  ground('ochre.2', [ear, 6, 0], [earLean, 0, 9], [earPair, 9, 13]),
+  ground('ochre.2', [ear, 1, 0], [earLean, 9, 3], [earShort, 4, 10]),
+  ground('ochre.2', [earLean, 3, 4], [earShort, 11, 11], [ear, 12, 1]),
+  ground('ochre.2', [earShort, 0, 5], [ear, 7, 7], [earLean, 11, 9]),
+  ground('ochre.2', [ear, 5, 1], [earLean, 0, 9], [earShort, 9, 12]),
 ];
 
 // ---------------------------------------------------------------------------------------
-// Furrows: a ploughed field. Light earth (wood.2) in ridges 8 pixels apart: a broken pale
-// crest on top of each ridge and a 2-pixel trough of wood.1 between two. The troughs sit
-// on the same rows in every variant, so the furrows run on from tile to tile.
+// Furrows: a ploughed field. Light earth (wood.2) in ridges 8 pixels apart, with a
+// 2-pixel trough of wood.1 between two and a short pale crest on some ridges. A trough
+// enters and leaves every tile on the same two rows and wobbles by a pixel in between, so
+// the furrows run on from tile to tile and still look ploughed by hand, not ruled.
 // ---------------------------------------------------------------------------------------
 
-/** One tile of furrows; `a` and `b` are the crest marks of the upper and the lower ridge. */
-function furrowTile(a: string, b: string): Sprite {
-  const earth = 'wwwwwwwwwwwwwwww';
-  const trough = 'vvvvvvvvvvvvvvvv';
-  return sprite([earth, a, earth, earth, earth, trough, trough, earth, earth, b, earth, earth, earth, trough, trough, earth].join('\n'));
+const EARTH = 'wwwwwwwwwwwwwwww';
+// The four rows of a trough: straight, dipping in the middle, and rising near the right.
+const STRAIGHT = [EARTH, 'vvvvvvvvvvvvvvvv', 'vvvvvvvvvvvvvvvv', EARTH];
+const DIP = [EARTH, 'vvvvvwwwwwwwvvvv', 'vvvvvvvvvvvvvvvv', 'wwwwwvvvvvvvwwww'];
+const RISE = ['wwwwwwwwvvvvvwww', 'vvvvvvvvvvvvvvvv', 'vvvvvvvvwwwwwvvv', EARTH];
+const DIP_LEFT = [EARTH, 'vwwwwwvvvvvvvvvv', 'vvvvvvvvvvvvvvvv', 'wvvvvvwwwwwwwwww'];
+
+/** One tile of furrows: two ridges, each a crest row and the trough below it. */
+function furrowTile(crestA: string, troughA: string[], crestB: string, troughB: string[]): Sprite {
+  return sprite([EARTH, crestA, EARTH, EARTH, ...troughA, EARTH, crestB, EARTH, EARTH, ...troughB].join('\n'));
 }
 
 /** Ploughed furrows, four looks. */
 export const furrowTiles: Sprite[] = [
-  furrowTile('wwaaaawwwwwwwaaw', 'wwwwwwaaaaawwwww'),
-  furrowTile('wwwwwwwwaaaaawww', 'aaawwwwwwwwwwaaa'),
-  furrowTile('aaaaawwwwwwwwwww', 'wwwwwwwwwwaaaaww'),
-  furrowTile('wwwwwaaawwwwwwww', 'wwwaaaaawwwwwwww'),
+  furrowTile('wwaaaawwwwwwwwww', DIP, 'wwwwwwwwwaaawwww', STRAIGHT),
+  furrowTile(EARTH, STRAIGHT, 'aaawwwwwwwwwwwww', RISE),
+  furrowTile('wwwwwwwwwwaaaaww', DIP_LEFT, EARTH, DIP),
+  furrowTile('wwwwwaaawwwwwwww', RISE, 'wwwwwwwwwwwwaaaw', DIP_LEFT),
 ];
 
 // ---------------------------------------------------------------------------------------

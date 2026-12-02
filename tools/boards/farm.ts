@@ -11,8 +11,8 @@ const boards: Board[] = [
     town: orchardFarm,
     hours: [12, 20.5],
     actors: [
-      // at the pump, and at the door of the windmill
-      { character: 'ana', at: [8, 6], dir: 'up' },
+      // beside the pump, and at the door of the windmill
+      { character: 'ana', at: [9, 6], dir: 'left' },
       { character: 'otto', at: [16, 6] },
       // behind the haystack: only the head should show over the hay
       { character: 'kofi', at: [12, 7] },

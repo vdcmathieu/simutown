@@ -25,8 +25,9 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export function docFiles(root = ROOT): string[] {
   const files = ['README.md', 'AGENTS.md', 'CLAUDE.md'];
   for (const f of readdirSync(join(root, 'docs'))) if (f.endsWith('.md') && f !== 'scene-api.md') files.push(`docs/${f}`);
-  const skills = join(root, '.claude/skills');
-  if (existsSync(skills)) for (const d of readdirSync(skills)) if (existsSync(join(skills, d, 'SKILL.md'))) files.push(`.claude/skills/${d}/SKILL.md`);
+  // the skills live in skills/; .claude/skills/ only links to them
+  const skills = join(root, 'skills');
+  if (existsSync(skills)) for (const d of readdirSync(skills)) if (existsSync(join(skills, d, 'SKILL.md'))) files.push(`skills/${d}/SKILL.md`);
   return files.filter((f) => existsSync(join(root, f)));
 }
 

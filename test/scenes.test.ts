@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import busyBakery from '../scenes/busy-bakery';
+import coldWeek from '../scenes/cold-week';
 import dayAndNight from '../scenes/day-and-night';
 import hello from '../scenes/hello';
 import wordOfMouth from '../scenes/word-of-mouth';
@@ -20,6 +22,18 @@ interface Expectation {
 const scenes: Expectation[] = [
   { name: 'hello', scene: hello, lasts: [18, 23], cast: ['ana', 'bo', 'mira', 'kofi', 'lin'] },
   { name: 'word-of-mouth', scene: wordOfMouth, lasts: [45, 60], cast: ['ana', 'bo', 'mira', 'raj', 'zara', 'tomas', 'otto', 'yuki', 'kofi', 'lin'] },
+  {
+    name: 'busy-bakery',
+    scene: busyBakery,
+    lasts: [50, 60],
+    cast: ['ana', 'tomas', 'mira', 'yuki', 'kofi', 'lin', 'otto', 'raj', 'zara', 'emil', 'noor', 'idris', 'pia'],
+  },
+  {
+    name: 'cold-week',
+    scene: coldWeek,
+    lasts: [45, 55],
+    cast: ['ana', 'pia', 'emil', 'mira', 'otto', 'idris', 'kofi', 'lin', 'noor', 'raj', 'tomas', 'yuki'],
+  },
   { name: 'day-and-night', scene: dayAndNight, lasts: [28, 34], cast: ['bo', 'ana', 'otto', 'mira', 'tomas', 'emil'] },
 ];
 

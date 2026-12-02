@@ -5,8 +5,8 @@
 import type { Slot } from '../../core/palette';
 import { type Canvas, glazed, type Part, rect } from '../buildings/canvas';
 
-/** The wall materials of an office: concrete, cream or pale yellow plaster, brick, teal sheet metal. */
-export type WallKind = 'concrete' | 'plaster' | 'yellow' | 'brick' | 'teal';
+/** The wall materials of an office: concrete, cream or pale yellow plaster, brick, teal sheet metal, pale blue panels. */
+export type WallKind = 'concrete' | 'plaster' | 'yellow' | 'brick' | 'teal' | 'sky';
 
 /** The tones of a wall: the parapet's lit lip, the face, its shade, and the deepest line. */
 export interface Wall {
@@ -25,6 +25,8 @@ export const WALLS: Record<WallKind, Wall> = {
   yellow: { lip: 'cream.2', base: 'ochre.3', shade: 'cream.1', deep: 'cream.0', joints: 'none' },
   brick: { lip: 'steel.4', base: 'brick.2', shade: 'brick.1', deep: 'brick.0', joints: 'bricks' },
   teal: { lip: 'steel.5', base: 'teal.1', shade: 'teal.0', deep: 'teal.0', joints: 'seams' },
+  // Pale blue panels: their shade is the colour of the glass, so the mullions vanish and a band reads as one ribbon.
+  sky: { lip: 'steel.5', base: 'sky.2', shade: 'sky.1', deep: 'sky.0', joints: 'none' },
 };
 
 /** A well-mixed hash of three integers, 0..1. The same inputs always give the same value. */

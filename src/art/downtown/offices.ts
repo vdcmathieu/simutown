@@ -7,11 +7,11 @@ import type { PropDef } from '../../core/types';
 import { makeOffice } from './kit';
 import { acUnitsArt, antennaArt, antennaGlowArt, dishArt, skylightArt, stairHutArt, tankArt, ventArt } from './rooftop-art';
 
-/** The landmark: a glass tower in a cream frame, 5 tiles wide and 10 tall, with a red crown and an antenna. */
+/** The landmark: a tower of glass ribbons and pale blue panels, 5 tiles wide and 10 tall, with a red crown and an antenna. */
 export const tower: PropDef = makeOffice({
   id: 'tower',
   width: 5,
-  wall: 'plaster',
+  wall: 'sky',
   accent: ['brick.1', 'brick.0'],
   door: { tile: 2, kind: 'glass' },
   lobby: 'glass',

@@ -6,10 +6,11 @@ import { counterPlaces } from './shops';
 
 // A fish, head to the left: silver, an ink eye, a forked tail.
 const fish = `
-  .4444..2.
-  414444322
-  344443322
-  .3333..2.
+  ..44444...2
+  .4133333.22
+  33333333222
+  .2333332.22
+  ..22222...2
 `;
 /** The same fish in another colour: `light`, `base` and `shade` letters. */
 const fishIn = (light: string, base: string, shade: string) => fish.replace(/4/g, light).replace(/3/g, base).replace(/2/g, shade);
@@ -25,14 +26,13 @@ function fishCounterArt(): string {
   for (const x of [4, 19, 34]) c.rect(x, 18, 11, 7, '3').rect(x + 1, 19, 10, 6, '5').rect(x + 1, 19, 10, 5, '4');
   c.rect(2, 21, 44, 2, '9').rect(45, 21, 1, 2, '8');
   c.rect(2, 26, 44, 1, '5').rect(2, 27, 44, 1, '3');
-  // the catch: silver fish on the left, two pink ones, a lemon; the middle stays low
-  c.stamp(fish, 3, 8).stamp(fish, 6, 11);
-  c.stamp(fishIn('*', '*', '+'), 17, 10).stamp(fishIn('*', '*', '+'), 23, 11);
+  // the catch, laid out apart so each fish reads: silver, pink, silver, and a lemon
+  c.stamp(fish, 3, 9).stamp(fishIn('*', '*', '+'), 15, 10).stamp(fish, 26, 9);
   c.stamp(`
     .qq.
     qrqp
     .pp.
-  `, 13, 7);
+  `, 15, 7);
   // the scale: a brass beam with two pans on a foot
   c.stamp(`
     ....q....
@@ -42,7 +42,7 @@ function fishCounterArt(): string {
     .q..q..p.
     ...qqp...
     ..qqqpp..
-  `, 35, 6);
+  `, 38, 6);
   return c.text();
 }
 

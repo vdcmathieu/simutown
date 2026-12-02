@@ -29,7 +29,6 @@ const LEGEND: Record<string, string> = {
   p: 'snow-path',
   i: 'ice',
   '=': 'cobble',
-  g: 'grass',
 };
 
 //          11111111112222222222
@@ -40,24 +39,90 @@ const TERRAIN = `
   ..............................
   ..............................
   ..............................
-  .......=======................
+  ..p....=======.........p......
   ppppppp=======pppppppppppppppp
   .........p....................
   .........p.....iiiii..........
   .........pp...iiiiiii.........
   ..........p..iiiiiiiii........
-  ..........p..iiiiiiiii........
+  ..........p..iiiiiiiiii.......
   ..........p...iiiiiiii........
   .........pp....iiiiii.........
   .........p....................
-  gg.......p....................
-  ggg......p....................
+  .........p....................
+  .........p....................
 `;
+
+/** `kind` on every tile of a list. */
+function each(kind: string, tiles: [number, number][]): PropSpec[] {
+  return tiles.map((at) => ({ kind, at }));
+}
 
 const buildings: PropSpec[] = [
   { kind: 'cottage-blue', at: [1, 4], id: 'cottage' },
   { kind: 'cafe', at: [8, 4], id: 'cafe' },
   { kind: 'house-brick', at: [22, 4], id: 'brick-house' },
+  { kind: 'shed', at: [26, 15], id: 'woodshed' },
+];
+
+const north: PropSpec[] = [
+  // trees behind and between the houses
+  ...each('snowy-pine', [[5, 3], [14, 3], [19, 2], [27, 3]]),
+  { kind: 'snowy-bare-tree', at: [17, 4], id: 'bare-tree.north' },
+  { kind: 'snowy-bush', at: [0, 4] },
+  { kind: 'snowy-lamp', at: [7, 4], id: 'lamp.cafe' },
+  { kind: 'snowy-lamp', at: [21, 4], id: 'lamp.brick-house' },
+  // the snow swept off the cafe's paving
+  { kind: 'snow-pile', at: [14, 5], id: 'snow-pile' },
+];
+
+const playCorner: PropSpec[] = [
+  { kind: 'snowman', at: [3, 9], id: 'snowman' },
+  { kind: 'snowman-hat', at: [6, 11], id: 'snowman.hat' },
+  { kind: 'snowballs', at: [4, 11], id: 'snowballs' },
+  { kind: 'sled', at: [1, 12], id: 'sled' },
+  { kind: 'sled-teal', at: [5, 8], id: 'sled.teal' },
+  { kind: 'snow-footprints', at: [3, 11] },
+  { kind: 'snow-footprints', at: [2, 10] },
+  { kind: 'snowy-bare-tree', at: [1, 9], id: 'bare-tree.west' },
+  { kind: 'ice-lantern', at: [8, 8] },
+  { kind: 'ice-lantern', at: [8, 13] },
+];
+
+const pond: PropSpec[] = [
+  { kind: 'ice-hole', at: [19, 11], id: 'ice-hole' },
+  { kind: 'sled-blue', at: [14, 12], id: 'sled.blue' },
+  { kind: 'ice-lantern', at: [12, 9] },
+  { kind: 'ice-lantern', at: [22, 13] },
+  { kind: 'snowy-rock', at: [12, 13] },
+  { kind: 'snowy-bush', at: [21, 8] },
+];
+
+const fireside: PropSpec[] = [
+  { kind: 'snowy-bench', at: [23, 9], id: 'bench' },
+  { kind: 'snowy-lamp', at: [25, 9], id: 'lamp.bench' },
+  { kind: 'brazier', at: [24, 11], id: 'brazier' },
+  { kind: 'fir-lights', at: [27, 10], id: 'fir' },
+  { kind: 'ice-lantern', at: [29, 11] },
+  { kind: 'snowy-pine', at: [28, 8] },
+];
+
+const woodyard: PropSpec[] = [
+  // a fence along the north and west sides of the yard, meeting at a corner
+  { kind: 'snowy-fence-h-left', at: [21, 14] },
+  ...each('snowy-fence-h', [[22, 14], [23, 14]]),
+  { kind: 'snowy-fence-h-right', at: [24, 14] },
+  ...each('snowy-fence-v', [[21, 15], [21, 16]]),
+  { kind: 'snowy-firewood', at: [23, 15], id: 'firewood' },
+  { kind: 'snowy-log', at: [22, 16] },
+];
+
+const south: PropSpec[] = [
+  { kind: 'snowy-bare-tree', at: [5, 15], id: 'bare-tree.south' },
+  { kind: 'snowy-rock', at: [3, 15] },
+  { kind: 'snowy-pine', at: [12, 16] },
+  { kind: 'snowy-bush', at: [16, 15] },
+  { kind: 'snow-footprints', at: [9, 15] },
 ];
 
 /** Frost Hollow, a snowy village green with a frozen pond. */
@@ -66,15 +131,17 @@ export const frostHollow: Town = defineTown(
     name: 'Frost Hollow',
     terrain: TERRAIN,
     legend: LEGEND,
-    props: [...buildings],
+    props: [...buildings, ...north, ...playCorner, ...pond, ...fireside, ...woodyard, ...south],
     places: {
       green: [6, 10],
       'path.west': [0, 6],
       'path.east': [29, 6],
       'path.south': [9, 16],
-      'pond.west': [11, 11],
+      'pond.west': [12, 11],
       'pond.middle': [17, 10],
       'pond.south': [17, 14],
+      fireside: [24, 13],
+      yard: [25, 16],
     },
   },
   withWinter,

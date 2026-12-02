@@ -77,7 +77,6 @@ const gull = standing(gullPostArt);
 const gullTurned = standing(gullPostTurnArt);
 const flag = harborFlagArt.map(standing);
 const umbrella = standing(beachUmbrellaArt);
-const deckChair = standing(deckChairArt);
 
 // The fish stall is the market stall with a blue awning and a tray of fish on its counter.
 const fishStall = withRows(recolor(stallArt, { 'brick.1': 'sky.1', 'brick.0': 'sky.0' }), 33, sprite(fishTrayArt));
@@ -85,15 +84,6 @@ const fishStall = withRows(recolor(stallArt, { 'brick.1': 'sky.1', 'brick.0': 's
 /** A beach umbrella: no footprint, so people walk and sit under it. Its pole is the middle of its two tiles. */
 function umbrellaProp(id: string, paint?: Paint): PropDef {
   return { id, sprite: paint ? recolor(umbrella, paint) : umbrella, castHeight: 30 };
-}
-
-/** A deck chair: solid, with one seat facing the viewer and a place to walk up to it. */
-function deckChairProp(id: string): PropDef {
-  return small(id, deckChair, {
-    places: { front: { dx: 0, dy: 1 } },
-    // feet land a pixel in front of the base line, so the sitter is drawn over the sling
-    seats: { seat: { x: 8, y: 1, dir: 'down' } },
-  });
 }
 
 /** A sailing boat that rides up and down a pixel. */
@@ -171,7 +161,11 @@ export const harborProps: Record<string, PropDef> = {
   'beach-umbrella-blue': umbrellaProp('beach-umbrella-blue', BLUE),
   'beach-umbrella-yellow': umbrellaProp('beach-umbrella-yellow', YELLOW),
   'beach-umbrella-teal': umbrellaProp('beach-umbrella-teal', TEAL),
-  'deck-chair': deckChairProp('deck-chair'),
+  // The sitter's feet land a pixel in front of the base line, so they are drawn over the sling.
+  'deck-chair': small('deck-chair', standing(deckChairArt), {
+    places: { front: { dx: 0, dy: 1 } },
+    seats: { seat: { x: 8, y: 1, dir: 'down' } },
+  }),
   'beach-towel': { id: 'beach-towel', sprite: standing(beachTowelArt), flat: true },
   sandcastle: small('sandcastle', standing(sandcastleArt), { castHeight: 8 }),
   seashells: { id: 'seashells', sprite: standing(seashellsArt), flat: true },

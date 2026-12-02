@@ -3,20 +3,22 @@ import { sprite } from '../../core/sprite';
 // Autumn shrubs, on the recipe of the built-in bush: flat lobes, a shaded underside, a lit
 // rim along the upper left, a closed ink outline and a flat foot.
 
-// A shrub that has turned red: a tall lobe on the left and a small one tucked against
-// its right side, with one seam between them that runs down into the shaded foot.
+// A shrub that has turned red: a crown lobe left of centre, a smaller lobe tucked under it
+// on the right and a low one in front on the left, so the top steps down on both sides
+// and it cannot be taken for a raked pile. The ink dips a pixel into each seam, the crown
+// shades the two lobes it overhangs, and a few ochre leaves hang among the red.
 export const autumnBush = sprite(
   `
-  .....0000.......
-  ...00zzzy00.00..
-  ..0zzyyyyyy0zz0.
-  .0zyyyyyyyyxyyy0
-  .0zyyyyyyyyxyyx0
-  0zzyyyyyyyyxyyx0
-  0zyyyyyyyyyxyyx0
-  0zyyyyyyyyxxyyx0
-  0zyyyyyyyxxyyxx0
-  0xxyyyyxxxxyxxx0
+  .....00000......
+  ...00zzzzz00....
+  ..0zzyyyyyyy0...
+  ..0zyypyyyy0000.
+  ..0zyyypyyy0zzy0
+  .00zyyyyyyxzyyy0
+  0zz0yyyyyyxzyyy0
+  0zyyxyyyyyxyypx0
+  0zyyyxyyyxxyyyx0
+  0xyyyyxxxxyyyxx0
   .0xxxxxxxxxxxx0.
   ..000000000000..
 `,

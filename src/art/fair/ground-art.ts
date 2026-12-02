@@ -1,44 +1,32 @@
 /**
- * The mown lawn of the green: the grass of the town, cut in stripes. Each tile is a band
- * of lawn (moss.2) over a band the mower laid the other way (moss.3), so stripes run east
- * to west across any number of tiles whatever variant the renderer picks.
+ * The mown lawn of the green: the grass of the town, cut in stripes. The palette has no
+ * green near enough to moss.2 to fill a band quietly, so a stripe is drawn at its edge
+ * only: every tile carries, on the same row, a thin broken line of sunlit grass (moss.3)
+ * where the mower turned. The lines run east to west across any number of tiles whatever
+ * variant the renderer picks, a tile apart, and the lawn between them stays the flat
+ * grass of the town.
  */
 import { type Sprite, sprite } from '../../core/sprite';
-import { TILE } from '../../core/types';
-import { slotIndex } from '../../core/palette';
+import { ground } from '../terrain/ground';
 
-type Mark = readonly [mark: Sprite, x: number, y: number];
+/** The row of a tile on which the mower's line lies. */
+const LINE = 8;
 
-const blade = sprite(`
-  .j
-  j.
-`);
-const cut = sprite('ii');
-const sprig = sprite(`
-  h.
-  .h
-`);
-
-/** One striped tile: rows 0-7 lawn, rows 8-15 the pale stripe, with small marks stamped on. */
-function striped(...marks: Mark[]): Sprite {
-  const px = new Uint8Array(TILE * TILE);
-  px.fill(slotIndex('moss.2'), 0, TILE * 8);
-  px.fill(slotIndex('moss.3'), TILE * 8);
-  for (const [m, x0, y0] of marks) {
-    for (let y = 0; y < m.h; y++) {
-      for (let x = 0; x < m.w; x++) {
-        const v = m.px[y * m.w + x]!;
-        if (v !== 0) px[(y0 + y) * TILE + x0 + x] = v;
-      }
-    }
-  }
-  return { w: TILE, h: TILE, px, ax: 0, ay: 0 };
+/** A lawn tile whose line is the given runs, each as [first column, length]. */
+function mown(...runs: (readonly [x: number, length: number])[]): Sprite {
+  return ground('moss.2', ...runs.map(([x, length]) => [sprite('j'.repeat(length)), x, LINE] as const));
 }
 
-/** Four looks whose marks share no row and no column. */
+/**
+ * Six looks. The runs are 3 to 16 pixels long, the gaps between them are uneven too, and
+ * half the tiles run off a side, so the line reads as one faint streak with breaks: never
+ * as even dashes, and never with a gap on every tile joint.
+ */
 export const stripedLawnTiles: Sprite[] = [
-  striped(),
-  striped([blade, 3, 2], [cut, 10, 12]),
-  striped([cut, 4, 10]),
-  striped([sprig, 11, 4], [cut, 1, 14]),
+  mown([0, 9]),
+  mown([4, 12]),
+  mown([0, 3], [6, 6]),
+  mown([2, 11]),
+  mown([0, 16]),
+  mown([8, 5]),
 ];

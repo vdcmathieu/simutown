@@ -24,18 +24,19 @@ const leafGold = sprite(`
   .pq
 `);
 
-// The lawn in October: flat moss.2 with nought, one or two fallen leaves a tile, a little
-// over one on average. Eight variants whose leaves sit on different rows and columns, so a
-// park shows no grid and stays calm under people.
+// The lawn in October: flat moss.2 with nought or one fallen leaf a tile, two on one tile
+// in eight, three leaves to four tiles on average: a leaf is bigger and far brighter than
+// a tuft of grass, so the lawn takes fewer of them. Eight variants; no two leaves share a
+// row or a column, so a park shows no grid and stays calm under people.
 export const leafLitterTiles: Sprite[] = [
-  ground('moss.2', [leafOrange, 2, 3], [leafRed, 10, 10]),
-  ground('moss.2', [leafGold, 11, 2]),
-  ground('moss.2', [leafRed, 5, 1], [leafOrange, 9, 7]),
-  ground('moss.2', [leafOrange, 11, 5]),
-  ground('moss.2', [leafGold, 3, 11]),
-  ground('moss.2', [leafGold, 4, 8], [leafRed, 12, 13]),
+  ground('moss.2', [leafOrange, 2, 3]),
   ground('moss.2'),
-  ground('moss.2', [leafOrange, 6, 12]),
+  ground('moss.2', [leafRed, 6, 1], [leafGold, 10, 9]),
+  ground('moss.2', [leafGold, 12, 5]),
+  ground('moss.2'),
+  ground('moss.2', [leafRed, 4, 11]),
+  ground('moss.2', [leafOrange, 8, 13]),
+  ground('moss.2'),
 ];
 
 // A raked pile of leaves: a flat mound with a sunlit rim along the upper left, shade along

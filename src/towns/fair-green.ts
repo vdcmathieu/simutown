@@ -1,8 +1,8 @@
 /**
  * Fair Green: the park on a fair day, one screen of 30 x 17 tiles.
  *
- * A paved street (rows 5-6) runs east to west under the blue cottage and the cafe. East of
- * the cafe it widens into the market: four stalls in a row (flowers, cheese, cloth, toys),
+ * A paved street (rows 5-6) runs east to west under the blue cottage and the flower shop. East of
+ * the shop it widens into the market: four stalls in a row (flowers, cheese, cloth, toys),
  * their vendors on the row behind them and their customers on the street.
  *
  * South of the street lies the green. On the west side is the playground, under a run of
@@ -58,7 +58,7 @@ function festoon(kind: string, x0: number, x1: number, y: number): PropSpec[] {
 
 const street: PropSpec[] = [
   { kind: 'cottage-blue', at: [0, 4], id: 'cottage' },
-  { kind: 'cafe', at: [5, 4], id: 'cafe' },
+  { kind: 'flower-shop', at: [5, 4], id: 'flower-shop' },
   { kind: 'stall-flowers', at: [14, 4], id: 'market.flowers' },
   { kind: 'stall-cheese', at: [18, 4], id: 'market.cheese' },
   { kind: 'stall-cloth', at: [22, 4], id: 'market.cloth' },

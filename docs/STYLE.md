@@ -70,6 +70,7 @@ The second column is the slot's letter in a sprite grid (`LEGEND` in `src/core/s
   A whole sprite rarely needs more than four ramps plus ink.
 - **White is rare.** `steel.5` is the one pure white, for highlights of a few pixels, clothing and white hair; it is never a wall.
   `cream.2` and `ochre.3` are the two warm near-whites, and they are the wall colours. `ochre.3` is also the core of a lit window.
+  Winter is the one exception: the `snow` ground, the snow on a roof and the caps on snowy props are `steel.5`, shaded with `steel.4`.
 - **No hex colours in art, ever.** If a colour is missing, say so in your report; do not invent one.
 
 ## View and scale
@@ -192,9 +193,11 @@ Each joins the order above at its own priority; its pack's `index.ts` describes 
 | 9 | `snow` | winter | every built-in ground but `water` and `basin`, and `snow-path` and `ice` |
 | 10 | `ice`, a frozen pond, walkable | winter | `snow`, `snow-path` |
 
-- The grounds of one pack are drawn to meet each other and the built-in grounds, as its town shows. Grounds of two different packs were never drawn to meet: keep a tile of grass between them (or of snow, in winter).
+- The grounds of one pack are drawn to meet each other and the built-in grounds, as its town shows. Grounds of two different packs were never drawn to meet: keep a tile of grass between them (or of snow, between winter grounds only).
 - `garden-gravel` and `lawn-striped` share a priority, and so do `straw-yard` and `forest-floor`, and `sea` and `water`: each pair meets in a hard seam.
 - Freeze a pond with `ice`; `water` under `snow` has no edge.
+- In this table too, "grass kinds" means `grass`, `meadow` and `tall-grass` only. `leaf-litter`, `petal-lawn` and `lawn-striped` are lawns of their own and touch what their rows list.
+- Pairs that look as if they should meet and do not: `snow` and `sea`, `snow` and `wet-sand`, `ice` and `sea`, `wet-sand` and the grass kinds, and `snow-path` and `plank` (the one exception to the `plank` row above).
 
 ## Water
 
@@ -262,6 +265,8 @@ A building is a roof, a wall and a plinth, assembled from small pieces (see `src
 - **Two storeys.** The roof does not grow with the building: keep it 36 to 40 tall, about two thirds of the wall. Prefer a hip roof on tall buildings; it keeps them from looming.
 - **Narrow buildings** (three tiles or less) take a roof of 32 to 36.
 - **Colour.** Red (`brick`) is the default; orange (`ochre`) and blue (`sky`) are the alternatives. Recolour the whole roof ramp for ramp; do not mix.
+  The kit also has slate (`steel`), teal, green (`moss`) and plum tiles, and thatch (straw in `ochre`, with no tile courses): use them to tell the buildings of one town apart, each colour once or twice in a town.
+  Any roof takes a cap of snow (`roof: { snow: true }`), for a winter town only.
 - A chimney stands on the slope, right of centre, and clears the ridge by 6 pixels.
 
 ### Walls

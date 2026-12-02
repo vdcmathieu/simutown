@@ -2,7 +2,7 @@
  * Maple Row: one street and a small park in October, 30 x 17 tiles.
  *
  * Three buildings stand along the north side and face south onto the paved street
- * (rows 6-8): a blue cottage, the cafe and a brick house, each with a carved pumpkin by
+ * (rows 6-8): the surgery, the cafe and a brick house, each with a carved pumpkin by
  * its door. Between the cafe and the brick house the harvest is laid out on a table, with
  * a crate of squash, a basket of apples and a heap of pumpkins beside it.
  *
@@ -45,11 +45,11 @@ function each(kind: string, tiles: [number, number][]): PropSpec[] {
 }
 
 const street: PropSpec[] = [
-  { kind: 'cottage-blue', at: [1, 5], id: 'cottage' },
+  { kind: 'surgery', at: [0, 5], id: 'surgery' },
   { kind: 'cafe', at: [8, 5], id: 'cafe' },
   { kind: 'house-brick', at: [22, 5], id: 'brick-house' },
   // a carved pumpkin by every door
-  { kind: 'pumpkin-lantern', at: [3, 6], id: 'cottage.lantern' },
+  { kind: 'pumpkin-lantern', at: [4, 6], id: 'surgery.lantern' },
   { kind: 'pumpkin-lantern', at: [11, 6], id: 'cafe.lantern' },
   { kind: 'pumpkin-lantern', at: [24, 6], id: 'brick-house.lantern' },
   { kind: 'pumpkin', at: [9, 6] },

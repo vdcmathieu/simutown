@@ -351,6 +351,9 @@ To add a pack:
 5. List the pack in `packs` in `src/art/index.ts` and its town in `test/packs.test.ts`. The test holds every pack to the lint.
 6. Add its grounds to [the table of the packs' grounds](STYLE.md#grounds-of-the-packs).
 
+Ids put the thing first and the variant last, as the colour variants do: `tent-blue`, `sofa-teal`, `cottage-snow`.
+The winter props are the exception: a built-in prop under snow is `snowy-<prop>` (`snowy-bench`, `snowy-lamp`), so that the snowy set sorts together.
+
 Have someone who did not draw the pack review it, asset by asset, against the checklist of the art direction before it goes in.
 
 ## All together

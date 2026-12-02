@@ -18,8 +18,8 @@ const boards: Board[] = [
       { character: 'kofi', at: [19, 11.375], pose: 'sit' },
       // warming up beside the fire
       { character: 'lin', at: [17, 13], dir: 'right' },
-      // behind the oak's canopy, and at the handles of the barrow of leaves
-      { character: 'otto', at: [4, 11] },
+      // beside the oak, for its height, and at the handles of the barrow of leaves
+      { character: 'otto', at: [7, 12] },
       { character: 'mira', at: [10, 13], dir: 'left' },
     ],
   },

@@ -1,9 +1,9 @@
 /**
  * Gull Harbor: a fishing harbour and its beach on one screen, 30 x 17 tiles.
  *
- * The quay (rows 6-7) runs along the top of the water, under a cafe, a blue cottage and the
- * net shed. Row 6 is kept clear as the street; the bollards, the anchor, the net rack and the catch stand
- * along the edge (row 7), and the fish stall is set back between the cottage and the shed. In the west a stone mole
+ * The quay (rows 6-7) runs along the top of the water, under the boathouse, the fishmonger and a
+ * narrow house with a rose door. Row 6 is kept clear as the street; the bollards, the anchor, the net rack and the catch stand
+ * along the edge (row 7), and the fish stall is set back between the fishmonger and the house. In the west a stone mole
  * (columns 0-4, rows 8-11) carries the lighthouse and, at its tip, the harbour flag. A plank pier leaves the quay at column 9
  * and ends in a small head (row 13), with a rowing boat moored on its east side; the fishing
  * boat lies against the quay wall and a sailing boat rides further out, between two buoys.
@@ -50,9 +50,9 @@ const TERRAIN = `
 
 const PROPS: PropSpec[] = [
   // the row of buildings behind the quay
-  { kind: 'cafe', at: [4, 5] },
-  { kind: 'cottage-blue', at: [11, 5] },
-  { kind: 'shed', at: [20, 5] },
+  { kind: 'boathouse', at: [4, 5] },
+  { kind: 'fishmonger', at: [11, 5] },
+  { kind: 'house-rose', at: [20, 5] },
   { kind: 'tree', at: [26, 3] },
   { kind: 'bush', at: [24, 4] },
   // the mole and its lighthouse

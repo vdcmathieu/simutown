@@ -16,8 +16,8 @@ const boards: Board[] = [
       { character: 'mira', at: [4, 7] },
       // at the glasshouse door, between the lemon trees
       { character: 'bo', at: [14, 5], dir: 'up' },
-      // looking at the bird bath
-      { character: 'kofi', at: [6, 14], dir: 'up' },
+      // beside the bird bath, looking at it
+      { character: 'kofi', at: [7, 14], dir: 'left' },
       // walking in under the rose arch
       { character: 'ana', at: [14, 15], dir: 'up', pose: 'walk' },
       // beside the statue, for its height

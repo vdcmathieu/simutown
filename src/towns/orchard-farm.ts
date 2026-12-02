@@ -1,7 +1,7 @@
 /**
  * Orchard Farm: a working farm at the edge of town on a sunny day, 30 x 17 tiles.
  *
- * The farmyard is the north-west corner: the stone farmhouse, the shed and the silo stand
+ * The farmyard is the north-west corner: the stone farmhouse, the granary and the silo stand
  * in a row and face south onto a straw-strewn yard with the hand pump, the hen house, the
  * hens, a pig, a wheelbarrow and the hay. A dirt lane leaves the yard to the east, passes
  * the door of the windmill and runs on along the field: ripe wheat with a scarecrow in it,
@@ -61,8 +61,8 @@ function row(kind: string, x0: number, x1: number, y: number): PropSpec[] {
 const yard: PropSpec[] = [
   { kind: 'farmhouse', at: [1, 5], id: 'farmhouse' },
   { kind: 'hand-pump', at: [8, 6], id: 'pump' },
-  { kind: 'shed', at: [9, 5], id: 'shed' },
-  { kind: 'silo', at: [12, 5], id: 'silo' },
+  { kind: 'granary', at: [9, 5], id: 'granary' },
+  { kind: 'silo', at: [13, 5], id: 'silo' },
   { kind: 'milk-churns', at: [5, 6] },
   { kind: 'wheelbarrow', at: [6, 7], id: 'wheelbarrow' },
   { kind: 'hen-house', at: [0, 8], id: 'hen-house' },
@@ -75,7 +75,6 @@ const yard: PropSpec[] = [
   // behind the buildings
   { kind: 'pine', at: [0, 2] },
   { kind: 'tree', at: [8, 2] },
-  { kind: 'bush', at: [14, 5] },
 ];
 
 const field: PropSpec[] = [

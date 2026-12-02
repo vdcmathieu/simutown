@@ -4,7 +4,7 @@
  * A stream runs north to south on the right and widens into a pool. West of it lies the
  * camp: three tents in an arc (red, blue, yellow) above a campfire with two log seats, a
  * fourth, teal tent by the hollow tree to the west, and a canoe drawn up at the bottom.
- * The ranger's cabin (the farmhouse) stands in the top-left corner under the firs. A trail
+ * The ranger's log cabin stands in the top-left corner under the firs. A trail
  * comes in at the bottom, reaches the fire, runs east and crosses the stream on a plank
  * bridge, then climbs to the cave in the crag at the top right. The boat shed stands on
  * the east bank below the bridge. A doe grazes between the cabin and the tents.
@@ -57,7 +57,7 @@ function each(kind: string, tiles: [number, number][]): PropSpec[] {
 }
 
 const buildings: PropSpec[] = [
-  { kind: 'farmhouse', at: [1, 5], id: 'ranger-cabin' },
+  { kind: 'log-cabin', at: [1, 5], id: 'ranger-cabin' },
   { kind: 'shed', at: [25, 12], id: 'boat-shed' },
   ...each('stepping-stones', [[3, 6], [3, 7], [26, 13]]),
 ];

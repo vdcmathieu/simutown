@@ -66,14 +66,14 @@ export function thatchRoof(w: number, h: number, lean: number, join: number): Ca
       if (lit[x] === 1) set(x, y + 1, L);
     }
   }
-  // loose straws: short upright strokes, about one to every 80 pixels
+  // loose straws: short upright strokes, about one to every 60 pixels
   for (let cy = 0; cy * 4 + RIDGE < h - 9; cy++) {
     for (let cx = 0; cx * 5 < w; cx++) {
-      if (pick(cx, cy, 4) !== 0) continue;
+      if (pick(cx, cy, 3) !== 0) continue;
       const x = cx * 5 + pick(cx, cy + 50, 5);
       const y = RIDGE + 1 + cy * 4 + pick(cx, cy + 90, 2);
       const tone = pick(cx, cy + 130, 3) === 0 ? L : S;
-      for (let i = 0; i < 2 + pick(cx, cy + 170, 2); i++) if (y + i < h - 6) set(x, y + i, tone);
+      for (let i = 0; i < 2 + pick(cx, cy + 170, 3); i++) if (y + i < h - 6) set(x, y + i, tone);
     }
   }
   // the ridge: a pale roll of straw whose hem hangs in scallops, each closed by a shade line
@@ -83,12 +83,16 @@ export function thatchRoof(w: number, h: number, lean: number, join: number): Ca
     set(x, 5, u === 0 || u === 5 ? S : L);
     set(x, 6, u === 0 || u === 5 ? B : S);
   }
-  // the eave: a lit lip, then the cut ends of the straw, three rows thick
+  // the eave: a lit lip, then the cut ends of the straw, three rows thick and combed:
+  // every few columns a straw of the base tone runs down into the shade
   for (let x = 0; x < w; x++) {
     const b = h - 1 - drop[x]!;
     set(x, b - 4, L);
     for (let y = b - 3; y < b; y++) set(x, y, S);
-    if (pick(x, 3, 4) === 0) set(x, b - 3, B);
+    if (pick(x, 3, 3) === 0) {
+      set(x, b - 3, B);
+      set(x, b - 2, B);
+    }
   }
   // the sides: lit on the left, shaded on the right, two pixels wide
   for (let y = 2; y < h - 2; y++) {

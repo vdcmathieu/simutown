@@ -53,7 +53,7 @@ const farm: BuildingSpec[] = [
     width: 4,
     wall: 'stone',
     roof: { form: 'gable', color: 'thatch', height: 40 },
-    door: { at: 1.5, style: 'plain', paint: 'wood' },
+    door: { at: 1.5, style: 'plain', paint: 'wood', lantern: 'right' },
     sign: { icon: 'wheat', at: 3 },
   },
 ];

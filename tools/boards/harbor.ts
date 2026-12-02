@@ -16,10 +16,10 @@ const boards: Board[] = [
     town: gullHarbor,
     actors: [
       // behind the fish stall and in front of it
-      { character: 'bo', at: [16, 5] },
-      { character: 'ana', at: [16, 7], dir: 'up' },
+      { character: 'bo', at: [16, 4] },
+      { character: 'ana', at: [16, 6], dir: 'up' },
       // on the pier, beside the moored boat, and sitting in it
-      { character: 'otto', at: [9, 12], dir: 'right' },
+      { character: 'otto', at: [9, 11], dir: 'right' },
       { character: 'kofi', at: onSeat(10, 11, 21, -9), pose: 'sit' },
       // on a deck chair under an umbrella, and beside the sandcastle
       { character: 'mira', at: onSeat(23, 10, 8, 1), pose: 'sit' },

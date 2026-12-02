@@ -2,9 +2,10 @@
  * Gull Harbor: a fishing harbour and its beach on one screen, 30 x 17 tiles.
  *
  * The quay (rows 6-7) runs along the top of the water, under a cafe, a blue cottage and the
- * net shed, with the fish stall and the day's catch on it. In the west a stone mole
- * (columns 0-3, rows 8-11) carries the lighthouse. A plank pier leaves the quay at column 9
- * and ends in a small head (row 13) under the harbour flag, with a rowing boat moored on its east side; the fishing
+ * net shed. Row 6 is kept clear as the street; the bollards, the net rack and the catch stand
+ * along the edge (row 7), and the fish stall is set back between the cottage and the shed. In the west a stone mole
+ * (columns 0-4, rows 8-11) carries the lighthouse and, at its tip, the harbour flag. A plank pier leaves the quay at column 9
+ * and ends in a small head (row 13), with a rowing boat moored on its east side; the fishing
  * boat lies against the quay wall and a sailing boat rides further out, between two buoys.
  * East of column 19 the quay gives way to the beach: dry sand, a strip of wet sand where the
  * waves reach, umbrellas, deck chairs and a boat drawn up above the tide line.
@@ -38,13 +39,13 @@ const TERRAIN = `
   gggggggggggggggggggggggggggggg
   gggggggggggggggggggggggggggggg
   gggggggggggggggggggggggggggggg
-  ggggggggggggggggggggggggaaaaaa
+  ggggggggggggggg=====ggggaaaaaa
   =====================aaaaaaaaa
   =========P=========aaaaaaaaaaa
-  ====~~~~~P~~~~~~~~~waaaaaaaaaa
-  ====~~~~~P~~~~~~~~wwaaaaaaaaaa
-  ====~~~~~P~~~~~~~~waaaaaaaaaaa
-  ====~~~~~P~~~~~~~wwaaaaaaaaaaa
+  =====~~~~P~~~~~~~~~waaaaaaaaaa
+  =====~~~~P~~~~~~~~wwaaaaaaaaaa
+  =====~~~~P~~~~~~~~waaaaaaaaaaa
+  =====~~~~P~~~~~~~wwaaaaaaaaaaa
   ~~~~~~~~~P~~~~~~~waaaaaaaaaaaa
   ~~~~~~~~PPP~~~~~~wwaaaaaaaaaaa
   ~~~~~~~~~~~~~~~~~~wwaaaaaaaaaa
@@ -58,33 +59,33 @@ const PROPS: PropSpec[] = [
   { kind: 'cottage-blue', at: [11, 5] },
   { kind: 'shed', at: [20, 5] },
   { kind: 'tree', at: [26, 3] },
-  { kind: 'bush', at: [17, 4] },
+  { kind: 'bush', at: [24, 4] },
   // the mole and its lighthouse
   { kind: 'lighthouse', at: [0, 10] },
     { kind: 'lobster-pot', at: [0, 11] },
+  { kind: 'harbor-flag', at: [4, 11] },
   { kind: 'lobster-pot', at: [4, 7] },
   { kind: 'net-rack', at: [7, 7] },
   // the quay
-  { kind: 'lamp', at: [3, 6] },
+  { kind: 'lamp', at: [3, 5] },
   { kind: 'bollard', at: [11, 7] },
-  { kind: 'life-ring', at: [10, 6] },
+  { kind: 'life-ring', at: [10, 5] },
   { kind: 'bollard', at: [15, 7] },
-  { kind: 'fish-stall', at: [15, 6] },
-  { kind: 'fish-crate', at: [18, 6] },
-  { kind: 'fish-crate', at: [14, 6] },
+  { kind: 'fish-stall', at: [15, 5] },
+  { kind: 'fish-crate', at: [18, 5] },
+  { kind: 'fish-crate', at: [13, 7] },
   { kind: 'barrel', at: [18, 7] },
-  { kind: 'lamp', at: [19, 6] },
+  { kind: 'lamp', at: [19, 5] },
   // the pier and what floats
   { kind: 'pier-post', at: [8, 9] },
   { kind: 'pier-post', at: [8, 11] },
   { kind: 'gull-post', at: [11, 13] },
   { kind: 'gull-post', at: [7, 13] },
-  { kind: 'harbor-flag', at: [8, 13] },
   { kind: 'rowboat', at: [10, 11] },
   { kind: 'fishing-boat', at: [12, 9] },
   { kind: 'sailboat', at: [13, 13] },
   { kind: 'sailboat-red', at: [3, 15] },
-  { kind: 'buoy', at: [6, 10] },
+  { kind: 'buoy', at: [6, 11] },
   { kind: 'buoy-yellow', at: [16, 15] },
   // the beach
   { kind: 'rowboat-beached', at: [22, 7] },

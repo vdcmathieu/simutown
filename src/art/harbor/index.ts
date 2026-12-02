@@ -157,13 +157,14 @@ export const harborProps: Record<string, PropDef> = {
     footprint: { w: 3, h: 1 },
     places: { front: { dx: 1, dy: 1 }, vendor: { dx: 1, dy: -1 } },
   },
-  // The landmark. The lantern is 87 pixels up; its light is wide and stays in the air.
+  // The landmark. The lantern is 87 pixels up, so its wide light reaches the ground weakly:
+  // a broad, soft pool over the mole and the water at its foot.
   lighthouse: {
     id: 'lighthouse',
     sprite: standing(lighthouseArt),
     emissive: standing(lighthouseGlowArt),
     footprint: { w: 3, h: 2 },
-    lights: [{ dx: 24, dy: -87, radius: 96, slot: 'ochre.2', ground: false }],
+    lights: [{ dx: 24, dy: -87, radius: 96, slot: 'ochre.2' }],
     places: { front: { dx: 1, dy: 1 } },
   },
   'beach-umbrella': umbrellaProp('beach-umbrella'),

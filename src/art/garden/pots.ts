@@ -2,23 +2,23 @@ import { sprite } from '../../core/sprite';
 
 // Things a gardener leaves about: a lemon tree in its pot, a watering can.
 
-// A potted lemon tree: a loose round crown with four lemons, in a terracotta pot.
+// A potted lemon tree. Its crown is loose, not clipped: a large lobe on the upper left
+// over a smaller one on the lower right. Three lemons, each on rows of its own.
 export const lemonTree = sprite(
   `
-  ....0000000.....
-  ..00jiiiiii00...
-  .0jihhhhhqqhh0..
-  .0ihqqhhhqphhg0.
-  0ihhqphhhhhhhgg0
-  0ihhhhhhhhhhhgg0
-  0ihhhhhhhhhqqgg0
-  0ihhhhqqhhhqpgg0
-  0ighhhqphhhhggg0
-  .0gghhhhhhgggg0.
-  ..0gggggggggg0..
-  ...00gggggg00...
-  .....00vu00.....
-  ......0vu0......
+  ...000000.......
+  .00jiiiii00.....
+  0jihhhhqqhh0....
+  0ihhhhhqphhg0...
+  0ihhhhhhhhhg000.
+  0ihqqhhhhhhgiih0
+  0ihqphhhhhgghhg0
+  0ihhhhhhhgghhhg0
+  0ighhhhhgghqqhg0
+  .0gghhhgghhqphg0
+  ..0ggggghhhhhgg0
+  ...0000ggggggg0.
+  ......0vu00000..
   ......0vu0......
   ......0vu0......
   ..000000000000..
@@ -32,24 +32,24 @@ export const lemonTree = sprite(
   ...0yyyyyyyx0...
   ...000000000....
 `,
-  { anchor: [0, 26] },
+  { anchor: [0, 25] },
 );
 
-// A painted watering can: the open top, a rose on a long spout to the left, a loop handle.
+// A painted watering can. We see into its open top: a rim round a dark mouth, with the
+// rim's shade under it. A spout rises to the left and a loop handle stands on the right.
 export const wateringCan = sprite(
   `
-  ......000000....
-  .....06666660...
-  .000.07777760000
-  0777007777760770
-  0667007777760070
-  .007707777760070
-  ...0677777760760
-  ....00777776000.
-  .....07777760...
-  .....07777660...
-  .....06666660...
-  ......000000....
+  .....000000.....
+  ....07777770000.
+  .00.076666777770
+  0770077777777770
+  0677066666600770
+  .067777777600770
+  ..06777777600770
+  ...0077777677760
+  ....07777766660.
+  ....0666666000..
+  .....000000.....
 `,
-  { anchor: [0, 12] },
+  { anchor: [0, 11] },
 );

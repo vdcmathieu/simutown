@@ -12,7 +12,7 @@ const boards: Board[] = [
     actors: [
       // on the west bench, under the blossom
       { character: 'pia', at: [7, 7.375], pose: 'sit' },
-      // behind the canopy of the pink tree: only her legs should show
+      // behind the pink tree: its canopy hides her body and her head shows above it
       { character: 'mira', at: [4, 7] },
       // at the glasshouse door, between the lemon trees
       { character: 'bo', at: [14, 5], dir: 'up' },

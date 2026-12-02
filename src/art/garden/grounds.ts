@@ -28,7 +28,8 @@ export const gravelTiles: Sprite[] = [
 
 // ---------------------------------------------------------------------------------------
 // Petal lawn: the lawn under a blossom tree. The grass base, so it fades into `grass`
-// without an edge, with four or five fallen petals a tile in pink and white.
+// without an edge. As calm as grass: one or two fallen petals a tile, pink, with a white
+// one on two of the six tiles.
 // ---------------------------------------------------------------------------------------
 
 const petal = sprite('*');
@@ -38,13 +39,12 @@ const petalPair = sprite(`
   *.
   .*
 `);
-const petalDeep = sprite('+');
 
 export const petalLawnTiles: Sprite[] = [
-  ground('moss.2', [petalWide, 3, 2], [petal, 9, 5], [petalWhite, 12, 10], [petal, 5, 12]),
-  ground('moss.2', [petal, 1, 6], [petalPair, 7, 8], [petalWhite, 13, 3], [petalWide, 10, 13]),
-  ground('moss.2', [petalWhite, 4, 4], [petal, 11, 1], [petalWide, 6, 10], [petalDeep, 14, 14]),
-  ground('moss.2', [petalPair, 2, 9], [petal, 8, 0], [petalDeep, 13, 7], [petalWhite, 7, 15]),
-  ground('moss.2', [petalWide, 11, 5], [petalWhite, 2, 1], [petal, 4, 7], [petal, 9, 11]),
-  ground('moss.2', [petal, 6, 3], [petal, 0, 14], [petalWhite, 10, 8], [petalPair, 13, 11]),
+  ground('moss.2', [petalWide, 3, 2], [petal, 12, 10]),
+  ground('moss.2', [petalPair, 7, 8], [petalWhite, 13, 3]),
+  ground('moss.2', [petal, 10, 13]),
+  ground('moss.2', [petalWide, 5, 5], [petal, 14, 14]),
+  ground('moss.2', [petalPair, 1, 11], [petalWhite, 9, 0]),
+  ground('moss.2', [petal, 0, 6]),
 ];

@@ -75,27 +75,28 @@ export const topiaryCone = sprite(
   { anchor: [0, 31] },
 );
 
-// A rose bush in full flower: five red roses, each with a dark heart, spread over a round
-// bush so that no two sit side by side.
+// A rose bush in full flower: four red roses, each with a dark heart, stepping down the
+// bush on four different rows, left, right, left, right, so that no two sit side by side.
 export const roseBush = sprite(
   `
   ....00000000....
   ..00jiiiiiii00..
   .0jzyhhhhhhhhg0.
-  .0iyxyhhhzyhhg0.
-  0ihhyyhhhyxyhgg0
-  0ihhhhhhhhyyhgg0
+  .0iyxyhhhhhhhg0.
+  0ihhyyhhhhzyhgg0
+  0ihhhhhhhhyxygg0
+  0ihhhhhhhhhyygg0
   0ihhhzyhhhhhhgg0
   0ihhhyxyhhhhhgg0
-  0ihhhhyyhhzyhgg0
-  0izyhhhhhhyxygg0
-  0gyxyhhhhhhyygg0
-  0ggyyhhhhhggggg0
+  0ihhhhyyhhhhhgg0
+  0ighhhhhhhhzygg0
+  0gghhhhhhhhyxyg0
+  0ggghhhhhgggyyg0
   .0gggggggggggg0.
   ..0gggggggggg0..
   ...0000000000...
 `,
-  { anchor: [0, 15] },
+  { anchor: [0, 16] },
 );
 export const roseBushPink = recolor(roseBush, { 'brick.2': 'steel.5', 'brick.1': 'rose.1', 'brick.0': 'rose.0' });
 export const roseBushYellow = recolor(roseBush, { 'brick.2': 'ochre.3', 'brick.1': 'ochre.2', 'brick.0': 'ochre.1' });

@@ -112,13 +112,15 @@ const north: PropSpec[] = [
 // The border south of the walk and the rose walk down to the basin.
 const borders: PropSpec[] = [
   { kind: 'hydrangea', at: [10, 6] },
-  { kind: 'hydrangea-pink', at: [11, 6] },
+  { kind: 'peonies', at: [11, 6] },
+  { kind: 'hydrangea-pink', at: [11, 7] },
   { kind: 'hydrangea', at: [12, 6] },
   { kind: 'rose-bush', at: [13, 6] },
   { kind: 'rose-bush-pink', at: [13, 7] },
   { kind: 'rose-bush-yellow', at: [15, 6] },
   { kind: 'rose-bush', at: [15, 7] },
-  ...row('lavender', 16, 20, 6),
+  ...row('lavender', 16, 19, 6),
+  { kind: 'hydrangea', at: [20, 7] },
   // the ring: topiary at its corners; urns where the cross path meets the hedges
   { kind: 'topiary-cone', at: [10, 8] },
   { kind: 'topiary-cone', at: [18, 8] },

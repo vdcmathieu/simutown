@@ -48,7 +48,7 @@ A scene imports the library by name:
 | Import | What it has |
 |---|---|
 | `simutown` | The engine, safe in a browser: `scene`, `defineTown`, `describeTown`, the renderer, the built-in art and town, and the kits `makeCharacter` and `makeBuilding`. |
-| `simutown/towns` | The built-in towns: `willowSquare`. |
+| `simutown/towns` | The built-in towns: `willowSquare`, and seven one-screen settings (`mapleRow`, `frostHollow`, `blossomCourt`, `gullHarbor`, `orchardFarm`, `fairGreen`, `pineCamp`). |
 | `simutown/player` | `mount`, which plays a scene in a web page. |
 | `simutown/node` | `renderVideo`, `renderStill` and `writePNG`, to render from your own Node scripts. |
 
@@ -132,6 +132,11 @@ Walking finds its own path around buildings, a speech bubble stays up long enoug
 Its doorways and corners have names such as `cafe.door`, which a script uses as targets, and `describeTown` prints them all.
 
 ![The map of Willow Square](docs/media/willow-square-map.png)
+
+Seven smaller towns, one screen each, set a scene somewhere else: an autumn street (`mapleRow`), a village under snow (`frostHollow`), a spring garden (`blossomCourt`), a harbour (`gullHarbor`), a farm (`orchardFarm`), a fair (`fairGreen`) and a camp in the woods (`pineCamp`).
+Each comes with a pack of art of its own, listed in [Making art](docs/making-art.md#packs).
+
+![Gull Harbor at noon](docs/images/towns/gull-harbor.png)
 
 **Rooms.** Every building with a door but the shed has an inside: the bakery with its oven and counter, the cafe, the school, the library, the town hall, the shop, the post office and five homes, each furnished for who lives there.
 People go in and out with `enter` and `exit`, the camera follows them through the door, and in the evening the lamps and the fire light the room.

@@ -16,18 +16,8 @@
  *
  * Every building faces south, so its door place is the gravel tile below its door.
  */
-import { art as builtinArt } from '../art';
-import { gardenProps, gardenTerrain } from '../art/garden';
-import type { ArtRegistry, Town } from '../core/types';
+import type { Town } from '../core/types';
 import { defineTown, type PropSpec } from '../world/town';
-
-// The garden pack on top of the built-in art, so the town builds whether or not the
-// registry already lists the pack.
-const art: ArtRegistry = {
-  ...builtinArt,
-  props: { ...builtinArt.props, ...gardenProps },
-  terrain: { ...builtinArt.terrain, ...gardenTerrain },
-};
 
 const LEGEND: Record<string, string> = {
   g: 'grass',
@@ -169,24 +159,21 @@ const lawns: PropSpec[] = [
 ];
 
 /** Blossom Court: a walled spring garden with gravel paths around a basin. */
-export const blossomCourt: Town = defineTown(
-  {
-    name: 'Blossom Court',
-    terrain: TERRAIN,
-    legend: LEGEND,
-    props: [...wall, ...north, ...borders, ...lawns],
-    places: {
-      gate: [14, 16],
-      'rose.walk': [14, 7],
-      'basin.north': [14, 8],
-      'basin.south': [14, 12],
-      'basin.west': [11, 10],
-      'basin.east': [17, 10],
-      'walk.west': [1, 5],
-      'walk.east': [28, 5],
-      'lawn.blossom': [5, 9],
-      'lawn.white': [24, 9],
-    },
+export const blossomCourt: Town = defineTown({
+  name: 'Blossom Court',
+  terrain: TERRAIN,
+  legend: LEGEND,
+  props: [...wall, ...north, ...borders, ...lawns],
+  places: {
+    gate: [14, 16],
+    'rose.walk': [14, 7],
+    'basin.north': [14, 8],
+    'basin.south': [14, 12],
+    'basin.west': [11, 10],
+    'basin.east': [17, 10],
+    'walk.west': [1, 5],
+    'walk.east': [28, 5],
+    'lawn.blossom': [5, 9],
+    'lawn.white': [24, 9],
   },
-  art,
-);
+});

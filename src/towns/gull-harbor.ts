@@ -13,14 +13,8 @@
  *
  * Every building faces south, so its door place is on the quay, one tile below its front.
  */
-import { art as builtin } from '../art';
-import { harborProps, harborTerrain } from '../art/harbor';
 import type { Town } from '../core/types';
 import { defineTown, type PropSpec } from '../world/town';
-
-// The town checks its names against the built-in art plus this pack, so it builds whether or
-// not the registry lists the pack yet.
-const art = { ...builtin, props: { ...builtin.props, ...harborProps }, terrain: { ...builtin.terrain, ...harborTerrain } };
 
 const LEGEND: Record<string, string> = {
   g: 'grass',
@@ -104,21 +98,18 @@ const PROPS: PropSpec[] = [
 ];
 
 /** Gull Harbor, the harbor pack's town. `describeTown(gullHarbor)` prints its map and places. */
-export const gullHarbor: Town = defineTown(
-  {
-    name: 'Gull Harbor',
-    terrain: TERRAIN,
-    legend: LEGEND,
-    props: PROPS,
-    places: {
-      quay: [5, 7],
-      mole: [3, 9],
-      pier: [9, 10],
-      'pier-head': [9, 13],
-      slipway: [20, 8],
-      beach: [24, 11],
-      shore: [20, 13],
-    },
+export const gullHarbor: Town = defineTown({
+  name: 'Gull Harbor',
+  terrain: TERRAIN,
+  legend: LEGEND,
+  props: PROPS,
+  places: {
+    quay: [5, 7],
+    mole: [3, 9],
+    pier: [9, 10],
+    'pier-head': [9, 13],
+    slipway: [20, 8],
+    beach: [24, 11],
+    shore: [20, 13],
   },
-  art,
-);
+});

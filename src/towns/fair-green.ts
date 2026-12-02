@@ -18,13 +18,8 @@
  * Both buildings face south: a door place is on the street, one tile below the door.
  * `describeTown(fairGreen)` prints the map with every place name.
  */
-import { art } from '../art';
-import { fairProps, fairTerrain } from '../art/fair';
-import type { ArtRegistry, Town } from '../core/types';
+import type { Town } from '../core/types';
 import { defineTown, type PropSpec } from '../world/town';
-
-// The fair's art is passed in, so the town builds whether or not the registry lists the pack yet.
-const withFair: ArtRegistry = { ...art, props: { ...art.props, ...fairProps }, terrain: { ...art.terrain, ...fairTerrain } };
 
 //          11111111112222222222
 //012345678901234567890123456789
@@ -118,22 +113,19 @@ const lawn: PropSpec[] = [
 ];
 
 /** The park on a fair day: a playground, a market row and a bandstand on a green. */
-export const fairGreen: Town = defineTown(
-  {
-    name: 'Fair Green',
-    terrain: TERRAIN,
-    legend: { g: 'grass', m: 'meadow', '=': 'cobble', d: 'dirt', L: 'lawn-striped' },
-    props: [...street, ...playground, ...lawn],
-    places: {
-      'street.west': [0, 5],
-      'street.east': [29, 5],
-      market: [21, 5],
-      playground: [4, 11],
-      green: [17, 12],
-      picnic: [17, 14],
-      'path.north': [10, 7],
-      'path.south': [10, 16],
-    },
+export const fairGreen: Town = defineTown({
+  name: 'Fair Green',
+  terrain: TERRAIN,
+  legend: { g: 'grass', m: 'meadow', '=': 'cobble', d: 'dirt', L: 'lawn-striped' },
+  props: [...street, ...playground, ...lawn],
+  places: {
+    'street.west': [0, 5],
+    'street.east': [29, 5],
+    market: [21, 5],
+    playground: [4, 11],
+    green: [17, 12],
+    picnic: [17, 14],
+    'path.north': [10, 7],
+    'path.south': [10, 16],
   },
-  withFair,
-);
+});

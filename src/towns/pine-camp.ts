@@ -12,14 +12,8 @@
  * Both buildings and all four tents face south, so each `door` place is one tile below.
  * `describeTown(pineCamp)` prints the map with every place name.
  */
-import { art as builtin } from '../art';
-import { campProps, campTerrain } from '../art/camp';
 import type { Town } from '../core/types';
 import { defineTown, type PropSpec } from '../world/town';
-
-// The camp pack's art joins the built-in registry here, so the town builds whether or not
-// src/art/index.ts lists the pack yet.
-const art = { ...builtin, props: { ...builtin.props, ...campProps }, terrain: { ...builtin.terrain, ...campTerrain } };
 
 const LEGEND: Record<string, string> = {
   g: 'grass',
@@ -130,24 +124,21 @@ const details: PropSpec[] = [
 ];
 
 /** Pine Camp: tents round a fire in a clearing, a stream, a trail up to a cave. */
-export const pineCamp: Town = defineTown(
-  {
-    name: 'Pine Camp',
-    terrain: TERRAIN,
-    legend: LEGEND,
-    props: [...buildings, ...camp, ...woods, ...details],
-    places: {
-      trailhead: [8, 16],
-      clearing: [9, 11],
-      camp: [12, 11],
-      'bridge.west': [19, 8],
-      bridge: [21, 8],
-      'bridge.east': [24, 8],
-      crag: [26, 6],
-      'stream.bank': [19, 11],
-      landing: [16, 16],
-      'east-woods': [24, 13],
-    },
+export const pineCamp: Town = defineTown({
+  name: 'Pine Camp',
+  terrain: TERRAIN,
+  legend: LEGEND,
+  props: [...buildings, ...camp, ...woods, ...details],
+  places: {
+    trailhead: [8, 16],
+    clearing: [9, 11],
+    camp: [12, 11],
+    'bridge.west': [19, 8],
+    bridge: [21, 8],
+    'bridge.east': [24, 8],
+    crag: [26, 6],
+    'stream.bank': [19, 11],
+    landing: [16, 16],
+    'east-woods': [24, 13],
   },
-  art,
-);
+});

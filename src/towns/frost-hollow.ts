@@ -1,8 +1,8 @@
 /**
  * Frost Hollow: a snowy village green with a frozen pond, 30 x 17 tiles, one screen.
  *
- * Three buildings stand along the north side and face south: a blue cottage, the cafe on
- * a swept strip of paving, and a brick house, with snowy pines and a bare tree between
+ * Three buildings stand along the north side and face south: a timbered cottage, the cafe on
+ * a swept strip of paving, and a log cabin, with snowy pines and a bare tree between
  * them. A trodden path runs past their doors from the west edge to the east edge. A
  * branch leaves it beside the cafe, goes down the west side of the green, sends a spur
  * to the pond's west bank and leaves by the south edge between two short fences.
@@ -17,18 +17,8 @@
  *
  * `describeTown(frostHollow)` prints the map with every place name.
  */
-import { art } from '../art';
-import { winterProps, winterTerrain } from '../art/winter';
-import type { ArtRegistry, Town } from '../core/types';
+import type { Town } from '../core/types';
 import { defineTown, type PropSpec } from '../world/town';
-
-// The pack's art joins the registry the town is checked against, so the town builds
-// whether or not the built-in registry lists the pack yet.
-const withWinter: ArtRegistry = {
-  ...art,
-  props: { ...art.props, ...winterProps },
-  terrain: { ...art.terrain, ...winterTerrain },
-};
 
 const LEGEND: Record<string, string> = {
   '.': 'snow',
@@ -65,10 +55,10 @@ function each(kind: string, tiles: [number, number][]): PropSpec[] {
 }
 
 const buildings: PropSpec[] = [
-  { kind: 'cottage-blue', at: [1, 4], id: 'cottage' },
-  { kind: 'cafe', at: [8, 4], id: 'cafe' },
-  { kind: 'house-brick', at: [22, 4], id: 'brick-house' },
-  { kind: 'shed', at: [26, 15], id: 'woodshed' },
+  { kind: 'cottage-snow', at: [1, 4], id: 'cottage' },
+  { kind: 'cafe-snow', at: [8, 4], id: 'cafe' },
+  { kind: 'cabin-snow', at: [22, 4], id: 'cabin' },
+  { kind: 'shed-snow', at: [26, 15], id: 'woodshed' },
 ];
 
 const north: PropSpec[] = [
@@ -77,7 +67,7 @@ const north: PropSpec[] = [
   { kind: 'snowy-bare-tree', at: [17, 4], id: 'bare-tree.north' },
   { kind: 'snowy-bush', at: [0, 4] },
   { kind: 'snowy-lamp', at: [7, 4], id: 'lamp.cafe' },
-  { kind: 'snowy-lamp', at: [21, 4], id: 'lamp.brick-house' },
+  { kind: 'snowy-lamp', at: [21, 4], id: 'lamp.cabin' },
   // the snow swept off the cafe's paving
   { kind: 'snow-pile', at: [14, 5], id: 'snow-pile' },
 ];
@@ -137,23 +127,20 @@ const south: PropSpec[] = [
 ];
 
 /** Frost Hollow, a snowy village green with a frozen pond. */
-export const frostHollow: Town = defineTown(
-  {
-    name: 'Frost Hollow',
-    terrain: TERRAIN,
-    legend: LEGEND,
-    props: [...buildings, ...north, ...playCorner, ...pond, ...fireside, ...woodyard, ...south],
-    places: {
-      green: [6, 10],
-      'path.west': [0, 6],
-      'path.east': [29, 6],
-      'path.south': [9, 16],
-      'pond.west': [12, 11],
-      'pond.middle': [17, 10],
-      'pond.south': [17, 14],
-      fireside: [24, 13],
-      yard: [25, 16],
-    },
+export const frostHollow: Town = defineTown({
+  name: 'Frost Hollow',
+  terrain: TERRAIN,
+  legend: LEGEND,
+  props: [...buildings, ...north, ...playCorner, ...pond, ...fireside, ...woodyard, ...south],
+  places: {
+    green: [6, 10],
+    'path.west': [0, 6],
+    'path.east': [29, 6],
+    'path.south': [9, 16],
+    'pond.west': [12, 11],
+    'pond.middle': [17, 10],
+    'pond.south': [17, 14],
+    fireside: [24, 13],
+    yard: [25, 16],
   },
-  withWinter,
-);
+});

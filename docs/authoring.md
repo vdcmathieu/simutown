@@ -40,6 +40,21 @@ Two or three people carry the idea; anyone else is background, wandering, and sh
 **Willow Square** is the built-in town (`willowSquare`, exported by `simutown` and `simutown/towns`), with a square, shops, houses, a pond and a park, and a room behind every door but the shed's (see [Going inside](#going-inside)).
 Use it when the story fits a town square, which is most of the time.
 
+Seven smaller towns are built in too, each one screen (30 x 17 tiles) in a setting of its own.
+None of them has rooms: their doors are places to walk to, and `enter` works only in Willow Square.
+
+| Town | Setting |
+|---|---|
+| `mapleRow` | A street and a park in autumn: a harvest stand, leaf piles, a bonfire. |
+| `frostHollow` | A village green under snow, with a frozen pond to walk on, a brazier and a decorated fir. |
+| `blossomCourt` | A walled garden in spring: gravel paths round a basin, a glasshouse, a rose arch. |
+| `gullHarbor` | A quay, a pier over the sea, a lighthouse and a beach. |
+| `orchardFarm` | A farmyard with a windmill, a wheat field, a paddock, a pond and an orchard. |
+| `fairGreen` | A fair on the green: a playground, a market row, a bandstand, a carousel. |
+| `pineCamp` | A clearing in the woods: tents round a campfire by a stream, a cave across the bridge. |
+
+![Frost Hollow at noon](images/towns/frost-hollow.png)
+
 Whatever town you use, list its places before you script.
 `describeTown` prints the map, the props and every place name, so you can plan without seeing the picture:
 
@@ -47,7 +62,7 @@ Whatever town you use, list its places before you script.
 pnpm tsx -e "import { describeTown } from 'simutown'; import { market } from './examples/market'; console.log(describeTown(market))"
 ```
 
-For Willow Square, import `willowSquare` from `simutown` instead.
+For a built-in town, import it from `simutown` instead: `willowSquare`, `gullHarbor` and so on.
 Any scene file works too, because every scene carries its town: `import scene from './scenes/hello'` and print `describeTown(scene.town)`.
 
 The market square of the worked example below prints this:

@@ -229,6 +229,26 @@ const winter: BuildingSpec[] = [
     upperWindows: [{ at: 1, shutters: 'red' }, { at: 3, shutters: 'red', lit: 'curtains' }],
     chimney: true,
   },
+  // The cafe in winter: the built-in cafe with snow on its roof.
+  {
+    id: 'cafe-snow',
+    width: 6,
+    wall: 'plaster',
+    roof: { form: 'hip', color: 'orange', height: 40, snow: true },
+    door: { at: 2.5, style: 'shop', paint: 'teal' },
+    windows: [{ at: 4.25, kind: 'shop' }],
+    awning: 'teal',
+    sign: { icon: 'cup', at: 1 },
+    chimney: 5,
+  },
+  // A snowed-in plank shed, for firewood.
+  {
+    id: 'shed-snow',
+    width: 3,
+    wall: 'planks',
+    roof: { form: 'gable', color: 'red', height: 32, snow: true },
+    door: { at: 1.5, style: 'plain', paint: 'wood' },
+  },
   // The chapel in winter: stone walls, snow on the roof and the spire.
   {
     id: 'chapel-snow',

@@ -1,13 +1,36 @@
-import type { ArtRegistry } from '../core/types';
+import type { ArtRegistry, PropDef, TerrainDef } from '../core/types';
+import { autumnProps, autumnTerrain } from './autumn';
 import { buildings } from './buildings';
+import { campProps, campTerrain } from './camp';
 import { characters } from './characters';
+import { fairProps, fairTerrain } from './fair';
+import { farmProps, farmTerrain } from './farm';
+import { gardenProps, gardenTerrain } from './garden';
+import { harborProps, harborTerrain } from './harbor';
 import { interiorProps, interiorTerrain } from './interior';
 import { natureProps } from './nature';
 import { streetProps } from './street';
 import { terrain } from './terrain';
 import { emotes, font } from './ui';
+import { winterProps, winterTerrain } from './winter';
 
 export { buildings, characters, emotes, font, interiorProps, interiorTerrain, natureProps, streetProps, terrain };
+
+/**
+ * The expansion packs: one folder of art per setting or season, each with a one-screen town
+ * in `src/towns/` that shows it off. `pnpm sheet <pack>` draws a pack, and
+ * `pnpm tsx tools/pack.ts <pack>` also lints it and renders its boards.
+ */
+export const packs: Record<string, { props: Record<string, PropDef>; terrain: Record<string, TerrainDef> }> = {
+  autumn: { props: autumnProps, terrain: autumnTerrain },
+  winter: { props: winterProps, terrain: winterTerrain },
+  garden: { props: gardenProps, terrain: gardenTerrain },
+  harbor: { props: harborProps, terrain: harborTerrain },
+  farm: { props: farmProps, terrain: farmTerrain },
+  fair: { props: fairProps, terrain: fairTerrain },
+  camp: { props: campProps, terrain: campTerrain },
+};
+const packList = Object.values(packs);
 
 // The kits scene authors use to make their own art.
 export { makeBuilding } from './buildings';
@@ -20,8 +43,8 @@ export { driftEdge, recolorFringe, straightEdge, turf } from './terrain/edges';
 
 /** The built-in art: everything Simutown can draw out of the box. */
 export const art: ArtRegistry = {
-  terrain: { ...terrain, ...interiorTerrain },
-  props: { ...natureProps, ...streetProps, ...buildings, ...interiorProps },
+  terrain: Object.assign({}, terrain, interiorTerrain, ...packList.map((p) => p.terrain)),
+  props: Object.assign({}, natureProps, streetProps, buildings, interiorProps, ...packList.map((p) => p.props)),
   characters,
   emotes,
   font,

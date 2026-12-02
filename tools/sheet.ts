@@ -6,7 +6,7 @@
  * Output goes to out/sheets/<group>.png, and the cell order is printed to stdout.
  * Props with an emissive layer are shown twice: by day, and lit on a dark backdrop.
  */
-import { art, buildings, interiorProps, interiorTerrain, natureProps, streetProps } from '../src/art';
+import { art, buildings, interiorProps, interiorTerrain, natureProps, packs, streetProps } from '../src/art';
 import type { Sprite } from '../src/core/sprite';
 import type { Dir } from '../src/core/types';
 import { type Cell, propCells, spriteCell, terrainCells, writeSheet } from './sheet-kit';
@@ -42,6 +42,9 @@ function uiCells(): Cell[] {
   return cells;
 }
 
+/** An expansion pack: its grounds, then its props on the lawn. */
+const packGroup = (name: string) => () => [...terrainCells(Object.values(packs[name]!.terrain)), ...propCells(packs[name]!.props)];
+
 const GROUPS: Record<string, () => Cell[]> = {
   terrain: terrainCells,
   nature: () => propCells(natureProps),
@@ -51,6 +54,7 @@ const GROUPS: Record<string, () => Cell[]> = {
   ui: uiCells,
   // rooms: the grounds (the ink on its own, then each floor and wall) and the furniture, on a floor
   interior: () => [...terrainCells(Object.values(interiorTerrain)), ...propCells(interiorProps, 'cream.1')],
+  ...Object.fromEntries(Object.keys(packs).map((name) => [name, packGroup(name)])),
 };
 
 function main() {

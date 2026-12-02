@@ -170,6 +170,32 @@ A fringe exists only where the table says yes; any other pair meets in a hard, u
 - **A deck starts one tile inland.** A boardwalk or bridge of `plank` that reaches over water starts one tile inland on each bank, so the bank runs under it.
 - New terrain must say which row of this table it joins, and bring the fringe for it.
 
+### Grounds of the packs
+
+The expansion packs (`src/art/<pack>/`) add fourteen grounds.
+Each joins the order above at its own priority; its pack's `index.ts` describes its edge.
+
+| Priority | Ground | Pack | May touch |
+|---|---|---|---|
+| 0.5 | `straw-yard`, earth with straw trodden in | farm | grass kinds, `dirt` (no seam), `soil`, `furrows`, `wheat`, `sand`, `plank`; `cobble` and `road` end-on only |
+| 0.5 | `forest-floor`, needles and leaf mould | camp | grass kinds, `dirt`, `scree`, `plank` |
+| 1.5 | `scree`, pale broken rock | camp | grass kinds, `forest-floor`, `dirt`, `cobble`, `plank` |
+| 3.5 | `furrows`, a ploughed field | farm | grass kinds, `wheat`, `straw-yard`, `dirt`, `soil`, `cobble`, `road`, `plank` |
+| 4 | `leaf-litter`, the lawn under fallen leaves | autumn | everything `grass` may touch; no edge against `grass` and `meadow` |
+| 4 | `petal-lawn`, the lawn under fallen blossom | garden | everything `grass` may touch; no edge against `grass` and `meadow` |
+| 4.5 | `garden-gravel`, a raked path | garden | `grass`, `meadow`, `petal-lawn`, `tall-grass`, `basin`, `plank` |
+| 4.5 | `lawn-striped`, a mown lawn | fair | `grass`, `meadow`, `cobble`, `road`, `dirt`, `soil`, `plank` |
+| 5.5 | `wheat`, a ripe field | farm | grass kinds, `furrows`, `straw-yard`, `dirt`, `soil`, `cobble`, `road`, `plank` |
+| 6 | `sea`, open water behind a quay wall | harbor | `cobble`, `road`, grass kinds, `sand`, `wet-sand`, `plank` |
+| 6.5 | `wet-sand`, where the waves reach | harbor | `sea`, `sand`, `plank` |
+| 8.5 | `snow-path`, trodden snow | winter | `snow`, `ice`; `cobble`, `road` and `dirt` end-on only |
+| 9 | `snow` | winter | every built-in ground but `water` and `basin`, and `snow-path` and `ice` |
+| 10 | `ice`, a frozen pond, walkable | winter | `snow`, `snow-path` |
+
+- The grounds of one pack are drawn to meet each other and the built-in grounds, as its town shows. Grounds of two different packs were never drawn to meet: keep a tile of grass between them (or of snow, in winter).
+- `garden-gravel` and `lawn-striped` share a priority, and so do `straw-yard` and `forest-floor`, and `sea` and `water`: each pair meets in a hard seam.
+- Freeze a pond with `ice`; `water` under `snow` has no edge.
+
 ## Water
 
 - Water is flat `sky.1`. Each of the four variants carries one or two `sky.2` ripples of different lengths (2 to 5 pixels), on rows and columns no other variant uses. More than two per tile reads as confetti. One variant may have a single `steel.5` sparkle.

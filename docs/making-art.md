@@ -14,6 +14,7 @@ There are two ways to add to it:
 - **For one scene or a few**, make the art in a file of your own and register it at run time: `art.characters.lena = lena`. The scene imports that file before it uses the new id. This is what the samples on this page do.
 - **Without touching the built-in registry**, build your own (`const mine = { ...art, characters: { ...art.characters, lena } }`) and pass it to both `defineTown(spec, mine)` and `scene({ ..., art: mine }, ...)`. The film, the stills and the player all draw the scene with the art it was built with.
 - **For good**, add it to the built-in art under `src/art/`: a person to the cast in `src/art/characters/index.ts`, a building spec to `src/art/buildings/presets.ts`, a prop to `src/art/street/` or `src/art/nature/`, a ground to `src/art/terrain/`. Then `pnpm sheet` draws it and `pnpm check` tests its size and anchor (`test/art-contract.test.ts`).
+- **As a pack**, when the art belongs to a setting or a season of its own: a folder `src/art/<pack>/` whose `index.ts` exports its props and grounds, listed in `packs` in `src/art/index.ts`, with a one-screen town in `src/towns/` that shows it off. The seven built-in packs (`autumn`, `winter`, `garden`, `harbor`, `farm`, `fair`, `camp`) are the worked examples; see [Packs](#packs).
 
 `scene()` and `defineTown()` take an `art` option of their own, but only to check names: the renderers of the CLI and the gallery always draw from the shared registry.
 Art that is passed that way and not registered builds without an error and is then skipped, with a warning such as `simutown render: unknown character "lena" skipped`.
@@ -325,6 +326,33 @@ const home = defineTown({
 
 The rooms of Willow Square (`src/towns/willow-square-rooms.ts`) are built this way. `pnpm tsx tools/interior-preview.ts` puts two or three townsfolk in each of them with a tiny scene and renders it at noon and at 21:00, and `pnpm sheet interior` draws every piece of the kit.
 
+## Packs
+
+A pack is a set of art for one setting or season, drawn together so that it reads as one place.
+
+| Pack | Town | What is in it |
+|---|---|---|
+| `autumn` | `mapleRow` | Trees in autumn colour, leaf piles, pumpkins and a lantern, a harvest table, a bonfire, the `leaf-litter` lawn. |
+| `winter` | `frostHollow` | `snow`, `snow-path` and `ice`; snowy pines, snowmen, sleds, a brazier, ice lanterns, a decorated fir, snow-capped lamp, bench and fence. |
+| `garden` | `blossomCourt` | Blossom trees, roses, hydrangeas, topiary, a rose arch, a glasshouse, urns and a statue, `garden-gravel` and `petal-lawn`. |
+| `harbor` | `gullHarbor` | The `sea` and `wet-sand`; boats, a lighthouse, a fish stall, bollards and nets, umbrellas, deck chairs and a sandcastle. |
+| `farm` | `orchardFarm` | `wheat`, `furrows` and `straw-yard`; hens, sheep, cows, a pig, ducks, a windmill, a silo, haystacks, crops and beehives. |
+| `fair` | `fairGreen` | A playground, a carousel, a bandstand, a maypole, market stalls, bunting and lantern strings, picnic blankets, painted benches, `lawn-striped`. |
+| `camp` | `pineCamp` | `forest-floor` and `scree`; firs and birches, tents, a campfire, a cave, a lookout, a deer, a rabbit and an owl. |
+
+The building kit and the interior kit grew with them: `pnpm sheet buildings` and `pnpm sheet interior` show the snow-roofed, thatched, slate, log and painted buildings, and the furniture of a surgery, a smithy, a barn, an inn, a kitchen, a nursery and a fish shop.
+
+To add a pack:
+
+1. Create `src/art/<pack>/index.ts`, exporting `<pack>Props` and `<pack>Terrain`, with the sprites in small art files beside it. Optionally export `sheetBg` (the slot its props stand on, on the contact sheet) and `openSides` (pieces whose outline is open on a side, to join the next piece of a run).
+2. Add the pack to `PACKS` in `tools/pack.ts` and run `pnpm tsx tools/pack.ts <pack>` after every batch. It draws the new art to `out/packs/<pack>/sheet.png`, prints a `LINT` line for every rule of the art direction a machine can check, and renders the pack's boards.
+3. A board is the pack's art in context: `tools/boards/<pack>.ts` default-exports `Board[]`, each a town or a room with townsfolk standing in it, rendered at noon and after dusk.
+4. Build a one-screen town (30 x 17 tiles) in `src/towns/` and export it from `src/towns/index.ts`.
+5. List the pack in `packs` in `src/art/index.ts` and its town in `test/packs.test.ts`. The test holds every pack to the lint.
+6. Add its grounds to [the table of the packs' grounds](STYLE.md#grounds-of-the-packs).
+
+Have someone who did not draw the pack review it, asset by asset, against the checklist of the art direction before it goes in.
+
 ## All together
 
 This scene imports the five files above, which registers them, and uses them in a small town from afternoon into dusk.
@@ -348,7 +376,7 @@ The whole file is [`examples/new-art.ts`](../examples/new-art.ts).
 A sprite you have not looked at is not done.
 
 - **In a scene.** `pnpm simutown still examples/new-art.ts -t 3` renders a frame by day and `-t 9` one at dusk; open the PNG and look at the new art at x4, beside the built-in art. Check the dusk frame for anything that glows.
-- **On a contact sheet.** `pnpm sheet <group>` draws all the built-in art of a group (`terrain`, `nature`, `street`, `buildings`, `characters`, `ui`, `interior` or `all`) to `out/sheets/<group>.png`, with every frame of every character and the lit version of anything with an emissive layer beside its day look. `--only <text>` keeps the cells whose label contains the text, and `--scale <n>` zooms. It shows built-in art, so use it once the art is in `src/art/`.
+- **On a contact sheet.** `pnpm sheet <group>` draws all the built-in art of a group (`terrain`, `nature`, `street`, `buildings`, `characters`, `ui`, `interior`, a pack such as `winter`, or `all`) to `out/sheets/<group>.png`, with every frame of every character and the lit version of anything with an emissive layer beside its day look. `--only <text>` keeps the cells whose label contains the text, and `--scale <n>` zooms. It shows built-in art, so use it once the art is in `src/art/`.
 - **In the Atlas.** `pnpm dev`, then Atlas in the menu, shows every character, prop, ground and emote in the registry, animated, with the ids to type. Art registered by a scene in `scenes/` appears there too, once the gallery has loaded that scene (restart `pnpm dev` after adding a file).
 - **Against the style key.** `docs/style/stylekey.png` shows the reference art in context; put yours beside it and judge it at x4, from across the room. The checklist at the end of [the art direction](STYLE.md#checklist-before-you-call-a-sprite-done) is the definition of done.
 

@@ -13,12 +13,12 @@ import { BARN_H, barnDoor, STABLE } from './doors-farm';
  * and 28 tall), `stable` a half door whose top leaf stands open.
  */
 export type DoorStyle = 'plain' | 'panelled' | 'double' | 'shop' | 'barn' | 'stable';
-/** Door paint. `wood` is varnished wood, `white` and `slate` are quiet; the others are strong colours. */
-export type Paint = 'red' | 'wood' | 'blue' | 'teal' | 'plum' | 'green' | 'rose' | 'slate' | 'white';
+/** Door paint. `wood` is varnished wood and `slate` a dark grey; the others are strong colours. There is no white: a door stands out from its wall. */
+export type Paint = 'red' | 'wood' | 'blue' | 'teal' | 'plum' | 'green' | 'rose' | 'slate';
 
 /** Every door style and paint, for menus and error messages. */
 export const DOOR_STYLES: readonly DoorStyle[] = ['plain', 'panelled', 'double', 'shop', 'barn', 'stable'];
-export const PAINTS: readonly Paint[] = ['red', 'wood', 'blue', 'teal', 'plum', 'green', 'rose', 'slate', 'white'];
+export const PAINTS: readonly Paint[] = ['red', 'wood', 'blue', 'teal', 'plum', 'green', 'rose', 'slate'];
 
 /** A house door is this tall, and windows line up with it. Single doors are 16 wide, the double and barn doors 32. */
 export const DOOR_H = 24;
@@ -149,7 +149,6 @@ const RAMPS: Record<Paint, readonly [Slot, Slot, Slot]> = {
   green: ['moss.0', 'moss.1', 'moss.2'],
   rose: ['rose.0', 'rose.1', 'rose.1'],
   slate: ['steel.1', 'steel.2', 'steel.3'],
-  white: ['steel.3', 'steel.4', 'steel.5'],
 };
 
 function repaint(s: Sprite, paint: Paint): Sprite {

@@ -99,9 +99,9 @@ The result is a complete prop: the day sprite, the lit windows for dusk, the lig
 |---|---|
 | `width` | 3 to 10 tiles |
 | `storeys` | `1` (default) or `2` |
-| `wall` | `plaster` (default), `yellow`, `timber`, `brick`, `stone`, `planks`; washed plaster in `blue` or `rose`; `log` (round logs, their ends at the corners); `planks-red` (a barn's painted boards) |
+| `wall` | `plaster` (default), `yellow`, `timber`, `brick`, `stone`, `planks`; `blue` (plaster washed pale blue); `log` (round logs, their ends at the corners); `planks-red` (a barn's painted boards) |
 | `roof` | `{ form?, color?, height?, snow? }`: form `gable` or `hip`; colour `red`, `orange`, `blue`, `slate`, `teal`, `green`, `plum`, or `thatch` (straw, with its own face instead of tiles); `snow: true` lays snow on any of them, down to a strip of the roof's colour at the eave, and caps the chimney, dormers and turret |
-| `door` | `{ at, style?, paint?, lantern?, step? }`: style `plain`, `panelled`, `double`, `shop`, `barn` (two braced leaves, two tiles wide and 28 pixels tall), `stable` (a half door, its top leaf open); paint `red`, `wood`, `blue`, `teal`, `plum`, `green`, `rose`, `slate`, `white`; lantern `left`, `right`, `both` |
+| `door` | `{ at, style?, paint?, lantern?, step? }`: style `plain`, `panelled`, `double`, `shop`, `barn` (two braced leaves, two tiles wide and 28 pixels tall), `stable` (a half door, its top leaf open); paint `red`, `wood`, `blue`, `teal`, `plum`, `green`, `rose`, `slate`; lantern `left`, `right`, `both` |
 | `windows`, `upperWindows` | `{ at, kind?, shutters?, box?, lit? }`: kind `four-pane`, `tall`, `shop`, `round`, `hatch` (a shut board hatch, never lit); shutters `teal`, `plum`, `blue`, `green`, `red`, `rose`, `wood`; lit `warm`, `curtains`, `dark` |
 | `chimney` | `true`, `false` or a position right of the middle |
 | `dormers` | positions of round attic windows |

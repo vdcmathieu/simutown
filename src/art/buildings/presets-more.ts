@@ -67,7 +67,7 @@ const harbour: BuildingSpec[] = [
     storeys: 2,
     wall: 'blue',
     roof: { form: 'gable', color: 'teal', height: 38 },
-    door: { at: 1.5, style: 'shop', paint: 'white' },
+    door: { at: 1.5, style: 'shop', paint: 'red' },
     windows: [{ at: 3 }],
     upperWindows: [{ at: 3, shutters: 'blue', lit: 'curtains' }],
     awning: { color: 'teal', from: 0.75, to: 3.5 },
@@ -133,26 +133,26 @@ const street: BuildingSpec[] = [
     sign: { icon: 'flower', at: 0.8 },
     dormers: [1.25, 4.75],
   },
-  // The surgery: a white door up a step, a heart on the sign, an attic dormer.
+  // The surgery: a teal door up a step, a heart on the sign, an attic dormer.
   {
     id: 'surgery',
     width: 5,
     wall: 'plaster',
     roof: { form: 'gable', color: 'teal', height: 44 },
-    door: { at: 3.5, style: 'panelled', paint: 'white', step: true },
+    door: { at: 3.5, style: 'panelled', paint: 'teal', step: true },
     windows: [{ at: 2.1, kind: 'tall' }],
     sign: { icon: 'heart', at: 0.9 },
     dormers: [2.5],
   },
-  // A slim rose-washed house, three tiles wide and two storeys tall.
+  // A slim yellow house with a rose door and rose shutters, three tiles wide and two storeys tall.
   {
     id: 'house-rose',
     width: 3,
     storeys: 2,
-    wall: 'rose',
+    wall: 'yellow',
     roof: { form: 'hip', color: 'slate', height: 34 },
-    door: { at: 1.5, style: 'panelled', paint: 'white', lantern: 'left' },
-    upperWindows: [{ at: 1.5, shutters: 'teal' }],
+    door: { at: 1.5, style: 'panelled', paint: 'rose', lantern: 'left' },
+    upperWindows: [{ at: 1.5, shutters: 'rose' }],
   },
   // A townhouse under a plum roof, with an attic dormer.
   {

@@ -12,13 +12,13 @@ import { type Canvas, fill, INK, rect } from './canvas';
 /**
  * Wall materials. `plaster` is cream, `yellow` pale yellow plaster, `timber` cream plaster in a
  * wood frame; `brick`, `stone` and `planks` show a few joints of their material.
- * `blue` and `rose` are washed plaster in pale blue and pale pink, `log` is a cabin wall of
+ * `blue` is plaster washed pale blue, `log` is a cabin wall of
  * round logs with their ends showing at the corners, and `planks-red` is a barn's painted boards.
  */
-export type WallKind = 'plaster' | 'yellow' | 'timber' | 'brick' | 'stone' | 'planks' | 'blue' | 'rose' | 'log' | 'planks-red';
+export type WallKind = 'plaster' | 'yellow' | 'timber' | 'brick' | 'stone' | 'planks' | 'blue' | 'log' | 'planks-red';
 
 /** Every wall kind, for menus and error messages. */
-export const WALL_KINDS: readonly WallKind[] = ['plaster', 'yellow', 'timber', 'brick', 'stone', 'planks', 'blue', 'rose', 'log', 'planks-red'];
+export const WALL_KINDS: readonly WallKind[] = ['plaster', 'yellow', 'timber', 'brick', 'stone', 'planks', 'blue', 'log', 'planks-red'];
 
 /** Height of a ground storey, its 4-pixel plinth included, and of the storey above it. */
 export const GROUND = 32;
@@ -147,7 +147,6 @@ const LOOKS: Record<WallKind, WallLook> = {
   stone: { fill: stone, shade: 'steel.3', course: ['steel.5', 'steel.3'] },
   planks: { fill: planks, shade: 'wood.1', course: ['wood.2', 'wood.0'] },
   blue: { fill: flat('f'), shade: 'sky.1', course: ['cream.2', 'sky.1'] },
-  rose: { fill: flat('l'), shade: 'skin.a.0', course: ['cream.2', 'skin.a.0'] },
   log: { fill: logs, shade: 'wood.1', logs: true },
   'planks-red': { fill: redPlanks, shade: 'brick.1', course: ['cream.2', 'cream.0'] },
 };

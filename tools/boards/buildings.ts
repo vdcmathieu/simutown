@@ -7,9 +7,14 @@
  *   beside the old cafe.
  * - `farm-harbour`: the barn, the stable, the thatched cottage, the log cabin and the
  *   granary along a dirt track, and the boathouse on the sand by the water.
- * - `winter-row`: the five snow-roofed buildings on a paved street.
+ * - `winter-row`: the five snow-roofed buildings on a paved street with a side road. The kit
+ *   has no snow ground, so the board is all paving and has no lawn or trees.
  *
  * Only grounds that already exist are used. Every board is shown at noon and at 20:30.
+ *
+ * Each board also has people behind the buildings, to show the depth sorting: one on the
+ * first free row behind a roof (the ridge hides all of them, or all but 2 pixels of hair
+ * behind a one-storey chapel), and one half a tile past the end of a building, half hidden.
  */
 import { defineTown, type PropSpec } from '../../src/world';
 import type { Board } from '../pack';
@@ -83,17 +88,19 @@ const farmHarbour = defineTown({
 
 const winterRow = defineTown({
   name: 'Winter Row',
-  // a paved street: flagstones between two pavements, and a little green at the far end
-  terrain: map((x, y) => (y >= 8 && y <= 10 ? 'r' : y >= 13 && x >= 22 ? 'g' : 'c')),
-  legend: { g: 'grass', c: 'cobble', r: 'road' },
+  // a paved street: flagstones between two pavements, and a side road down to the south
+  terrain: map((x, y) => ((y >= 8 && y <= 10) || (y > 10 && x >= 22 && x <= 24) ? 'r' : 'c')),
+  legend: { c: 'cobble', r: 'road' },
   props: [
     ...row(7, ['cottage-snow', 1], ['cabin-snow', 6], ['bakery-snow', 12], ['townhouse-snow', 18], ['chapel-snow', 23]),
     { kind: 'lamp', at: [5, 11] },
     { kind: 'lamp', at: [17, 11] },
     { kind: 'fountain', at: [10, 14] },
     { kind: 'bench', at: [6, 14] },
-    { kind: 'pine', at: [24, 15] },
-    { kind: 'pine', at: [27, 14] },
+    { kind: 'lamp', at: [26, 11] },
+    { kind: 'cart', at: [27, 14] },
+    { kind: 'crate', at: [26, 15] },
+    { kind: 'barrel', at: [20, 14] },
     { kind: 'barrel', at: [11, 7] },
   ],
 });
@@ -118,6 +125,11 @@ const boards: Board[] = [
       { character: 'emil', at: [11, 15] },
       { character: 'tomas', at: [15, 15], dir: 'left' },
       { character: 'ana', at: [23, 15] },
+      // behind the chapel, on the first free row: 2 pixels of hair above the ridge
+      { character: 'idris', at: [9, 3] },
+      // half a tile past the end of the chapel, and behind the surgery
+      { character: 'lin', at: [12.5, 3], dir: 'right' },
+      { character: 'kofi', at: [9, 11] },
     ],
   },
   {
@@ -133,6 +145,11 @@ const boards: Board[] = [
       { character: 'kofi', at: [8, 13], dir: 'right' },
       { character: 'tomas', at: [22, 14], dir: 'right' },
       { character: 'yuki', at: [25, 14], dir: 'left' },
+      // behind the stable, on the first free row: the thatch hides all of them
+      { character: 'raj', at: [10, 5] },
+      // half a tile past the ends of the stable and of the log cabin
+      { character: 'noor', at: [12.5, 5], dir: 'right' },
+      { character: 'mira', at: [18.5, 5], dir: 'left' },
     ],
   },
   {
@@ -147,6 +164,11 @@ const boards: Board[] = [
       { character: 'noor', at: [25, 8] },
       { character: 'lin', at: [13, 12], dir: 'left' },
       { character: 'kofi', at: [9, 12], dir: 'right' },
+      // behind the bakery, on the first free row (hidden), and half past its end
+      { character: 'emil', at: [14, 4] },
+      { character: 'pia', at: [16.5, 4], dir: 'right' },
+      // behind the chapel: 2 pixels of hair above the ridge
+      { character: 'otto', at: [24, 4] },
     ],
   },
 ];

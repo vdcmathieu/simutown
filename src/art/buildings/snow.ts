@@ -53,9 +53,10 @@ export function snowOn(c: Canvas): Canvas {
         }
       }
     }
-    // round the shoulders: the top corners lose two more pixels each
+    // round the shoulders: the top corners lose two more pixels each (thatch is round already)
     const first = c.px.subarray(0, w).findIndex((v) => v !== 0);
-    for (const [x, dir] of [[first, 1], [w - 1 - first, -1]] as const) {
+    const square = at(first - 1, 1) !== 0 && (first < 2 || at(first - 2, 1) === 0);
+    for (const [x, dir] of square ? ([[first, 1], [w - 1 - first, -1]] as const) : []) {
       c.px[x] = 0;
       c.px[x + dir] = 0;
       c.px[w + x - dir] = 0;

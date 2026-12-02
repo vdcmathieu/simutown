@@ -99,15 +99,15 @@ The result is a complete prop: the day sprite, the lit windows for dusk, the lig
 |---|---|
 | `width` | 3 to 10 tiles |
 | `storeys` | `1` (default) or `2` |
-| `wall` | `plaster` (default), `yellow`, `timber`, `brick`, `stone`, `planks` |
-| `roof` | `{ form?, color?, height? }`: form `gable` or `hip`, colour `red`, `orange`, `blue` |
-| `door` | `{ at, style?, paint?, lantern?, step? }`: style `plain`, `panelled`, `double`, `shop`; paint `red`, `wood`, `blue`, `teal`, `plum`, `green`; lantern `left`, `right`, `both` |
-| `windows`, `upperWindows` | `{ at, kind?, shutters?, box?, lit? }`: kind `four-pane`, `tall`, `shop`, `round`; shutters `teal`, `plum`; lit `warm`, `curtains`, `dark` |
+| `wall` | `plaster` (default), `yellow`, `timber`, `brick`, `stone`, `planks`; washed plaster in `blue` or `rose`; `log` (round logs, their ends at the corners); `planks-red` (a barn's painted boards) |
+| `roof` | `{ form?, color?, height?, snow? }`: form `gable` or `hip`; colour `red`, `orange`, `blue`, `slate`, `teal`, `green`, `plum`, or `thatch` (straw, with its own face instead of tiles); `snow: true` lays snow on any of them, down to a strip of the roof's colour at the eave, and caps the chimney, dormers and turret |
+| `door` | `{ at, style?, paint?, lantern?, step? }`: style `plain`, `panelled`, `double`, `shop`, `barn` (two braced leaves, two tiles wide and 28 pixels tall), `stable` (a half door, its top leaf open); paint `red`, `wood`, `blue`, `teal`, `plum`, `green`, `rose`, `slate`, `white`; lantern `left`, `right`, `both` |
+| `windows`, `upperWindows` | `{ at, kind?, shutters?, box?, lit? }`: kind `four-pane`, `tall`, `shop`, `round`, `hatch` (a shut board hatch, never lit); shutters `teal`, `plum`, `blue`, `green`, `red`, `rose`, `wood`; lit `warm`, `curtains`, `dark` |
 | `chimney` | `true`, `false` or a position right of the middle |
 | `dormers` | positions of round attic windows |
-| `turret` | `bell` (a school) or `clock` (the hall) |
-| `awning` | `red`, `teal`, `plum`, `blue`, or `{ color, from, to }` |
-| `sign` | `{ icon, at, storey? }`: icon `cup`, `loaf`, `book`, `letter`, `bell`, `scissors`, `basket`, `key` |
+| `turret` | `bell` (a school), `clock` (the hall), `steeple` (a chapel), `vent` (a barn) |
+| `awning` | `red`, `teal`, `plum`, `blue`, `green`, `orange`, `rose`, or `{ color, from, to }` |
+| `sign` | `{ icon, at, storey? }`: icon `cup`, `loaf`, `book`, `letter`, `bell`, `scissors`, `basket`, `key`, `fish`, `anchor`, `flower`, `hammer`, `mug`, `bed`, `wheat`, `boot`, `heart` |
 | `clock` | the position of a clock face on the top storey |
 
 The full spec, with every rule, is `BuildingSpec` in `src/art/buildings/spec.ts`, and the built-in buildings in `src/art/buildings/presets.ts` are a dozen worked specs.

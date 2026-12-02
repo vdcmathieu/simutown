@@ -5,15 +5,21 @@
 import { describe, expect, it } from 'vitest';
 import { art } from '../src/art';
 import {
+  AWNING_COLORS,
   type BuildingSpec,
   buildings,
   DOOR_STYLES,
+  doorWidth,
   makeBuilding,
   PAINTS,
   presetSpecs,
+  roof,
   ROOF_COLORS,
   ROOF_FORMS,
+  SHUTTER_COLORS,
+  sign,
   SIGN_ICONS,
+  TURRET_KINDS,
   WALL_KINDS,
 } from '../src/art/buildings';
 import { slotIndex } from '../src/core/palette';
@@ -121,6 +127,44 @@ describe('presets', () => {
     expect(buildings.house!.places).toEqual({ door: { dx: 2, dy: 1 } });
   });
 
+  it('keeps every building of the first set pixel for pixel', () => {
+    // sprite and emissive hashes from before the kit grew new colours, walls and doors
+    const first: Record<string, [string, string]> = {
+      house: ['b7f4526b', '1621226f'],
+      townhouse: ['d089d89f', 'e10ddd0e'],
+      'house-brick': ['d57134e7', '1e90179e'],
+      'cottage-blue': ['9b5507c3', '9d676cc8'],
+      farmhouse: ['fef3ade6', '3454413'],
+      shed: ['4d6e968c', 'b9d97c05'],
+      cafe: ['e0cdda78', '1bf95fd5'],
+      bakery: ['2c37cba5', '4b0ca730'],
+      library: ['a32df30d', 'd5e77b86'],
+      school: ['536fb411', 'cd6c1e65'],
+      shop: ['3d628501', '36a6095d'],
+      townhall: ['4af56856', 'd0e49105'],
+      'post-office': ['c7095a5f', 'f7f52a38'],
+    };
+    for (const [id, [day, lit]] of Object.entries(first)) {
+      expect(fnv(buildings[id]!.sprite.px), id).toBe(day);
+      expect(fnv(buildings[id]!.emissive!.px), id).toBe(lit);
+    }
+  });
+
+  it('adds the farm, the harbour, more of the street and the winter village', () => {
+    const ids = [
+      ...['barn', 'stable', 'cottage-thatch', 'log-cabin', 'granary', 'fishmonger', 'boathouse'],
+      ...['inn', 'smithy', 'chapel', 'flower-shop', 'surgery', 'house-rose', 'townhouse-plum', 'cobbler'],
+      ...['cottage-snow', 'cabin-snow', 'bakery-snow', 'townhouse-snow', 'chapel-snow'],
+    ];
+    for (const id of ids) expect(buildings[id], id).toBeDefined();
+    // an example registers its own "clinic": no preset may take that id
+    expect(buildings.clinic).toBeUndefined();
+    // every roof colour and every wall is used by some preset
+    for (const color of ROOF_COLORS) expect(presetSpecs.some((s) => (s.roof?.color ?? 'red') === color), color).toBe(true);
+    for (const wall of WALL_KINDS) expect(presetSpecs.some((s) => (s.wall ?? 'plaster') === wall), wall).toBe(true);
+    for (const kind of TURRET_KINDS) expect(presetSpecs.some((s) => s.turret === kind), kind).toBe(true);
+  });
+
   it('keeps the townhouse at its size and footprint', () => {
     expect([buildings.townhouse!.sprite.w, buildings.townhouse!.sprite.h]).toEqual([64, 101]);
     expect(buildings.townhouse!.footprint).toEqual({ w: 4, h: 3 });
@@ -149,7 +193,7 @@ describe('makeBuilding', () => {
         const form = ROOF_FORMS[n % ROOF_FORMS.length]!;
         const color = ROOF_COLORS[n % ROOF_COLORS.length]!;
         const style = DOOR_STYLES[n % DOOR_STYLES.length]!;
-        const double = style === 'double';
+        const double = doorWidth(style) === 32;
         const spec: BuildingSpec = {
           id: `b${n}`,
           width,
@@ -185,6 +229,71 @@ describe('makeBuilding', () => {
     // a turret is lit by its clock, never by its bell
     expect(makeBuilding(specs[3]!).lights!.filter((l) => l.ground === false).length).toBe(1);
     expect(makeBuilding(specs[2]!).lights).toEqual([]);
+  });
+
+  it('builds every roof colour, bare and under snow, on both forms', () => {
+    const snowWhite = slotIndex('steel.5');
+    for (const color of ROOF_COLORS) {
+      for (const form of ROOF_FORMS) {
+        for (const snow of [false, true]) {
+          const spec: BuildingSpec = { id: `${color}-${form}`, width: 6, roof: { color, form, snow }, door: { at: 2.5 }, dormers: [1.5], windows: [{ at: 4.5 }] };
+          expectWellFormed(makeBuilding(spec), spec);
+        }
+      }
+      // snow covers the slope and leaves a strip of the roof's own colour along the eave
+      const bare = roof({ w: 80, h: 40, form: 'gable', color });
+      const snowed = roof({ w: 80, h: 40, form: 'gable', color, snow: true });
+      const rowOf = (c: { px: Uint8Array }, y: number) => [...c.px.subarray(y * 80 + 4, y * 80 + 76)];
+      expect(rowOf(snowed, 12).filter((v) => v === snowWhite).length, color).toBeGreaterThan(60);
+      expect(rowOf(snowed, 36), color).toEqual(rowOf(bare, 36));
+      expect(rowOf(snowed, 33).includes(snowWhite), color).toBe(false);
+    }
+    // a snowed chimney wears a cap two rows taller
+    const base = { id: 's', width: 5, door: { at: 2.5 }, chimney: true } as const;
+    expect(makeBuilding({ ...base, roof: { snow: true } }).sprite.h - makeBuilding(base).sprite.h).toBe(2);
+  });
+
+  it('builds every wall, turret, door style, shutter, awning and sign', () => {
+    for (const wall of WALL_KINDS) {
+      for (const storeys of [1, 2] as const) {
+        const spec: BuildingSpec = { id: `w-${wall}`, width: 6, storeys, wall, door: { at: 2.5 }, windows: [{ at: 4.5 }] };
+        expectWellFormed(makeBuilding(spec), spec);
+      }
+    }
+    for (const turret of TURRET_KINDS) {
+      for (const snow of [false, true]) {
+        const spec: BuildingSpec = { id: `t-${turret}`, width: 7, storeys: turret === 'clock' ? 2 : 1, roof: { color: 'slate', snow }, door: { at: 3.5 }, turret };
+        expectWellFormed(makeBuilding(spec), spec);
+      }
+    }
+    for (const style of DOOR_STYLES) {
+      for (const paint of PAINTS) {
+        const spec: BuildingSpec = { id: `d-${style}`, width: 5, door: { at: doorWidth(style) === 32 ? 2 : 2.5, style, paint } };
+        expectWellFormed(makeBuilding(spec), spec);
+      }
+    }
+    for (const shutters of SHUTTER_COLORS) {
+      const spec: BuildingSpec = { id: `s-${shutters}`, width: 5, door: { at: 2.5 }, windows: [{ at: 1, shutters }, { at: 4, kind: 'tall', shutters }] };
+      expectWellFormed(makeBuilding(spec), spec);
+    }
+    for (const awning of AWNING_COLORS) {
+      const spec: BuildingSpec = { id: `a-${awning}`, width: 6, door: { at: 2.5, style: 'shop' }, windows: [{ at: 4.25, kind: 'shop' }], awning };
+      expectWellFormed(makeBuilding(spec), spec);
+    }
+    for (const icon of SIGN_ICONS) expect([sign(icon).w, sign(icon).h], icon).toEqual([14, 14]);
+    expect(new Set(SIGN_ICONS.map((icon) => fnv(sign(icon).px))).size).toBe(SIGN_ICONS.length);
+  });
+
+  it('gives a barn door two door tiles and four more rows, and a hatch no light', () => {
+    const barn = makeBuilding({ id: 'b', width: 6, storeys: 2, wall: 'planks-red', door: { at: 3, style: 'barn' }, upperWindows: [{ at: 3, kind: 'hatch' }], turret: 'vent' });
+    expect(barn.places).toEqual({ door: { dx: 2, dy: 1 }, 'door-right': { dx: 3, dy: 1 } });
+    expect(barn.lights).toEqual([]);
+    expect(barn.emissive!.px.every((v) => v === 0)).toBe(true);
+    // the door's frame starts 28 rows above the base line, not 24: find it in the door's middle column
+    const s = makeBuilding({ id: 'c', width: 5, door: { at: 2, style: 'barn' } }).sprite;
+    const wood = slotIndex('wood.0');
+    const top = Array.from({ length: s.h }, (_, y) => y).find((y) => s.px[y * s.w + 32] === wood)!;
+    expect(s.ay - 1 - top).toBe(28);
   });
 
   it('is deterministic', () => {
@@ -266,7 +375,11 @@ describe('makeBuilding rejects bad specs and says what is valid', () => {
 
   it.each([
     ['an unknown wall', { wall: 'marble' }, /unknown wall "marble". Valid: plaster, yellow, timber, brick, stone, planks/],
-    ['an unknown roof colour', { roof: { color: 'green' } }, /unknown roof colour "green". Valid: red, orange, blue/],
+    ['an unknown roof colour', { roof: { color: 'pink' } }, /unknown roof colour "pink". Valid: red, orange, blue, slate, teal, green, plum, thatch/],
+    ['snow that is not yes or no', { roof: { snow: 'deep' } }, /"roof.snow" must be true or false, got "deep"/],
+    ['a barn door on half a tile', { door: { at: 2.5, style: 'barn' } }, /a barn door covers two whole tiles.*: 2, 3. Got 2.5/],
+    ['shutters on a hatch', { windows: [{ at: 1, kind: 'hatch', shutters: 'teal' }] }, /shutters hang on four-pane and tall windows, not on a hatch one/],
+    ['a window on the log ends', { wall: 'log', windows: [{ at: 0.9 }] }, /does not fit in the wall between the log ends/],
     ['an unknown roof form', { roof: { form: 'flat' } }, /unknown roof form "flat". Valid: gable, hip/],
     ['a roof that is too tall', { roof: { height: 60 } }, /roof height 60 is out of range: a one-storey gable roof takes a roof 40 to 44 pixels tall/],
     ['a width out of range', { width: 11 }, /"width" is 11: it must be a whole number of tiles from 3 to 10/],

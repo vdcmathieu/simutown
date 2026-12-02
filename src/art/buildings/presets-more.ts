@@ -47,6 +47,15 @@ const farm: BuildingSpec[] = [
     windows: [{ at: 1.15, lit: 'curtains' }],
     chimney: true,
   },
+  // The granary: a small stone store under thatch, an ear of wheat on its sign.
+  {
+    id: 'granary',
+    width: 4,
+    wall: 'stone',
+    roof: { form: 'gable', color: 'thatch', height: 40 },
+    door: { at: 1.5, style: 'plain', paint: 'wood' },
+    sign: { icon: 'wheat', at: 3 },
+  },
 ];
 
 /** The harbour: blue wash, teal tiles, board sheds. */
@@ -70,7 +79,7 @@ const harbour: BuildingSpec[] = [
     width: 5,
     wall: 'planks',
     roof: { form: 'gable', color: 'blue', height: 42 },
-    door: { at: 2, style: 'barn', paint: 'teal' },
+    door: { at: 2, style: 'barn', paint: 'teal', lantern: 'left' },
     sign: { icon: 'anchor', at: 4 },
   },
 ];
@@ -156,6 +165,19 @@ const street: BuildingSpec[] = [
     windows: [{ at: 1.5, box: true }],
     upperWindows: [{ at: 1.25, shutters: 'plum' }, { at: 3.75, shutters: 'plum', lit: 'curtains' }],
     dormers: [2.5],
+    chimney: true,
+  },
+  // The cobbler: a shop one room wide, a boot on the sign upstairs.
+  {
+    id: 'cobbler',
+    width: 3,
+    storeys: 2,
+    wall: 'plaster',
+    roof: { form: 'gable', color: 'red', height: 34 },
+    door: { at: 1.5, style: 'shop', paint: 'wood' },
+    upperWindows: [{ at: 2.1, lit: 'curtains' }],
+    awning: 'green',
+    sign: { icon: 'boot', at: 0.8 },
     chimney: true,
   },
 ];

@@ -76,12 +76,12 @@ export const windmillGlow = compose(W, H, [windowGlow, 20, 45]);
 
 // The direction of the first arm at each sixteenth of a turn (cosine, sine); the other
 // three arms are quarter turns of it. Written out so that no frame depends on a maths library.
-const TURNS = [
+const TURNS: readonly (readonly [number, number])[] = [
   [1, 0],
   [0.9239, 0.3827],
   [0.7071, 0.7071],
   [0.3827, 0.9239],
-] as const;
+];
 
 const WOOD_LIT = slotIndex('wood.2');
 const WOOD = slotIndex('wood.1');

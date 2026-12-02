@@ -63,11 +63,11 @@ export const farmGate = standing(`
 `);
 
 // The silo: a steel drum under a dome, with a red band below the dome and a hoop every
-// eight rows. Lit on the left, in shade on the right.
-const drum = '.....5544444444444444443322.....';
-const hoop = '.....4433333333333333332222.....';
-const hatch = '.....5544444422222244443322.....';
-const hatchDoor = '.....5544444423333244443322.....';
+// eight rows. Three tones of steel: lit on the left, in shade on the right.
+const drum = '.....5544444444444444443333.....';
+const hoop = '.....4433333333333333333333.....';
+const hatch = '.....5544444433333344443333.....';
+const hatchDoor = '.....5544444434444344443333.....';
 
 /** A grain silo, two tiles wide and almost four tall. */
 export const silo = standing(
@@ -76,11 +76,11 @@ export const silo = standing(
     '.............555444.............',
     '..........555544444433..........',
     '........5555444444444333........',
-    '.......555544444444443332.......',
-    '......55544444444444443332......',
-    '.....5554444444444444443322.....',
+    '.......555544444444443333.......',
+    '......55544444444444443333......',
+    '.....5554444444444444443333.....',
     drum,
-    '....333333333333333333332222....',
+    '....333333333333333333333333....',
     '.....zzyyyyyyyyyyyyyyyyyyxx.....',
     '.....zzyyyyyyyyyyyyyyyyyyxx.....',
     '.....xxxxxxxxxxxxxxxxxxxxxx.....',
@@ -93,8 +93,8 @@ export const silo = standing(
     hatchDoor,
     hatchDoor,
     hatchDoor,
-    '....33333333333333333333222.....',
-    '....22222222222222222222222.....',
+    '....44444444444444444444333.....',
+    '....33333333333333333333333.....',
     '................................',
   ].join('\n'),
 );

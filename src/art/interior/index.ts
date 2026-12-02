@@ -13,11 +13,14 @@ import { civicProps } from './civic';
 import { interiorTerrain as grounds } from './grounds';
 import { homeProps } from './home';
 import { livingProps } from './living';
+import { moreTerrain } from './more-grounds';
+import { clinicProps } from './clinic';
+import { smithyProps } from './smithy';
 import { shellProps } from './shell';
 import { shopProps } from './shops';
 
 /** The grounds of a room: floors, wall faces, and the ink outside the walls. */
-export const interiorTerrain: Record<string, TerrainDef> = grounds;
+export const interiorTerrain: Record<string, TerrainDef> = { ...grounds, ...moreTerrain, ...smithyProps };
 
 /** What stands in a room: furniture, windows, lamps, rugs, doormats. */
-export const interiorProps: Record<string, PropDef> = { ...shellProps, ...homeProps, ...livingProps, ...shopProps, ...civicProps };
+export const interiorProps: Record<string, PropDef> = { ...shellProps, ...homeProps, ...livingProps, ...shopProps, ...civicProps, ...clinicProps, ...smithyProps };

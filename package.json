@@ -47,7 +47,8 @@
   "files": [
     "dist",
     "!dist/web",
-    "docs/*.md"
+    "docs/*.md",
+    "skills"
   ],
   "sideEffects": [
     "./dist/cli/bin.js"

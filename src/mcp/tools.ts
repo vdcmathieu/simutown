@@ -22,6 +22,7 @@ import type { ToolDef, ToolResult } from './types';
 export const GUIDES = {
   authoring: { file: 'authoring.md', title: 'Writing a scene: the loop from idea to film. Start here.' },
   'scene-api': { file: 'scene-api.md', title: 'The scripting API: every call a scene can make.' },
+  simulation: { file: 'simulation.md', title: 'Simulation scenes: a seeded model decides what happens, and the film plays its log.' },
   'making-art': { file: 'making-art.md', title: 'The art kits: new characters, buildings and props.' },
   style: { file: 'STYLE.md', title: 'Art direction: what Simutown pictures should look like.' },
   mcp: { file: 'mcp.md', title: 'Using Simutown through these MCP tools: the tools, the loop and the limits.' },

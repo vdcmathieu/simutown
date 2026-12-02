@@ -62,7 +62,7 @@ describe('simutown MCP tools', () => {
     expect(text(await call('read_guide', { topic: 'style' }, { root }))).toMatch(/#/);
     const bad = await call('read_guide', { topic: 'nope' }, { root });
     expect(bad.isError).toBe(true);
-    expect(text(bad)).toMatch(/authoring, scene-api, making-art, style, mcp/);
+    expect(text(bad)).toMatch(/authoring, scene-api, simulation, making-art, style, mcp/);
     expect(text(guide)).toMatch(/Reading this through MCP: .*scene_info/);
     expect(text(await call('read_guide', { topic: 'mcp' }, { root }))).toMatch(/^# Using Simutown from an agent/);
 
@@ -151,11 +151,11 @@ describe('simutown MCP tools', () => {
     const build = async (src: string) => text(await call('write_scene', { name: 'slip', source: src }, { root }));
     const base = SCENE('Slip', 'Hi');
     expect(await build(base.replace("bo.say('Hi');", 'bo.dance();'))).toMatch(/dance is not a call\. If bo is an actor, its calls are: walkTo, .*say/);
-    expect(await build(base.replace("bo.say('Hi');", 's.camera.zoomIn();'))).toMatch(/zoomIn is not a camera call\. Camera calls: cut, pan, follow/);
+    expect(await build(base.replace("bo.say('Hi');", 's.camera.zoomIn();'))).toMatch(/zoomIn is not a camera call\. Camera calls: cut, inside, outside, pan, follow/);
     expect(await build(base.replace('{ scene, willowSquare }', '{ scene }'))).toMatch(
       /willowSquare comes from simutown: add it to the import, as in import \{ scene, willowSquare \}/,
     );
-    expect(await build(base.replace("bo.say('Hi');", 'bo.say(42 as never);'))).toMatch(/wrong type.*breaks after "fade in", at "bo says 42"/s);
+    expect(await build(base.replace("bo.say('Hi');", 'bo.say(42 as never);'))).toMatch(/bo\.say takes text in quotes, got 42/);
     const syntax = await build(base.trimEnd().slice(0, -3));
     expect(syntax).toMatch(/does not build/);
     expect(syntax).not.toContain(root);
@@ -295,7 +295,7 @@ describe('simutown MCP resources and prompt', () => {
     const root = project();
     const res = simutownResources();
     expect(res.map((r) => r.uri)).toEqual(expect.arrayContaining([
-      'simutown://docs/authoring', 'simutown://docs/scene-api', 'simutown://docs/making-art', 'simutown://docs/style', 'simutown://docs/mcp',
+      'simutown://docs/authoring', 'simutown://docs/scene-api', 'simutown://docs/simulation', 'simutown://docs/making-art', 'simutown://docs/style', 'simutown://docs/mcp',
       'simutown://townsfolk', 'simutown://towns/willowSquare',
     ]));
     const folk = JSON.parse(await res.find((r) => r.uri === 'simutown://townsfolk')!.read({ root })) as { id: string }[];

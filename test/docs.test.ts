@@ -2,7 +2,7 @@
  * The documentation runs: every sample it shows from examples/ is that file, every link
  * resolves, and every scene in examples/ builds and renders without a warning.
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { townsfolk } from '../src/art';
@@ -50,6 +50,17 @@ describe('docs', () => {
   it('lists the whole cast in the authoring guide', () => {
     const guide = readFileSync(join(ROOT, 'docs/authoring.md'), 'utf8');
     for (const p of townsfolk) expect(guide).toContain(`| \`${p.id}\` | ${p.name} | ${p.role} | ${p.description} |`);
+  });
+
+  it('links every skill in skills/ from .claude/skills/, under its own name', () => {
+    const skills = readdirSync(join(ROOT, 'skills'));
+    expect(skills.sort()).toEqual(['simutown-scene', 'simutown-simulation']);
+    for (const name of skills) {
+      const text = readFileSync(join(ROOT, 'skills', name, 'SKILL.md'), 'utf8');
+      expect(text, name).toMatch(new RegExp(`^---\\nname: ${name}\\ndescription: .{40,1024}\\n---\\n`));
+      // Claude Code finds the skills in .claude/skills/; the link must reach the same file
+      expect(realpathSync(join(ROOT, '.claude/skills', name, 'SKILL.md')), name).toBe(realpathSync(join(ROOT, 'skills', name, 'SKILL.md')));
+    }
   });
 
   it('imports every file in examples/', () => {

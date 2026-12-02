@@ -294,6 +294,24 @@ They are built from the same pieces and the same rules; each gets one feature th
 - **Hall.** The one landmark of a town, and the only building that may rise above two storeys: two storeys and a hip roof, plus a clock turret in the middle, to at most nine tiles (144 pixels) in all. One per town. It sits on the square.
 - Everything else (a cafe, a clinic, a library) is a house or a townhouse with a sign and at most one extra: an awning, a bench, a planter.
 
+### Offices and works
+
+The `downtown` and `industrial` packs are the two places where buildings break the rules above.
+Everything else in this guide still holds for them: the ink outline, light from the upper left, three tones a ramp, a bright frame.
+
+- **Flat roofs.** An office or a works has no pitched roof. We see the top of its roof as a band 6 to 10 pixels tall in the wall's light tone, behind a parapet 2 or 3 pixels tall, with one or two things standing on it: a vent, a water tank, a stair hut, an antenna.
+- **Floors compress.** The ground floor keeps the scale of the town: 32 pixels tall, with a door a person fits (16 x 24, or a glass double door 32 wide) and a lobby window. Every floor above it is 14 to 18 pixels tall: a band of glass 8 to 10 pixels tall over a spandrel in the wall's colour. A tall building reads by the rhythm of its bands; it has no four-pane windows above the ground floor.
+- **Heights.** A small office has two or three floors. A block has four or five. A tower is the landmark of its town: at most 6 tiles wide and 10 tiles (160 pixels) tall, antenna included, and a town has one or two of them, of different heights and tops. A chimney stack is at most 8 tiles tall.
+- **Glass** is `sky.1` with a `sky.0` shadow along the top of a band and a few `sky.2` glints on a slant; mullions are the wall's shade, never ink. A band never has a glint on every pane.
+- **Walls** are concrete (`steel.4` with `steel.3` shade), brick, pale plaster, or sheet metal in a strong colour (`teal`, `sky`, `brick`) with upright seams a tone darker. `steel.5` is still never a wall. Every building carries one strong accent: a painted door, an awning, a coloured band under the parapet, a sign with a shape on it.
+- **No lettering and no logos.** A sign shows a shape of two or three colours.
+- **At dusk** about a third of the windows of a tall building are lit, in an irregular pattern that never makes a row, a column or a checkerboard.
+- **Footprints** follow the rule of the walls: as wide as the sprite and two or three tiles deep, so a person who walks behind a tower is hidden.
+- **A sawtooth roof** on a works is the one roof that shows a profile: three or four teeth, the glazed slope facing left.
+- **Smoke and steam** are two or three round puffs of `steel.5` shaded with `steel.4`, without ink, that rise over two to four slow frames. Never a grey plume across the frame.
+- **The ground stays light.** Pavement and yard concrete are pale (`steel.4` with `steel.3` joints, or the town's `cobble`). Asphalt is no darker than `steel.3`, with markings in `steel.5` or `ochre.2`, and it is a road two or three tiles wide, never the ground of a whole frame. At least a quarter of each town is green or pale paving.
+- **An office room** follows the Interiors rules: bright, at most 14 x 7 tiles. A cubicle partition is at most 20 pixels tall, so the head of whoever sits behind it shows. A desk hides the feet of the person behind it, and a screen on a desk is seen from behind or from the side, 10 to 12 pixels wide, never a tiny picture of a desktop.
+
 ## Nature
 
 - **Trees are built from lobes.** Three to five overlapping leaf lobes over a darker mass, never a single ball and never mirror-symmetric.

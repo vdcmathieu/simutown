@@ -58,6 +58,9 @@ const PACKS: Record<string, { module: string; bg: Slot }> = {
   farm: { module: '../src/art/farm/index.ts', bg: 'moss.2' },
   fair: { module: '../src/art/fair/index.ts', bg: 'moss.2' },
   camp: { module: '../src/art/camp/index.ts', bg: 'moss.2' },
+  downtown: { module: '../src/art/downtown/index.ts', bg: 'steel.4' },
+  industrial: { module: '../src/art/industrial/index.ts', bg: 'steel.4' },
+  office: { module: '../src/art/interior/office/index.ts', bg: 'cream.1' },
   buildings: { module: '../src/art/buildings/index.ts', bg: 'moss.2' },
   interior: { module: '../src/art/interior/index.ts', bg: 'cream.1' },
 };

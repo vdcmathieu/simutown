@@ -94,7 +94,8 @@ const teal: PropDef[] = Object.entries(arts).map(([id, art]) => ({
 const cubicle: PropDef = {
   id: 'cubicle-desk',
   sprite: outlined(cubicleArt()),
-  footprint: { w: 2, h: 1 },
+  // two tiles deep: the booth's back half is as solid as its desk, so nobody stands in it
+  footprint: { w: 2, h: 2 },
   castHeight: 20,
   seats: { seat: { x: 8, y: 11, dir: 'up' } },
   places: { front: { dx: 1, dy: 1 } },

@@ -23,10 +23,10 @@ const stand = (character: string, at: [number, number], dir: Actor['dir'] = 'dow
 
 const hours = [12, 21];
 const boards: Board[] = [
-  // two at the bench desks, one in a cubicle, one behind the partition, one at the printer
-  { name: 'tower', town: towerPlazaRooms.tower!, hours, actors: [atDesk('mira', [2, 4]), atDesk('raj', [4, 4]), fromBehind('yuki', [9, 5]), stand('noor', [10, 6]), stand('tomas', [14, 4], 'up')] },
-  // two in their cubicles, one in the aisle behind the front row, three in the meeting corner
-  { name: 'office-block', town: towerPlazaRooms['office-block']!, hours, actors: [fromBehind('emil', [3, 4]), fromBehind('pia', [5, 7]), stand('zara', [7, 5], 'left'), stand('bo', [2, 5]), atDesk('idris', [11, 4]), fromBehind('ana', [12, 6]), stand('otto', [14, 4], 'left')] },
+  // two at the bench desks, one in a cubicle, one behind the partition, one at the printer, one by the windows
+  { name: 'tower', town: towerPlazaRooms.tower!, hours, actors: [atDesk('mira', [2, 4]), atDesk('raj', [4, 4]), fromBehind('yuki', [9, 5]), stand('noor', [10, 6]), stand('tomas', [14, 4], 'up'), stand('ana', [8, 3])] },
+  // two in their cubicles, one in the aisle, one at the printer, three in the meeting corner
+  { name: 'office-block', town: towerPlazaRooms['office-block']!, hours, actors: [fromBehind('emil', [3, 4]), fromBehind('pia', [5, 7]), stand('zara', [7, 5], 'left'), stand('bo', [9, 4], 'up'), atDesk('idris', [11, 4]), fromBehind('ana', [12, 6]), stand('otto', [14, 4], 'left')] },
   { name: 'studio', town: towerPlazaRooms.studio!, hours, actors: [atDesk('pia', [2, 4]), stand('tomas', [3, 3]), seated('yuki', [8, 6], [10, 0])] },
   // the operator behind the control desk, one behind the belt, one at the press
   { name: 'factory', town: ironYardRooms.factory!, hours, actors: [stand('idris', [1, 5]), stand('bo', [7, 4]), stand('otto', [4, 4], 'up'), stand('raj', [12, 5], 'left')] },

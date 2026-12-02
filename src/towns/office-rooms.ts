@@ -35,32 +35,33 @@ const each = (kind: string, tiles: Tile[], prefix?: string): PropSpec[] => tiles
 /** A row of `kind` on row `y`, from tile `x0` to `x1`. */
 const along = (kind: string, y: number, x0: number, x1: number): PropSpec[] => each(kind, Array.from({ length: x1 - x0 + 1 }, (_, i): Tile => [x0 + i, y]));
 
-/** The open-plan floor of the tower: bench desks by the window wall, a cubicle corner behind a partition, the printer and the cooler. */
+/** The open-plan floor of the tower: bench desks by the window wall, a cubicle corner behind a partition, the files and the printer. */
 const tower = room('Open-plan floor', 14, ['wall-skyline', 'floor-carpet-slate'], 7, [
   // the window wall turns to the night view after dusk
-  ...each('tower-window', [[1, 2], [5, 2], [9, 2], [13, 2]]),
-  ...each('tower-window-b', [[3, 2], [7, 2], [11, 2]]),
-  { kind: 'floor-lamp', at: [6, 3] },
-  { kind: 'floor-lamp', at: [12, 3] },
+  // in an irregular order, so no run of panes repeats: a b c b a c a
+  ...each('tower-window', [[1, 2], [9, 2], [13, 2]]),
+  ...each('tower-window-b', [[3, 2], [7, 2]]),
+  ...each('tower-window-c', [[5, 2], [11, 2]]),
   { kind: 'office-plant', at: [1, 3] },
+  { kind: 'floor-lamp', at: [6, 3] },
   { kind: 'filing-cabinet', at: [7, 3], id: 'files' },
-  { kind: 'water-cooler', at: [13, 3], id: 'cooler' },
+  { kind: 'floor-lamp', at: [13, 3] },
   { kind: 'copier', at: [14, 3], id: 'printer' },
   ...each('swivel-chair', [[2, 4], [5, 4]]),
   ...each('swivel-chair-red', [[3, 4], [4, 4]]),
   ...each('bench-desk', [[2, 5], [4, 5]], 'bench'),
-  { kind: 'partition-v-top', at: [8, 4] },
-  ...each('partition-v', [[8, 5], [8, 6]]),
-  { kind: 'partition-h-left', at: [8, 7] },
-  ...along('partition-h', 7, 9, 10),
-  { kind: 'partition-h-right', at: [11, 7] },
+  // the cubicle corner: two booths, two tiles deep, behind an L of partition
   { kind: 'cubicle-desk', at: [9, 4], id: 'cubicle-1' },
   { kind: 'cubicle-desk-rose', at: [11, 4], id: 'cubicle-2' },
   { kind: 'swivel-chair-plum-back', at: [9, 5] },
   { kind: 'swivel-chair-back', at: [11, 5] },
+  { kind: 'partition-v-top', at: [8, 6] },
+  { kind: 'partition-h-left', at: [8, 7] },
+  ...along('partition-h', 7, 9, 10),
+  { kind: 'partition-h-right', at: [11, 7] },
   { kind: 'office-plant-yellow', at: [1, 7] },
   { kind: 'office-plant', at: [14, 7] },
-], { 'desk-1': [2, 6], 'desk-2': [4, 6], windows: [10, 3], cubicles: [10, 6] });
+], { 'desk-1': [2, 6], 'desk-2': [4, 6], windows: [8, 3], cubicles: [10, 6] });
 
 /** The office block: six cubicles in two rows, and a meeting corner under the whiteboard. */
 const officeBlock = room('Cubicle farm', 14, ['wall-office', 'floor-carpet-slate'], 8, [

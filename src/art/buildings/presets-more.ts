@@ -241,6 +241,17 @@ const winter: BuildingSpec[] = [
     sign: { icon: 'cup', at: 1 },
     chimney: 5,
   },
+  // The smithy in winter: the forge keeps the snow thin along the eave.
+  {
+    id: 'smithy-snow',
+    width: 6,
+    wall: 'brick',
+    roof: { form: 'gable', color: 'slate', height: 42, snow: true },
+    door: { at: 2, style: 'barn', paint: 'wood', lantern: 'left' },
+    windows: [{ at: 5 }],
+    sign: { icon: 'hammer', at: 3.75 },
+    chimney: 5,
+  },
   // A snowed-in plank shed, for firewood.
   {
     id: 'shed-snow',

@@ -1,10 +1,10 @@
 /**
  * Frost Hollow: a snowy village green with a frozen pond, 30 x 17 tiles, one screen.
  *
- * Three buildings stand along the north side and face south: a timbered cottage, the cafe on
+ * Three buildings stand along the north side and face south: a timbered cottage, the smithy on
  * a swept strip of paving, and a log cabin, with snowy pines and a bare tree between
  * them. A trodden path runs past their doors from the west edge to the east edge. A
- * branch leaves it beside the cafe, goes down the west side of the green, sends a spur
+ * branch leaves it beside the smithy, goes down the west side of the green, sends a spur
  * to the pond's west bank and leaves by the south edge between two short fences.
  *
  * The pond in the middle is frozen: people walk on it, a sled is left on it, and a hole
@@ -56,7 +56,7 @@ function each(kind: string, tiles: [number, number][]): PropSpec[] {
 
 const buildings: PropSpec[] = [
   { kind: 'cottage-snow', at: [1, 4], id: 'cottage' },
-  { kind: 'cafe-snow', at: [8, 4], id: 'cafe' },
+  { kind: 'smithy-snow', at: [8, 4], id: 'smithy' },
   { kind: 'cabin-snow', at: [22, 4], id: 'cabin' },
   { kind: 'shed-snow', at: [26, 15], id: 'woodshed' },
 ];
@@ -66,9 +66,9 @@ const north: PropSpec[] = [
   ...each('snowy-pine', [[5, 3], [14, 3], [19, 2], [27, 3]]),
   { kind: 'snowy-bare-tree', at: [17, 4], id: 'bare-tree.north' },
   { kind: 'snowy-bush', at: [0, 4] },
-  { kind: 'snowy-lamp', at: [7, 4], id: 'lamp.cafe' },
+  { kind: 'snowy-lamp', at: [7, 4], id: 'lamp.smithy' },
   { kind: 'snowy-lamp', at: [21, 4], id: 'lamp.cabin' },
-  // the snow swept off the cafe's paving
+  // the snow swept off the smithy's paving
   { kind: 'snow-pile', at: [14, 5], id: 'snow-pile' },
 ];
 

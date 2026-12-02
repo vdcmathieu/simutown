@@ -21,8 +21,8 @@ const boards: Board[] = [
       { character: 'otto', at: [2, 10] },
       // coming out of the cave
       { character: 'mira', at: [26, 5] },
-      // behind the birch: its crown hides her
-      { character: 'lin', at: [18, 2] },
+      // on the stream bank, clear of the birch
+      { character: 'lin', at: [18, 5], dir: 'right' },
     ],
   },
 ];

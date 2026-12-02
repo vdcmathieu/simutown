@@ -6,7 +6,7 @@
  * fourth, teal tent by the hollow tree to the west, and a canoe drawn up at the bottom.
  * The ranger's log cabin stands in the top-left corner under the firs. A trail
  * comes in at the bottom, reaches the fire, runs east and crosses the stream on a plank
- * bridge, then climbs to the cave in the crag at the top right. The boat shed stands on
+ * bridge, then climbs to the cave in the crag at the top right. The boathouse stands on
  * the east bank below the bridge. A doe grazes between the cabin and the tents.
  *
  * Both buildings and all four tents face south, so each `door` place is one tile below.
@@ -58,7 +58,7 @@ function each(kind: string, tiles: [number, number][]): PropSpec[] {
 
 const buildings: PropSpec[] = [
   { kind: 'log-cabin', at: [1, 5], id: 'ranger-cabin' },
-  { kind: 'shed', at: [25, 12], id: 'boat-shed' },
+  { kind: 'boathouse', at: [24, 12], id: 'boat-shed' },
   ...each('stepping-stones', [[3, 6], [3, 7], [26, 13]]),
 ];
 
@@ -77,7 +77,7 @@ const camp: PropSpec[] = [
   { kind: 'sleeping-bag', at: [2, 12] },
   { kind: 'camp-lantern', at: [15, 8], id: 'lantern.camp' },
   { kind: 'camp-lantern', at: [7, 11], id: 'lantern.west' },
-  { kind: 'camp-lantern', at: [24, 12], id: 'lantern.shed' },
+  { kind: 'camp-lantern', at: [28, 14], id: 'lantern.shed' },
   { kind: 'campfire-ashes', at: [6, 13], id: 'old-fire' },
   { kind: 'woodpile', at: [14, 13] },
   { kind: 'chopping-block', at: [16, 13], id: 'chopping-block' },
@@ -106,7 +106,7 @@ const woods: PropSpec[] = [
   { kind: 'deer', at: [14, 3], id: 'deer' },
   { kind: 'rabbit', at: [28, 9], id: 'rabbit' },
   { kind: 'fallen-trunk', at: [26, 15], id: 'fallen-trunk' },
-  ...each('fir', [[24, 15], [29, 13]]),
+  ...each('fir', [[24, 15], [29, 14]]),
   { kind: 'birch', at: [24, 16] },
   { kind: 'fir-small', at: [29, 16] },
 ];

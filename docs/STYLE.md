@@ -277,6 +277,10 @@ A building is a roof, a wall and a plinth, assembled from small pieces (see `src
   - **brick**: `brick.2` in a running bond of 4-pixel courses, with only a few bricks drawn, far apart, in `brick.1`; the eave's shadow is `brick.1`.
   - **stone**: pale dressed blocks about 10 by 6 in `steel.4`, part of the joints drawn in `steel.3`; the eave's shadow is `steel.3`.
   - **planks**: upright `wood.2` boards 6 pixels wide, a `wood.1` line between them; the eave's shadow is `wood.1`.
+- The packs brought three more walls, each for the buildings of one setting:
+  - **blue**: plaster washed pale blue, flat `sky.2` with a `sky.1` shadow under the eave. For a harbour, one building in a town; the glass of its windows is the same blue, so they need their `wood.0` frames.
+  - **log**: round logs 6 rows tall in `wood.2`, a lit back and a shaded belly, with the sawn ends showing at both corners and a `wood.1` shadow under the eave. For cabins in the woods and in the snow; never two storeys.
+  - **planks-red**: a barn's upright boards painted `brick.2`, a `brick.1` line between them and under the eave. For barns and stables.
 - A house of two storeys marks them with a 2-pixel string course in its material's light and shade (a second beam on a timber frame), and may hang `teal` or `plum` shutters beside the upstairs windows.
 - **Doors** are painted a strong colour or left in varnished wood, with inset panels (shade on the top and left of a panel, light on the bottom and right) and a brass knob in `ochre.2`.
 - **A door stands on a whole tile**, so that a person walking in lines up with it: a single door is centred on the middle of a tile, a double door covers two whole tiles. A door needs a tile clear of each corner, so the narrowest building is three tiles. The walkable tile in front of the door is the building's `door` place.

@@ -6,11 +6,14 @@
  * their vendors on the row behind them and their customers on the street.
  *
  * South of the street lies the green. On the west side is the playground, under a run of
- * bunting: a swing set and a slide, a seesaw and a sandpit, and two picnic blankets by the
- * meadow. A footpath wanders south from the street between the playground and the lawn.
- * The mown lawn (columns 12-27) holds the bandstand between two short strings of paper
- * lanterns, the carousel, the maypole, two more blankets and a picnic table. Three painted
- * benches face the lawn from the street side, and a food cart stands at the east end.
+ * bunting: a swing set and a slide, a seesaw and a sandpit, a kite flown from the grass
+ * (`kite.flyer`), and two picnic blankets by the meadow. A footpath wanders south from the
+ * street between the playground and the lawn. The mown lawn (columns 11-27, rows 7-15) is
+ * cut straight against the street's cobbles and against the footpath. It holds the
+ * bandstand (its floor and the pavilion over it, players on `bandstand.stage`) between two
+ * short strings of paper lanterns, the carousel, the maypole, two more blankets and a
+ * picnic table. Three painted benches face the lawn from the street side, and a food cart
+ * stands at the east end.
  *
  * Both buildings face south: a door place is on the street, one tile below the door.
  * `describeTown(fairGreen)` prints the map with every place name.
@@ -33,15 +36,15 @@ const TERRAIN = `
   ggggggggggggg=================
   ==============================
   ==============================
-  ggggggggggdggggggggggggggggggg
-  ggggggggggdgLLLLLLLLLLLLLLLLgg
-  ggggggggggdgLLLLLLLLLLLLLLLLgg
-  gggggggggddgLLLLLLLLLLLLLLLLgg
-  gggggggggdggLLLLLLLLLLLLLLLLgg
-  gggggggggdggLLLLLLLLLLLLLLLLgg
-  gggggggggddgLLLLLLLLLLLLLLLLgg
-  mgggggggggdgLLLLLLLLLLLLLLLLgg
-  mmggggggggdgLLLLLLLLLLLLLLLLgm
+  ggggggggggdLLLLLLLLLLLLLLLLLgg
+  ggggggggggdLLLLLLLLLLLLLLLLLgg
+  ggggggggggdLLLLLLLLLLLLLLLLLgg
+  gggggggggddLLLLLLLLLLLLLLLLLgg
+  gggggggggdgLLLLLLLLLLLLLLLLLgg
+  gggggggggdgLLLLLLLLLLLLLLLLLgg
+  gggggggggddLLLLLLLLLLLLLLLLLgg
+  mgggggggggdLLLLLLLLLLLLLLLLLgg
+  mmggggggggdLLLLLLLLLLLLLLLLLgm
   mmmgggggggdggggggggggggggggmmm
 `;
 
@@ -86,7 +89,7 @@ const playground: PropSpec[] = [
   { kind: 'sandpit', at: [6, 13], id: 'sandpit' },
   { kind: 'picnic-blanket-pink', at: [1, 15], id: 'blanket.pink' },
   { kind: 'picnic-blanket-yellow', at: [5, 16], id: 'blanket.yellow' },
-  { kind: 'kite', at: [8, 15], id: 'kite' },
+  { kind: 'kite', at: [3, 14], id: 'kite' },
   { kind: 'balloons', at: [11, 7], id: 'gate.balloons' },
   { kind: 'flowers-pink', at: [8, 11] },
   { kind: 'flowers-white', at: [0, 11] },

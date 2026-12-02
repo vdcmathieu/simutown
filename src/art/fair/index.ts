@@ -114,7 +114,8 @@ export const fairProps: Record<string, PropDef> = {
     seats: { 'back-left': { x: 8, y: -16 }, 'back-right': { x: 24, y: -16 } },
   },
   // In the air: nothing on the ground, and no shadow under it.
-  kite: { id: 'kite', sprite: kiteFrames[0]!, anim: { frames: kiteFrames, fps: 2 } },
+  // Its flyer stands on the kite's own tile, facing right (pose `wave`): the line ends in their hand.
+  kite: { id: 'kite', sprite: kiteFrames[0]!, anim: { frames: kiteFrames, fps: 2 }, castHeight: 0, places: { flyer: { dx: 0, dy: 0 } } },
   balloons: {
     id: 'balloons',
     sprite: balloonFrames[0]!,

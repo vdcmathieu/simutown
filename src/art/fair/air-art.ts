@@ -34,18 +34,25 @@ const diamond = sprite(`
 // Bows on the tail, 3 x 3 of cloth each.
 const bow = (light: string, base: string, shade: string): Sprite => sprite(`${light}${base}${base}\n${base}${base}${shade}\n${base}${shade}${shade}`);
 
-/** One frame of the kite, 32 x 72: the kite high above its tile, its tail swung `sway` pixels. */
+/**
+ * One frame of the kite, 48 x 72: the kite high above the tile to the right of its own, its
+ * tail swung `sway` pixels, and the line that runs down to the hand of a child who stands
+ * on the kite's tile, facing right (13 px in, 14 px above the base line).
+ */
 function kiteFrame(lift: number, sway: number): Sprite {
-  let s = canvas(32, 72);
+  let s = canvas(48, 72);
   const y0 = 2 + lift;
+  const kx = 23 + (lift ? 1 : 0);
   const bows = [bow('f', '9', '8'), bow('*', '*', '+'), bow('7', '7', '6')];
+  // the line: taut, from the hand to the middle of the kite
+  for (let y = 58; y > y0 + 9; y--) s = bar(s, 13 + Math.round(((kx + 8 - 13) * (58 - y)) / (58 - y0 - 9)), y, 1, 1, '0');
   // the tail: an ink line that snakes down from the foot of the kite, with three bows
   for (let i = 0; i < 24; i++) {
-    const x = 15 + Math.round(Math.sin((i + sway * 3) / 3.2) * 3) + (i > 12 ? sway : 0);
+    const x = 31 + Math.round(Math.sin((i + sway * 3) / 3.2) * 3) + (i > 12 ? sway : 0);
     s = bar(s, x, y0 + 23 + i, 1, 1, '0');
     if (i % 8 === 5) s = paste(s, bows[(i - 5) / 8]!, x - 1, y0 + 22 + i);
   }
-  s = paste(s, diamond, 7 + (lift ? 1 : 0), y0);
+  s = paste(s, diamond, kx, y0);
   return inked(s);
 }
 

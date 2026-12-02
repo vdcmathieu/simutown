@@ -151,7 +151,7 @@ describe('simutown MCP tools', () => {
     const build = async (src: string) => text(await call('write_scene', { name: 'slip', source: src }, { root }));
     const base = SCENE('Slip', 'Hi');
     expect(await build(base.replace("bo.say('Hi');", 'bo.dance();'))).toMatch(/dance is not a call\. If bo is an actor, its calls are: walkTo, .*say/);
-    expect(await build(base.replace("bo.say('Hi');", 's.camera.zoomIn();'))).toMatch(/zoomIn is not a camera call\. Camera calls: cut, pan, follow/);
+    expect(await build(base.replace("bo.say('Hi');", 's.camera.zoomIn();'))).toMatch(/zoomIn is not a camera call\. Camera calls: cut, inside, outside, pan, follow/);
     expect(await build(base.replace('{ scene, willowSquare }', '{ scene }'))).toMatch(
       /willowSquare comes from simutown: add it to the import, as in import \{ scene, willowSquare \}/,
     );

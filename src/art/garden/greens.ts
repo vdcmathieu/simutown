@@ -120,18 +120,19 @@ export const hydrangea = sprite(
 );
 export const hydrangeaPink = recolor(hydrangea, { 'sky.2': 'steel.5', 'sky.1': 'rose.1', 'sky.0': 'rose.0' });
 
-// Lavender: three plum spikes over a low cushion of leaves. Set several side by side for a row.
+// Lavender: a low cushion of leaves under a haze of plum flower, its top uneven. Set
+// several side by side for a row.
 export const lavender = sprite(
   `
-  ..00...00...00..
-  .0ee0.0ee0.0ee0.
-  .0ee000ee000ed0.
-  0eeeeeeeedeeedd0
-  0eedeeedeeedeed0
-  0eddeeddeeddedd0
-  0hdhhhdhhhdhhdg0
+  ...00..000..00..
+  ..0ee00eee00ee0.
+  .0eeeeeedeeeeed0
+  0eedeeeedeedeed0
+  0eedeedeedeedee0
+  0deddeddeddeddd0
+  0hdhhdhhdhhdhgg0
   0ihhhhhhhhhhhgg0
-  0hhhhhhhhhhhggg0
+  0ghhhhhhhhhgggg0
   .0gggggggggggg0.
   ..000000000000..
 `,

@@ -30,18 +30,19 @@ export const birdBath = sprite(
   { anchor: [0, 19] },
 );
 
-// A sundial: a brass gnomon on a round dial, on a stout baluster. The gnomon's shadow
-// lies across the dial.
+// A sundial: a brass gnomon on a wide round dial with two hour marks, on a stout
+// baluster. The gnomon's shadow lies across the dial.
 export const sundial = sprite(
   `
-  .......00.......
-  ......0qp0......
-  ...000qqpp000...
-  ..0444qqpp4440..
-  .04444444422430.
-  .04444444444330.
-  ..033333333220..
-  ...0044332200...
+  ......00........
+  .....0qp0.......
+  .....0qqp0......
+  ..0000qqpp0000..
+  .04444qqqppp440.
+  0442444444222430
+  0444444244444330
+  .03333333333220.
+  ..000443322000..
   ....04433220....
   ....04433220....
   ....04433220....
@@ -52,7 +53,7 @@ export const sundial = sprite(
   ..022222222220..
   ...0000000000...
 `,
-  { anchor: [0, 17] },
+  { anchor: [0, 18] },
 );
 
 // A stone urn on a foot, planted with pinks that spill over its lip.

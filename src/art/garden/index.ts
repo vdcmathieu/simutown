@@ -22,7 +22,10 @@ import type { Sprite } from '../../core/sprite';
 import type { PropDef, TerrainDef } from '../../core/types';
 import { straightEdge, turf } from '../terrain/edges';
 import { gravelTiles, petalLawnTiles } from './grounds';
+import { roseArch, roseArchEnd, roseTrellis } from './arch';
+import { glasshouse, glasshouseGlow } from './glasshouse';
 import { hydrangea, hydrangeaPink, lavender, roseBush, roseBushPink, roseBushYellow, sunflowers, topiaryBall, topiaryCone } from './greens';
+import { butterflyFrames, daffodils, peonies, petals } from './patches';
 import { lemonTree, wateringCan } from './pots';
 import { birdBath, gardenStatue, stoneUrn, sundial } from './stone';
 import { blossomTree, blossomTreeWhite, lilac } from './trees';
@@ -58,9 +61,32 @@ const defs: PropDef[] = [
   { ...standing('sundial', sundial), places: { front: { dx: 0, dy: 1 } } },
   standing('stone-urn', stoneUrn),
   { ...standing('garden-statue', gardenStatue), places: { front: { dx: 0, dy: 1 } } },
+  // climbing roses. The arch is two pieces: `rose-arch` at (x, y) and `rose-arch-end` at
+  // (x + 2, y). Only the posts are solid, and `rose-arch.under` is the tile between them.
+  { ...standing('rose-arch', roseArch), places: { under: { dx: 1, dy: 0 } } },
+  standing('rose-arch-end', roseArchEnd),
+  standing('rose-trellis', roseTrellis, 2),
+  // the glasshouse: its panes glow at dusk, and `glasshouse.door` is the tile before its door
+  {
+    id: 'glasshouse',
+    sprite: glasshouse,
+    emissive: glasshouseGlow,
+    footprint: { w: 3, h: 1 },
+    lights: [
+      { dx: 10, dy: -14, radius: 30 },
+      { dx: 38, dy: -14, radius: 30 },
+    ],
+    places: { door: { dx: 1, dy: 1 } },
+  },
   // pots and tools
   standing('lemon-tree', lemonTree),
   standing('watering-can', wateringCan),
+  // butterflies: no footprint and no shadow, a slow flutter
+  { id: 'butterflies', sprite: butterflyFrames[0]!, anim: { frames: butterflyFrames, fps: 3 }, castHeight: 0 },
+  // flat patches
+  patch('daffodils', daffodils),
+  patch('peonies', peonies),
+  patch('petals', petals),
 ];
 
 /** The props of the garden pack, by id. */
@@ -76,6 +102,8 @@ export const gardenTerrain: Record<string, TerrainDef> = {
 export const sheetBg: Slot = 'moss.2';
 
 /** Pieces whose outline is left open on a side, to join the next piece. */
-export const openSides: Record<string, ('top' | 'left' | 'right')[]> = {};
+export const openSides: Record<string, ('top' | 'left' | 'right')[]> = {
+  'rose-arch': ['right'],
+  'rose-arch-end': ['left'],
+};
 
-void patch;

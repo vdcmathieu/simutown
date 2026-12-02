@@ -52,7 +52,7 @@ const boards: Board[] = [
       { character: 'bo', at: [17, 9] },
       { character: 'mira', at: [17, 11], dir: 'up' },
       // waiting in the bus shelter, and on the plaza bench
-      { character: 'pia', at: onSeat(10, 12, 24, 2), pose: 'sit' },
+      { character: 'pia', at: onSeat(5, 11, 24, 2), pose: 'sit' },
       { character: 'kofi', at: onSeat(22, 9, 8, 2), pose: 'sit' },
     ],
   },

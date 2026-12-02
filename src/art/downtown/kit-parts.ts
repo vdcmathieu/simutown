@@ -77,7 +77,7 @@ export function glassBand(c: Canvas, wall: Wall, x: number, y: number, w: number
     const extra = glass % n;
     const pw = Math.floor(glass / n) + (i < Math.ceil(extra / 2) || i >= n - Math.floor(extra / 2) ? 1 : 0);
     panes.push({ x: px, y, w: pw, h });
-    const glint = !glinted && pw >= 5 && h >= 6 && hash(px, y, seed) < 0.22;
+    const glint: boolean = !glinted && pw >= 5 && h >= 6 && hash(px, y, seed) < 0.22;
     if (glint) for (let k = 0; k < 3; k++) rect(c, 'sky.2', px + 1 + k, y + 4 - k, 1, 1);
     glinted = glint;
     px += pw;

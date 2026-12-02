@@ -5,13 +5,13 @@
  * 0-4, its base on row 9), the stepped tower (5-8, row 8), the concrete office block (10-15,
  * row 7), then the bank (17-22) and the studio (23-26) on row 6, with a billboard beside
  * them and trees on the lawn behind. In front of them lies the paved plaza (rows 7-11): the
- * water wall before the office block, benches, the coffee cart, the sculpture before the
- * bank, and the canteen in the east (columns 25-29, row 10).
+ * bus shelter and its sign before the stepped tower, the water wall before the office block,
+ * the coffee cart, the sculpture and a bench before the bank, and the canteen in the east
+ * (columns 25-29, row 10).
  *
- * Row 12 is the footway, with the flagpoles, the bus shelter and its sign, and in the east a
- * strip of four parking bays. The street is rows 13-14: two lanes of asphalt, a centre line,
+ * Row 12 is the footway, with street lights, and in the east a strip of four parking bays. The street is rows 13-14: two lanes of asphalt, a centre line,
  * and a zebra crossing at columns 15-16 between two traffic lights. Row 15 is the far
- * footway and row 16 a strip of lawn with hedges and trees.
+ * footway, with the flagpoles in the east, and row 16 a strip of lawn with hedges and trees.
  *
  * Every office faces south, so its door place is the paved tile below its door.
  */
@@ -68,10 +68,11 @@ const PROPS: PropSpec[] = [
   { kind: 'bush', at: [9, 7] },
   { kind: 'bush', at: [16, 6] },
   // the plaza
-  { kind: 'bike-rack', at: [0, 11] },
+  { kind: 'bike-rack', at: [3, 11] },
+  { kind: 'bus-shelter', at: [5, 11] },
+  { kind: 'bus-stop', at: [8, 11] },
   { kind: 'planter-tree', at: [11, 8] },
   { kind: 'planter-tree', at: [14, 8] },
-  { kind: 'plaza-bench', at: [8, 10] },
   { kind: 'water-wall', at: [11, 10] },
   { kind: 'coffee-cart', at: [16, 10] },
   { kind: 'planter-hedge', at: [17, 7] },
@@ -82,11 +83,8 @@ const PROPS: PropSpec[] = [
   { kind: 'bollard-row', at: [22, 11] },
   { kind: 'bollard-row', at: [23, 11] },
   // the footway
-  { kind: 'flagpoles', at: [5, 12] },
-  { kind: 'street-light', at: [3, 12] },
-  { kind: 'street-light', at: [9, 12] },
-  { kind: 'bus-shelter', at: [10, 12] },
-  { kind: 'bus-stop', at: [13, 12] },
+  { kind: 'street-light', at: [1, 12] },
+  { kind: 'street-light', at: [10, 12] },
   { kind: 'traffic-light', at: [14, 12] },
   { kind: 'recycling-bins', at: [19, 12] },
   { kind: 'fire-hydrant', at: [20, 12] },
@@ -101,14 +99,15 @@ const PROPS: PropSpec[] = [
   { kind: 'parking-bay', at: [27, 12] },
   { kind: 'car-green', at: [21, 12] },
   { kind: 'car-plum', at: [25, 12] },
-  { kind: 'taxi', at: [4, 13] },
-  { kind: 'car-teal', at: [19, 13] },
-  { kind: 'delivery-van', at: [1, 14] },
+  { kind: 'taxi', at: [1, 13] },
+  { kind: 'car-teal', at: [17, 13] },
+  { kind: 'delivery-van', at: [8, 14] },
   { kind: 'car-red', at: [24, 14] },
   // the far footway and its lawn
   { kind: 'traffic-light', at: [14, 15] },
   { kind: 'street-light', at: [6, 15] },
-  { kind: 'street-light', at: [22, 15] },
+  { kind: 'street-light', at: [21, 15] },
+  { kind: 'flagpoles', at: [26, 15] },
   { kind: 'hedge-h-l', at: [2, 16] },
   { kind: 'hedge-h', at: [3, 16] },
   { kind: 'hedge-h-r', at: [4, 16] },
@@ -118,7 +117,7 @@ const PROPS: PropSpec[] = [
   { kind: 'hedge-h', at: [19, 16] },
   { kind: 'hedge-h-r', at: [20, 16] },
   { kind: 'flowers', at: [13, 16] },
-  { kind: 'tree', at: [27, 16] },
+  { kind: 'tree', at: [23, 16] },
 ];
 
 /** Tower Plaza, the downtown pack's town. `describeTown(towerPlaza)` prints its map and places. */

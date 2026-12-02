@@ -127,7 +127,7 @@ export const acUnitsArt: Sprite = sprite(`
 `);
 
 /** Shape signs for a fascia, 10 x 8: a disc, a triangle, a diamond. Drawn on a board of their own. */
-export const SIGNS: Record<'disc' | 'triangle' | 'diamond' | 'bars', Sprite> = {
+export const SIGNS: Record<'disc' | 'triangle' | 'diamond', Sprite> = {
   disc: sprite(`
     0000000000
     0ccc66ccc0
@@ -156,16 +156,6 @@ export const SIGNS: Record<'disc' | 'triangle' | 'diamond' | 'bars', Sprite> = {
     0cqrqqqpc0
     0ccqqppcc0
     0bbbppbbb0
-    0000000000
-  `),
-  bars: sprite(`
-    0000000000
-    0cccccccc0
-    0cyycc99c0
-    0cyycc99c0
-    0cyycc99c0
-    0cyycc98c0
-    0bxxbb88b0
     0000000000
   `),
 };

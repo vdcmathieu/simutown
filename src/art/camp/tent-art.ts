@@ -42,21 +42,20 @@ export const tent = up(`
   ....0000000000000000000000000000000000000000....
 `);
 
-/** A hiker's pack: a round teal sack closed by a strap and a brass buckle, a bedroll tied on top. */
+/** A hiker's pack set down with its straps to us: a teal sack, two leather shoulder straps, a bedroll tied on top. */
 export const backpack = up(`
-  ...0000000000...
-  ..0rqoqqqqoqp0..
-  ..0qqoqqqqopp0..
+  ....00000000....
+  ...0rqqqqqqp0...
+  ...0qqqqqqpp0...
   ..000000000000..
-  ...0777777760...
-  ..077777777660..
-  ..077777777660..
-  ..076666666660..
-  ..0777vv777660..
-  ..0777qq777660..
-  ..0777vv776660..
-  ..0777vv766660..
-  ..0677vv666660..
+  ..077vv77vv760..
+  ..077vv77vv660..
+  ..077vv77vv660..
+  ..077vv77vv660..
+  ..077vv77vv660..
+  ..077uu77uu660..
+  ..077vv77vv660..
+  ..067vv66vv660..
   ...0666666660...
   ....00000000....
 `);

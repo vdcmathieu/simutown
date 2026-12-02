@@ -22,7 +22,7 @@ function receptionArt(): string {
     .pppp.
   `, 21, 19);
   c.rect(2, 27, 44, 1, '2');
-  c.stamp(screenBack, 4, 3);
+  c.stamp(screenBack, 4, 4);
   c.stamp(`
     .q.
     qrqp

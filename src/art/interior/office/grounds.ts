@@ -40,23 +40,23 @@ const carpet = (pile: string, light: string, dark: string): Sprite[] => {
   return [
     tile(marked(base, fleck(3, 4, light))),
     tile(base),
-    tile(marked(base, [...fleck(10, 2, light), ...fleck(5, 12, dark)])),
-    tile(marked(base, fleck(12, 9, light))),
+    tile(marked(base, fleck(10, 2, light))),
+    tile(base),
     tile(marked(base, fleck(1, 14, dark))),
-    tile(marked(base, [...fleck(7, 7, light), ...fleck(13, 13, light)])),
+    tile(marked(base, [...fleck(7, 7, light), ...fleck(13, 12, light)])),
   ];
 };
 
-// Vinyl: near-white, with a chip of colour here and there (pale blue, sand, grey), one or
-// two to a tile, and a short sheen in one variant.
+// Vinyl: near-white, with a chip here and there (sand, pale blue, grey): none, one or two
+// to a tile, about one on average.
 const vinyl: Paint = () => 'c';
 const vinylFloor = [
-  tile(marked(vinyl, [[4, 3, 'f'], [11, 10, 'b']])),
-  tile(marked(vinyl, [[8, 6, '4']])),
+  tile(marked(vinyl, [[4, 3, 'b']])),
   tile(vinyl),
-  tile(marked(vinyl, [[2, 12, 'b'], [13, 4, 'f']])),
-  tile(marked(vinyl, [[6, 14, '4'], [10, 1, 'b']])),
-  tile(marked(vinyl, [[14, 8, 'f']])),
+  tile(marked(vinyl, [[11, 10, 'f']])),
+  tile(vinyl),
+  tile(marked(vinyl, [[6, 14, 'b'], [13, 5, 'b']])),
+  tile(marked(vinyl, [[9, 8, '4']])),
 ];
 
 // --- walls ------------------------------------------------------------------------------
@@ -106,7 +106,7 @@ const thrice = (s: Sprite) => [s, s, s];
 /** The grounds of the office pack, by id. */
 export const officeGrounds: Record<string, TerrainDef> = {
   'floor-carpet-slate': room('floor-carpet-slate', carpet('4', '5', '3'), false),
-  'floor-carpet-sky': room('floor-carpet-sky', carpet('f', '5', '9'), false),
+  'floor-carpet-sky': room('floor-carpet-sky', carpet('f', '5', '5'), false),
   'floor-vinyl': room('floor-vinyl', vinylFloor, false),
   'wall-office': room('wall-office', thrice(upper('b', plaster)), true),
   'wall-office-base': room('wall-office-base', thrice(officeBase), true),

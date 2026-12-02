@@ -3,16 +3,15 @@
 //
 // A desk is 22 pixels tall with a closed front, so it hides the feet of whoever stands
 // behind it. Its sitter sits on the tile behind it (seat y = -16), where a `swivel-chair`
-// goes: the desk hides their lap and the screen, seen from behind, comes up to their chin.
+// goes: the desk hides their lap and the screen, seen from behind, stops under their chin.
 import type { PropDef } from '../../../core/types';
 import { Canvas, glow, type Mat, outlined, WOOD } from '../draw';
 import { inColour, TONES } from './kit';
 
-/** The back of a flat screen on its stand: 12 wide, 9 tall, in pale steel. */
+/** The back of a flat screen on its stand: 12 wide, 8 tall, in pale steel. Low, so the face of whoever works behind it shows. */
 export const screenBack = `
   .4444444443.
   444444444432
-  433333333332
   433322333332
   433333333332
   433333333332
@@ -70,13 +69,13 @@ function swivelBackArt(): string {
 }
 
 // The office desk: two tiles, a wooden front with an inset panel, one screen seen from
-// behind in the middle, a teal mug and a pile of paper at the front of the top.
+// behind over its left half, where its sitter is, and a teal mug and a pile of paper.
 function officeDeskArt(): string {
   const c = new Canvas(32, 26);
   deskBody(c, 5, 32, WOOD);
   c.rect(4, 14, 24, 6, 'u').rect(5, 15, 23, 5, 'v').rect(5, 15, 22, 4, 'w');
-  c.stamp(screenBack, 10, 1);
-  c.stamp(mug('7', '6'), 3, 6);
+  c.stamp(screenBack, 2, 3);
+  c.stamp(mug('7', '6'), 18, 6);
   c.stamp(papers, 23, 7);
   return c.text();
 }
@@ -87,9 +86,9 @@ function benchDeskArt(): string {
   const c = new Canvas(32, 26);
   deskBody(c, 5, 32, ['7', '7', '6']);
   c.rect(15, 5, 1, 6, 'b').rect(15, 12, 2, 10, '6');
-  c.stamp(screenBack, 2, 1);
-  c.stamp(screenBack, 18, 1);
-  c.px(6, 4, 'q').px(7, 4, 'q');
+  c.stamp(screenBack, 2, 3);
+  c.stamp(screenBack, 18, 3);
+  c.px(6, 5, 'q').px(7, 5, 'q');
   return c.text();
 }
 
@@ -143,7 +142,7 @@ export const deskProps: Record<string, PropDef> = {
   'swivel-chair-red-back': inColour(chairBack, 'swivel-chair-red-back', TONES.red!),
   'swivel-chair-plum': inColour(chair, 'swivel-chair-plum', TONES.plum!),
   'swivel-chair-plum-back': inColour(chairBack, 'swivel-chair-plum-back', TONES.plum!),
-  'office-desk': { id: 'office-desk', sprite: outlined(officeDeskArt()), footprint: { w: 2, h: 1 }, seats: { seat: { x: 16, y: -16 } }, places: { front: { dx: 0, dy: 1 } } },
+  'office-desk': { id: 'office-desk', sprite: outlined(officeDeskArt()), footprint: { w: 2, h: 1 }, seats: { seat: { x: 8, y: -16 } }, places: { front: { dx: 0, dy: 1 } } },
   'bench-desk': {
     id: 'bench-desk',
     sprite: outlined(benchDeskArt()),

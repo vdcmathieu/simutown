@@ -59,7 +59,7 @@ function pressArt(drop: number): string {
  * frame, a yellow near rail and steel legs. `end` closes that end with a pale roller.
  */
 function conveyorArt(frame: number, end?: 'left' | 'right'): string {
-  const c = new Canvas(16, 18);
+  const c = new Canvas(16, 22);
   const [x0, x1] = end === 'left' ? [2, 15] : end === 'right' ? [0, 13] : [0, 15];
   const w = x1 - x0 + 1;
   c.rect(x0, 1, w, 1, 'q').rect(x0, 2, w, 1, 'p');
@@ -68,7 +68,7 @@ function conveyorArt(frame: number, end?: 'left' | 'right'): string {
   if (end === 'left') c.rect(1, 4, 2, 4, '4');
   if (end === 'right') c.rect(13, 4, 2, 4, '4').rect(14, 4, 1, 4, '3');
   const leg = end === 'left' ? 4 : end === 'right' ? 10 : 7;
-  c.rect(leg, 12, 2, 5, '3').rect(leg + 1, 12, 1, 5, '2');
+  c.rect(leg, 12, 2, 9, '3').rect(leg + 1, 12, 1, 9, '2');
   return c.text();
 }
 
@@ -101,7 +101,7 @@ const front = { front: { dx: 0, dy: 1 } };
 const runOpen: Record<string, OpenSide[]> = { conveyor: ['left', 'right'], 'conveyor-left': ['right'], 'conveyor-right': ['left'] };
 function conveyor(id: string, end?: 'left' | 'right'): PropDef {
   const frames: Sprite[] = [0, 1, 2, 3].map((f) => outlinedOpen(conveyorArt(f, end), runOpen[id]!));
-  return { id, sprite: frames[0]!, anim: { frames, fps: 8 }, footprint: { w: 1, h: 1 }, castHeight: 14 };
+  return { id, sprite: frames[0]!, anim: { frames, fps: 8 }, footprint: { w: 1, h: 1 }, castHeight: 18 };
 }
 
 /** Server racks, the press, the conveyor run and the control desk. */

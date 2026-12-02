@@ -17,10 +17,10 @@ export function swingSet(): Sprite {
   }
   s = bars(s, 3, 1, 42, 'f998');
   for (const x of [8, 26]) {
-    s = bar(s, x, 5, 1, 23, '4');
-    s = bar(s, x + 14, 5, 1, 23, '3');
-    s = bars(s, x, 28, 15, 'zzyx');
-    s = bar(s, x + 13, 28, 2, 3, 'x');
+    s = bar(s, x, 5, 1, 26, '4');
+    s = bar(s, x + 14, 5, 1, 26, '3');
+    s = bars(s, x, 31, 15, 'zzyx');
+    s = bar(s, x + 13, 31, 2, 3, 'x');
   }
   return inked(s);
 }
@@ -30,10 +30,10 @@ export function slide(): Sprite {
   let s = canvas(48, 40);
   // the chute: 21 rows down over 27 columns, then a flat run-out
   for (let x = 14; x < 47; x++) {
-    const top = x <= 40 ? 13 + Math.round((x - 14) * 0.78) : 34;
-    s = bars(s, x, top, 1, 'rqqqp');
+    const top = x <= 40 ? 12 + Math.round((x - 14) * 0.78) : 33;
+    s = bars(s, x, top, 1, 'rrqqqp');
   }
-  s = bar(s, 45, 34, 2, 5, 'p');
+  s = bar(s, 45, 33, 2, 6, 'p');
   s = post(s, 29, 31, 8, 'yx');
   // the tower: two posts, a hand rail, a deck and four rungs
   s = post(s, 2, 4, 35, 'zy');
@@ -65,10 +65,11 @@ export function seesaw(): Sprite {
 
 // Toys in the sand: a red bucket, a blue spade and a small heap. No ink: the pit is flat.
 const bucket = sprite(`
-  yzzzzx
-  yzyyyx
+  .zzzz.
+  zxxxxy
+  zyyyyx
   .yyyx.
-  .xxxx.
+  .yyyx.
 `);
 const spade = sprite(`
   .99

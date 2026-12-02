@@ -48,30 +48,31 @@ export function blanket(): Sprite {
 }
 
 /**
- * A picnic table, 32 x 22: the far bench, the board (its back edge 17 px above the base
- * line, so it hides the lap of whoever sits behind it), and the near bench in front.
+ * A picnic table, 32 x 22: the far bench, the board with a gingham runner (its back edge
+ * 18 px above the base line, so it hides the lap of whoever sits behind it), the table's
+ * legs, and the near bench in front. The benches are shorter than the board.
  */
 export const picnicTable: Sprite = grid(`
-  ..0000000000000000000000000000..
-  .0wwwwwwwwwwwwwwwwwwwwwwwwwwwv0.
-  .0vvvvvvvvvvvvvvvvvvvvvvvvvvvu0.
+  ....000000000000000000000000....
+  ...0wwwwwwwwwwwwwwwwwwwwwwwv0...
+  ...0vvvvvvvvvvvvvvvvvvvvvvvu0...
   .000000000000000000000000000000.
-  0wwwwwwwwwwwwwwwwwwwwwwwwwwwwww0
-  0wwwwwwwwwwwwwwwwwwwwwwwwwwwwwv0
-  0vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv0
-  0wwwwwwwwwwwwwwwwwwwwwwwwwwwwwv0
-  0wwwwwwwwwwwwwwwwwwwwwwwwwwwwwv0
-  0wwwwwwwwwwwwwwwwwwwwwwwwwwwwwv0
-  0vvvvvvvvvvvvvvvvvvvvvvvvvvvvvu0
-  0uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu0
+  0wwwwwwwwwwyyzzyyzzyywwwwwwwwww0
+  0wwwwwwwwwwyyzzyyzzyywwwwwwwwwv0
+  0vvvvvvvvvvzz55zz55zzvvvvvvvvvv0
+  0wwwwwwwwwwzz55zz55zzwwwwwwwwwv0
+  0wwwwwwwwwwyyzzyyzzyywwwwwwwwwv0
+  0wwwwwwwwwwyyzzyyzzyywwwwwwwwwv0
+  0vvvvvvvvvvxxyyxxyyxxvvvvvvvvvu0
+  0uuuuuuuuuuxxxxxxxxxxuuuuuuuuuu0
   .000000000000000000000000000000.
-  ...0vu0..................0vu0...
-  ..0000000000000000000000000000..
-  .0wwwwwwwwwwwwwwwwwwwwwwwwwwwv0.
-  .0wwwwwwwwwwwwwwwwwwwwwwwwwwwv0.
-  .0vvvvvvvvvvvvvvvvvvvvvvvvvvvu0.
-  .0uuuuuuuuuuuuuuuuuuuuuuuuuuuu0.
-  ..0000000000000000000000000000..
-  ...0vu0..................0vu0...
-  ...0000..................0000...
+  ..0vu0....................0vu0..
+  ..0vu0000000000000000000000vu0..
+  ..00wwwwwwwwwwwwwwwwwwwwwwwv00..
+  ...0wwwwwwwwwwwwwwwwwwwwwwwv0...
+  ...0vvvvvvvvvvvvvvvvvvvvvvvu0...
+  ...00000000000000000000000000...
+  ....0vu0................0vu0....
+  ....0vu0................0vu0....
+  ....0000................0000....
 `);

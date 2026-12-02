@@ -52,6 +52,15 @@ const wheel = sprite(`
   ..vvvvv..
 `);
 
+// The cart's sign: a yellow diamond, a shape and no lettering.
+const diamondSign = sprite(`
+  ..qq..
+  .qrrq.
+  qrrrrp
+  .qrrp.
+  ..pp..
+`);
+
 /** A food cart, 32 x 44: a teal box on two wheels under a yellow and white parasol. */
 export function foodCart(): Sprite {
   let s = canvas(32, 44);
@@ -66,14 +75,12 @@ export function foodCart(): Sprite {
   for (let x = 2; x < 28; x += 6) s = bar(s, x + 1, 9, 4, 1, 'p');
   s = bar(s, 15, 1, 2, 1, 'y');
   s = post(s, 15, 10, 13, '32');
-  // the box: a wooden top with bags of popcorn on it, a teal face with a white disc
+  // the box: a wooden top with bags of popcorn on it, a teal face with a yellow diamond
   s = bars(s, 2, 22, 28, 'wwwv');
   s = bar(s, 3, 26, 26, 10, '7');
   s = bar(s, 26, 26, 3, 10, '6');
   s = bar(s, 3, 35, 26, 1, '6');
-  s = bar(s, 13, 28, 6, 5, '5');
-  s = bar(s, 14, 27, 4, 7, '5');
-  s = bar(s, 15, 29, 2, 3, 'y');
+  s = paste(s, diamondSign, 13, 28);
   s = bar(s, 30, 27, 1, 2, 'v');
   s = paste(s, popcorn, 5, 17);
   s = paste(s, popcorn, 22, 17);

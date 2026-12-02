@@ -3,7 +3,7 @@
  * poles and a round red deck. The horses rise and fall in turn; the bulbs glow at dusk.
  */
 import { type Sprite, sprite } from '../../core/sprite';
-import { bar, canvas, inked, only, paste } from './kit';
+import { bar, canvas, inked, paste } from './kit';
 
 const W = 48;
 const H = 60;
@@ -80,5 +80,9 @@ function turn(left: number, right: number): Sprite {
 /** Four frames: one horse rises as the other falls. */
 export const carouselFrames: Sprite[] = [turn(0, 3), turn(1, 2), turn(3, 0), turn(2, 1)];
 
-/** After dusk: the bulbs along the valance and the mirror on the drum. */
-export const carouselGlow: Sprite = only(frame(), { 'cream.2': 'ochre.3', 'sky.2': 'ochre.2' });
+/** After dusk: the valance glows, its bulbs brightest, and so does the mirror on the drum. */
+export const carouselGlow: Sprite = (() => {
+  let s = bar(canvas(W, H), 1, 23, 46, 3, 'q');
+  for (let x = 4; x < 46; x += 6) s = bar(s, x, 23, 2, 2, 'r');
+  return bar(s, 23, 31, 2, 6, 'r');
+})();

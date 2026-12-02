@@ -89,8 +89,8 @@ export const fairProps: Record<string, PropDef> = {
     footprint: { w: 3, h: 1 },
     castHeight: 8,
     places: { left: { dx: -1, dy: 0 }, right: { dx: 3, dy: 0 } },
-    // the low end is sat on from the front; the high end's rider sits behind the plank, 9 px up
-    seats: { left: { x: 6, y: 1, dir: 'right' }, right: { x: 42, y: -9, dir: 'left' } },
+    // the low end is sat on from the front; the high end's rider sits behind the plank, 12 px up
+    seats: { left: { x: 6, y: 1, dir: 'right' }, right: { x: 42, y: -12, dir: 'left' } },
   },
   sandpit: {
     id: 'sandpit',
@@ -123,7 +123,7 @@ export const fairProps: Record<string, PropDef> = {
     },
   },
   // In the air: nothing on the ground, and no shadow under it.
-  kite: { id: 'kite', sprite: kiteFrames[0]!, anim: { frames: kiteFrames, fps: 2 }, castHeight: 0 },
+  kite: { id: 'kite', sprite: kiteFrames[0]!, anim: { frames: kiteFrames, fps: 2 } },
   balloons: {
     id: 'balloons',
     sprite: balloonFrames[0]!,

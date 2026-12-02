@@ -17,7 +17,7 @@ export function bandstand(): Sprite {
     const hw = 5 + Math.round(((r - 5) * 18) / 14);
     for (let x = 24 - hw; x < 24 + hw; x++) {
       const t = (x - (24 - hw)) / (2 * hw);
-      s = bar(s, x, r, 1, 1, t > 0.68 || Math.abs(t - 0.34) < 0.02 ? '6' : '7');
+      s = bar(s, x, r, 1, 1, t > 0.68 || r === 19 ? '6' : '7');
     }
   }
   s = bars(s, 1, 20, 46, '554');
@@ -27,8 +27,8 @@ export function bandstand(): Sprite {
     rqqp
     .qp.
   `), 22, 2);
-  // two white posts on the front corners of the deck
-  for (const x of [3, 42]) s = post(s, x, 23, 24, '554');
+  // two white posts at the very corners of the deck, clear of whoever stands on it
+  for (const x of [1, 45]) s = post(s, x, 23, 24, '54');
   // the deck: a pale top plane, then a plank face with a lit lip
   s = bar(s, 1, H - 20, 46, 9, 'w');
   s = bar(s, 1, H - 11, 46, 1, 'c');

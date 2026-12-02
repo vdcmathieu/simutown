@@ -20,6 +20,7 @@ import type { Slot } from '../../core/palette';
 import type { Sprite } from '../../core/sprite';
 import type { PropDef, TerrainDef } from '../../core/types';
 import { fir, firSmall } from './firs-art';
+import { boulderMossy, cairn, caveMouth } from './stone-art';
 import { birch, deadTree, hollowTree } from './trees-art';
 import { forestFloorTiles, rubble, screeTiles, strayNeedles } from './ground';
 
@@ -34,6 +35,10 @@ const defs: PropDef[] = [
   standing('birch', birch),
   standing('dead-tree', deadTree),
   standing('hollow-tree', hollowTree, 2),
+  standing('boulder-mossy', boulderMossy, 2),
+  // the crag is two tiles deep; people walk in at the arch, on its middle tile
+  { id: 'cave-mouth', sprite: caveMouth, footprint: { w: 3, h: 2 }, places: { door: { dx: 1, dy: 1 } } },
+  standing('cairn', cairn, 1, { places: { front: { dx: 0, dy: 1 } } }),
 ];
 
 /** The props of the camp pack, by id. */

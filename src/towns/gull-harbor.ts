@@ -4,7 +4,7 @@
  * The quay (rows 6-7) runs along the top of the water, under a cafe, a blue cottage and the
  * net shed, with the fish stall and the day's catch on it. In the west a stone mole
  * (columns 0-3, rows 8-11) carries the lighthouse. A plank pier leaves the quay at column 9
- * and ends in a small head (row 13), with a rowing boat moored on its east side; the fishing
+ * and ends in a small head (row 13) under the harbour flag, with a rowing boat moored on its east side; the fishing
  * boat lies against the quay wall and a sailing boat rides further out, between two buoys.
  * East of column 19 the quay gives way to the beach: dry sand, a strip of wet sand where the
  * waves reach, umbrellas, deck chairs and a boat drawn up above the tide line.
@@ -61,18 +61,17 @@ const PROPS: PropSpec[] = [
   { kind: 'bush', at: [17, 4] },
   // the mole and its lighthouse
   { kind: 'lighthouse', at: [0, 10] },
-  { kind: 'harbor-flag', at: [3, 8] },
-  { kind: 'lobster-pot', at: [3, 11] },
-  { kind: 'lobster-pot', at: [0, 7] },
-  { kind: 'net-rack', at: [1, 7] },
+    { kind: 'lobster-pot', at: [0, 11] },
+  { kind: 'lobster-pot', at: [4, 7] },
+  { kind: 'net-rack', at: [7, 7] },
   // the quay
   { kind: 'lamp', at: [3, 6] },
-  { kind: 'bollard', at: [5, 7] },
+  { kind: 'bollard', at: [11, 7] },
   { kind: 'life-ring', at: [10, 6] },
-  { kind: 'bollard', at: [12, 7] },
+  { kind: 'bollard', at: [15, 7] },
   { kind: 'fish-stall', at: [15, 6] },
   { kind: 'fish-crate', at: [18, 6] },
-  { kind: 'fish-crate', at: [14, 7] },
+  { kind: 'fish-crate', at: [14, 6] },
   { kind: 'barrel', at: [18, 7] },
   { kind: 'lamp', at: [19, 6] },
   // the pier and what floats
@@ -80,8 +79,9 @@ const PROPS: PropSpec[] = [
   { kind: 'pier-post', at: [8, 11] },
   { kind: 'gull-post', at: [11, 13] },
   { kind: 'gull-post', at: [7, 13] },
+  { kind: 'harbor-flag', at: [8, 13] },
   { kind: 'rowboat', at: [10, 11] },
-  { kind: 'fishing-boat', at: [12, 8] },
+  { kind: 'fishing-boat', at: [12, 9] },
   { kind: 'sailboat', at: [13, 13] },
   { kind: 'sailboat-red', at: [3, 15] },
   { kind: 'buoy', at: [6, 10] },
@@ -91,7 +91,7 @@ const PROPS: PropSpec[] = [
   { kind: 'beach-umbrella', at: [21, 10] },
   { kind: 'deck-chair', at: [23, 10] },
   { kind: 'beach-umbrella-blue', at: [26, 9] },
-  { kind: 'deck-chair-blue', at: [26, 9] },
+  { kind: 'deck-chair', at: [27, 9] },
   { kind: 'beach-towel', at: [24, 13] },
   { kind: 'beach-umbrella-yellow', at: [23, 13] },
   { kind: 'beach-umbrella-teal', at: [27, 15] },
@@ -110,7 +110,7 @@ export const gullHarbor: Town = defineTown(
     legend: LEGEND,
     props: PROPS,
     places: {
-      quay: [7, 7],
+      quay: [5, 7],
       mole: [3, 9],
       pier: [9, 10],
       'pier-head': [9, 13],

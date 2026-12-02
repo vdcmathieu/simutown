@@ -104,18 +104,18 @@ export const gullPostTurnArt = `
 /** An open crate with two silver fish lying head to tail. */
 export const fishCrateArt = `
   ................
-  ................
   ..000000000000..
   .0wwwwwwwwwwwv0.
-  .0wu5444443u3v0.
-  .0w5404444433v0.
-  .0wu4444443u3v0.
-  .0w3u3444445uv0.
-  .0w3344444045v0.
-  .0w3u3444444uv0.
+  .0wf5ffffff5fv0.
+  .0wffyyyyyffyv0.
+  .0wfz0zzzzzyyv0.
+  .0wffzzzzzffyv0.
+  .0wf5fffffff5v0.
+  .0wffff5fffffv0.
   .0wwwwwwwwwwwv0.
   .0vvvvvvvvvvvu0.
   .0uuuuuuuuuuuu0.
+  .0vvvvvvvvvvvu0.
   .0vvvvvvvvvvvu0.
   .0uuuuuuuuuuuu0.
   ..000000000000..
@@ -126,19 +126,19 @@ export const lobsterPotArt = `
   ................
   ................
   ................
-  ................
-  ...0000000000...
-  ..0wwwwwwwwww0..
-  .0wwwwwwwwwwww0.
-  .0vuuvuuuuvuuv0.
-  .0vwwqqqqqqwwv0.
-  .0vuuquuuuquuv0.
-  .0vwwquuuuqwwv0.
-  .0vuuqqqqqquuv0.
-  .0vwwvwwwwvwwu0.
-  .0vuuvuuuuvuuu0.
-  .0vvvvvvvvvvuu0.
-  ..000000000000..
+  .....000000.....
+  ...00wwwwww00...
+  ..0wwwuquqwwv0..
+  .0wuuwquuuwuuv0.
+  0wuquwuquqwquqv0
+  0wuuqwuuquwuquv0
+  0wuquwuquqwquqv0
+  0wquuwquuuwuuuv0
+  0wuquwuquqwquqv0
+  0wuuqwuuquwuquv0
+  0wwwwwwwwwwwwwv0
+  0vvvvvvvvvvvvuu0
+  .00000000000000.
 `;
 
 /** A red buoy with a white band and a ball on a short staff. The last row is spare, for the bob. */

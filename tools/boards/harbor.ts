@@ -20,7 +20,7 @@ const boards: Board[] = [
       { character: 'ana', at: [16, 7], dir: 'up' },
       // on the pier, beside the moored boat, and sitting in it
       { character: 'otto', at: [9, 12], dir: 'right' },
-      { character: 'kofi', at: onSeat(10, 11, 22, -1), pose: 'sit' },
+      { character: 'kofi', at: onSeat(10, 11, 21, -9), pose: 'sit' },
       // on a deck chair under an umbrella, and beside the sandcastle
       { character: 'mira', at: onSeat(23, 10, 8, 1), pose: 'sit' },
       { character: 'lin', at: [22, 14], dir: 'left' },

@@ -49,28 +49,28 @@ export const beachUmbrellaArt = `
 
 /** A folding deck chair facing the viewer: a wooden frame and a red and white striped sling. */
 export const deckChairArt = `
-  ..000000000000..
+  ...0000000000...
+  ..0wwwwwwwwww0..
+  ..0vyy55yy55u0..
+  ..0vyy55yy55u0..
+  ..0vyy55yy55u0..
+  ..0vyy55yy55u0..
+  ..0vyy55yy55u0..
+  ..0vyy55yy55u0..
+  ..0vyy55yy55u0..
+  ..0vyy55yy55u0..
+  .00vxx44xx44u00.
+  0wwwwwwwwwwwwww0
+  0vuwyy55yy55wvu0
+  .0wwyy55yy55wv0.
+  .0wwyy55yy55wv0.
+  .0wwyy55yy55wv0.
   .0wwwwwwwwwwww0.
-  .0vyy55yy55yyv0.
-  .0vyy55yy55yyv0.
-  .0vyy55yy55yyv0.
-  .0vyy55yy55yyv0.
-  .0vyy55yy55yyv0.
-  .0vyy55yy55yyv0.
-  .0vyy55yy55yyv0.
-  .0vyy55yy55yyv0.
-  .0vyy55yy55yyv0.
-  .0vyy55yy55yyv0.
-  .0vyy55yy55yyv0.
-  .0vxx44xx44xxv0.
-  .0wyy55yy55yyw0.
-  .0wyy55yy55yyw0.
-  .0wyy55yy55yyw0.
-  .0wwwwwwwwwwww0.
+  .0vvvvvvvvvvvu0.
   .0vu00000000vu0.
   .0vu0......0vu0.
   .0vu0......0vu0.
-  .0000......0000.
+  ..00........00..
 `;
 
 /** A teal and white striped towel spread on the sand. Flat: no ink, a darker hem along its foot. */

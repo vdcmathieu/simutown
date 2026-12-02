@@ -22,7 +22,7 @@ import { recolor, sprite, type Sprite } from '../../core/sprite';
 import type { PropDef, TerrainDef } from '../../core/types';
 import { stallArt } from '../street/props-art';
 import { beachTowelArt, beachUmbrellaArt, deckChairArt, sandcastleArt, seashellsArt, starfishArt } from './beach-art';
-import { fishingBoatArt, rowboatArt, rowboatBeachedArt, sailboatArt } from './boats-art';
+import { fishingBoatArt, fishingBoatGlowArt, rowboatArt, rowboatBeachedArt, sailboatArt } from './boats-art';
 import { quayWall, seaLooks, seaSwell, surf, wetSandLooks } from './ground';
 import { fishTrayArt, harborFlagArt, lighthouseArt, lighthouseGlowArt } from './landmark-art';
 import { bollardArt, buoyArt, fishCrateArt, gullPostArt, gullPostTurnArt, lifeRingArt, lobsterPotArt, netRackArt, pierPostArt } from './quay-art';
@@ -88,8 +88,8 @@ function umbrellaProp(id: string, paint?: Paint): PropDef {
 }
 
 /** A deck chair: solid, with one seat facing the viewer and a place to walk up to it. */
-function deckChairProp(id: string, paint?: Paint): PropDef {
-  return small(id, paint ? recolor(deckChair, paint) : deckChair, {
+function deckChairProp(id: string): PropDef {
+  return small(id, deckChair, {
     places: { front: { dx: 0, dy: 1 } },
     // feet land a pixel in front of the base line, so the sitter is drawn over the sling
     seats: { seat: { x: 8, y: 1, dir: 'down' } },
@@ -117,22 +117,30 @@ function buoyProp(id: string, paint?: Paint): PropDef {
  * On the quay: `bollard`, `fish-crate`, `lobster-pot`, `net-rack`, `life-ring`, `harbor-flag`,
  * `fish-stall` (places `front` and `vendor`, like the market stall) and the `lighthouse`,
  * which lights its lantern at dusk. On the beach: `beach-umbrella` in four colours,
- * `deck-chair` in two (a seat), `beach-towel`, `sandcastle`, `seashells`, `starfish` and
+ * `deck-chair` (a seat), `beach-towel`, `sandcastle`, `seashells`, `starfish` and
  * `rowboat-beached`.
  */
 export const harborProps: Record<string, PropDef> = {
-  // The sitters' feet are a pixel behind the base line, so the hull is drawn over their legs.
+  // The sitters' feet are on the thwarts, 9 pixels behind the base line, so the boat is drawn
+  // over their legs and they show from the chest up.
   rowboat: {
     id: 'rowboat',
     sprite: rowboat,
     anim: { frames: [rowboat, standing(lifted(rowboatArt))], fps: 1 },
-    seats: { stern: { x: 9, y: -1, dir: 'down' }, bow: { x: 22, y: -1, dir: 'down' } },
+    seats: { stern: { x: 10, y: -9, dir: 'down' }, bow: { x: 21, y: -9, dir: 'down' } },
     castHeight: 4,
   },
   'rowboat-beached': { id: 'rowboat-beached', sprite: standing(rowboatBeachedArt), footprint: { w: 2, h: 1 }, castHeight: 8 },
   sailboat: sailboatProp('sailboat'),
   'sailboat-red': sailboatProp('sailboat-red', RED_SAIL),
-  'fishing-boat': { id: 'fishing-boat', sprite: standing(fishingBoatArt), castHeight: 10 },
+  // The wheelhouse window is lit after dusk; its light stays on the boat.
+  'fishing-boat': {
+    id: 'fishing-boat',
+    sprite: standing(fishingBoatArt),
+    emissive: standing(fishingBoatGlowArt),
+    lights: [{ dx: 15, dy: -21, radius: 16, slot: 'ochre.2', ground: false }],
+    castHeight: 10,
+  },
   buoy: buoyProp('buoy'),
   'buoy-yellow': buoyProp('buoy-yellow', YELLOW),
   'pier-post': small('pier-post', standing(pierPostArt)),
@@ -163,7 +171,6 @@ export const harborProps: Record<string, PropDef> = {
   'beach-umbrella-yellow': umbrellaProp('beach-umbrella-yellow', YELLOW),
   'beach-umbrella-teal': umbrellaProp('beach-umbrella-teal', TEAL),
   'deck-chair': deckChairProp('deck-chair'),
-  'deck-chair-blue': deckChairProp('deck-chair-blue', BLUE),
   'beach-towel': { id: 'beach-towel', sprite: standing(beachTowelArt), flat: true },
   sandcastle: small('sandcastle', standing(sandcastleArt), { castHeight: 8 }),
   seashells: { id: 'seashells', sprite: standing(seashellsArt), flat: true },

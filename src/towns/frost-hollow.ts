@@ -9,7 +9,8 @@
  *
  * The pond in the middle is frozen: people walk on it, a sled is left on it, and a hole
  * is cut in the ice near its east bank. West of the branch is the play corner, with two
- * snowmen, a pile of snowballs and two sleds. East of the pond is the fireside: a bench,
+ * snowmen, a pile of snowballs, two sleds and a trail of boot prints that comes up from
+ * the south edge and turns east to the path. East of the pond is the fireside: a bench,
  * a lamp, the brazier and the decorated fir. The wood yard is in the south-east corner:
  * the woodshed, a stack of firewood and a log behind a fence. Ice lanterns mark the path
  * and the banks.
@@ -85,10 +86,11 @@ const playCorner: PropSpec[] = [
   { kind: 'snowman', at: [3, 9], id: 'snowman' },
   { kind: 'snowman-hat', at: [6, 11], id: 'snowman.hat' },
   { kind: 'snowballs', at: [4, 11], id: 'snowballs' },
-  { kind: 'sled', at: [1, 12], id: 'sled' },
+  { kind: 'sled-blue', at: [1, 12], id: 'sled.blue' },
   { kind: 'sled-teal', at: [5, 8], id: 'sled.teal' },
-  { kind: 'snow-footprints', at: [3, 11] },
-  { kind: 'snow-footprints', at: [2, 10] },
+  // one trail: up from the south edge, then east past the snowman to the path
+  ...each('snow-footprints', [[4, 16], [4, 15], [4, 14], [4, 13]]),
+  ...each('snow-footprints-across', [[5, 12], [6, 12], [7, 12], [8, 12], [9, 12]]),
   { kind: 'snowy-bare-tree', at: [1, 9], id: 'bare-tree.west' },
   { kind: 'ice-lantern', at: [8, 8] },
   { kind: 'ice-lantern', at: [8, 13] },
@@ -96,7 +98,7 @@ const playCorner: PropSpec[] = [
 
 const pond: PropSpec[] = [
   { kind: 'ice-hole', at: [19, 11], id: 'ice-hole' },
-  { kind: 'sled-blue', at: [14, 12], id: 'sled.blue' },
+  { kind: 'sled', at: [14, 12], id: 'sled' },
   { kind: 'ice-lantern', at: [12, 9] },
   { kind: 'ice-lantern', at: [22, 13] },
   { kind: 'snowy-rock', at: [12, 13] },
@@ -127,7 +129,6 @@ const south: PropSpec[] = [
   { kind: 'snowy-rock', at: [3, 15] },
   { kind: 'snowy-pine', at: [12, 16] },
   { kind: 'snowy-bush', at: [16, 15] },
-  { kind: 'snow-footprints', at: [9, 15] },
   // two short fences flank the path where it leaves the green
   { kind: 'snowy-fence-v-top', at: [8, 15] },
   { kind: 'snowy-fence-v', at: [8, 16] },

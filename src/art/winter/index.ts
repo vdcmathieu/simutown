@@ -25,7 +25,7 @@ import type { PropDef, TerrainDef } from '../../core/types';
 import { brazierFrames, brazierGlow, firewood, iceHole, iceLantern, iceLanternGlow } from './warm-art';
 import { firLights, firLightsGlow } from './fir-art';
 import { iceShore, iceTiles, snowDrift, snowPathTiles, snowTiles } from './grounds';
-import { footprints, sled, sledBlue, sledTeal, snowballs, snowman, snowmanHat, snowPile } from './play-art';
+import { footprints, footprintsAcross, sled, sledBlue, sledTeal, snowballs, snowman, snowmanHat, snowPile } from './play-art';
 import {
   snowyBench,
   snowyFenceH,
@@ -74,7 +74,9 @@ const defs: PropDef[] = [
     solid(id, [sled, sledBlue, sledTeal][i]!, 2, { seats: { seat: { x: 13, y: 2 } }, places: { pull: { dx: 2, dy: 0 } } }),
   ),
   solid('snowballs', snowballs, 1, { places: { front: { dx: 0, dy: 1 } } }),
+  // a trail going up or down the tile, and one crossing it
   { id: 'snow-footprints', sprite: footprints, flat: true },
+  { id: 'snow-footprints-across', sprite: footprintsAcross, flat: true },
   // the street under snow
   solid('snowy-lamp', snowyLamp, 1, {
     emissive: snowyLampGlow,

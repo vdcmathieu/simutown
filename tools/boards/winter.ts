@@ -13,15 +13,15 @@ const actors: Board['actors'] = [
   { character: 'otto', at: [23, 9.375], pose: 'sit' },
   // warming up beside the brazier
   { character: 'mira', at: [25, 11], dir: 'left' },
-  // half behind the decorated fir
-  { character: 'bo', at: [26.5, 9] },
+  // behind the decorated fir: its lower tiers hide his legs
+  { character: 'bo', at: [27, 9] },
 ];
 
 const boards: Board[] = [
   // the whole town, one screen
   { name: 'frost-hollow', town: frostHollow, hours: [12, 20.5], actors },
   // closer: the fireside and the wood yard, then the play corner
-  { name: 'fireside', town: frostHollow, hours: [12, 20.5], zoom: 2, center: [22, 12.5], actors },
+  { name: 'fireside', town: frostHollow, hours: [12, 20.5], zoom: 2, center: [22, 12.25], actors },
   { name: 'play-corner', town: frostHollow, hours: [12], zoom: 2, center: [7.5, 11.5], actors },
 ];
 

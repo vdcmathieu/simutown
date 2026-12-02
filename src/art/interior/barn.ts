@@ -99,6 +99,7 @@ function kegStandArt(): string {
 /** The barn and the stable. */
 export const barnProps: Record<string, PropDef> = {
   'stable-gate': { id: 'stable-gate', sprite: outlined(stallGateArt()), footprint: { w: 1, h: 1 } },
+  // loose hay on the barn floor; the stack that stands in a yard is the farm pack's `haystack`
   'hay-heap': { id: 'hay-heap', sprite: outlined(hayHeapArt()), footprint: { w: 2, h: 1 } },
   manger: { id: 'manger', sprite: outlined(mangerArt()), footprint: { w: 2, h: 1 }, places: { front: { dx: 0, dy: 1 } } },
   'saddle-rack': { id: 'saddle-rack', sprite: outlined(saddleRackArt), footprint: { w: 1, h: 1 } },

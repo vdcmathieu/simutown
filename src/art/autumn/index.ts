@@ -43,6 +43,7 @@ const defs: PropDef[] = [
   standing('leaf-pile-red', recolor(leafPile, { 'ochre.0': 'brick.0', 'ochre.1': 'brick.1', 'ochre.2': 'brick.2' })),
   standing('leaf-pile-gold', recolor(leafPile, { 'ochre.0': 'ochre.1', 'ochre.1': 'ochre.2', 'ochre.2': 'ochre.3' })),
   // the harvest
+  // one pumpkin on one tile, and a heap of five on two
   standing('pumpkin', pumpkin),
   standing('pumpkin-pile', pumpkinPile, 2),
   standing('pumpkin-lantern', pumpkinLantern, 1, {

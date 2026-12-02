@@ -106,6 +106,7 @@ const defs: PropDef[] = [
     emissive: iceLanternGlow,
     lights: [{ dx: 8, dy: -6, radius: 26, slot: 'ochre.2', flicker: 0.2 }],
   }),
+  // the fir on the green, under snow; the small one in a pot for a room is the interior kit's `decorated-fir`
   solid('fir-lights', firLights, 2, {
     emissive: firLightsGlow,
     lights: [

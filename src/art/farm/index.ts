@@ -56,6 +56,7 @@ const front = { front: { dx: 0, dy: 1 } };
 
 const defs: PropDef[] = [
   // the yard
+  // the outdoor stack, with a peaked top; the heap of loose hay on a barn floor is the interior kit's `hay-heap`
   { id: 'haystack', sprite: haystack, footprint: { w: 2, h: 1 } },
   { id: 'hay-roll', sprite: hayRoll, footprint: { w: 2, h: 1 } },
   { id: 'wheelbarrow', sprite: wheelbarrow, footprint: { w: 2, h: 1 }, places: { handle: { dx: 2, dy: 0 } } },

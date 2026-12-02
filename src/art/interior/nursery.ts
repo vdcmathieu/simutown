@@ -139,6 +139,7 @@ export const nurseryProps: Record<string, PropDef> = {
     seats: { seat: { x: 8, y: 2, dir: 'right' } },
   },
   'toy-chest': { id: 'toy-chest', sprite: outlined(toyChestArt()), footprint: { w: 1, h: 1 } },
+  // the fir in a room, in a pot; the big one outdoors under snow is the winter pack's `fir-lights`
   'decorated-fir': {
     id: 'decorated-fir',
     sprite: outlined(firArt()),

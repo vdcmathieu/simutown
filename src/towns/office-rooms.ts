@@ -37,6 +37,11 @@ const along = (kind: string, y: number, x0: number, x1: number): PropSpec[] => e
 
 /** The open-plan floor of the tower: bench desks by the window wall, a cubicle corner behind a partition, the printer and the cooler. */
 const tower = room('Open-plan floor', 14, ['wall-skyline', 'floor-carpet-slate'], 7, [
+  // the window wall turns to the night view after dusk
+  ...each('tower-window', [[1, 2], [5, 2], [9, 2], [13, 2]]),
+  ...each('tower-window-b', [[3, 2], [7, 2], [11, 2]]),
+  { kind: 'floor-lamp', at: [6, 3] },
+  { kind: 'floor-lamp', at: [12, 3] },
   { kind: 'office-plant', at: [1, 3] },
   { kind: 'filing-cabinet', at: [7, 3], id: 'files' },
   { kind: 'water-cooler', at: [13, 3], id: 'cooler' },
@@ -59,6 +64,7 @@ const tower = room('Open-plan floor', 14, ['wall-skyline', 'floor-carpet-slate']
 
 /** The office block: six cubicles in two rows, and a meeting corner under the whiteboard. */
 const officeBlock = room('Cubicle farm', 14, ['wall-office', 'floor-carpet-slate'], 8, [
+  ...each('strip-light', [[2, 2], [5, 2], [13, 2]]),
   { kind: 'window-blinds', at: [7, 2] },
   { kind: 'wall-clock', at: [10, 2] },
   { kind: 'whiteboard', at: [11, 2] },
@@ -83,6 +89,7 @@ const studio = room('Studio', 10, ['wall-office', 'floor-carpet-sky'], 5, [
   { kind: 'notes-board', at: [8, 2] },
   { kind: 'office-plant-yellow', at: [1, 3] },
   { kind: 'flip-chart', at: [10, 3], id: 'chart' },
+  { kind: 'floor-lamp', at: [7, 3] },
   { kind: 'swivel-chair-red', at: [2, 4] },
   { kind: 'office-desk', at: [2, 5], id: 'desk-1' },
   { kind: 'desk-lamp', at: [3, 5] },
@@ -97,6 +104,7 @@ export const towerPlazaRooms: Record<string, Town> = { tower, 'office-block': of
 
 /** The workshop floor: the press, a conveyor, the control desk, lockers, racks and pallets. */
 const factory = room('Workshop floor', 14, ['wall-sheet', 'floor-vinyl'], 7, [
+  ...each('strip-light', [[1, 2], [5, 2], [12, 2]]),
   { kind: 'fire-extinguisher', at: [3, 2] },
   { kind: 'window', at: [7, 2] },
   { kind: 'window', at: [9, 2] },
@@ -115,9 +123,10 @@ const factory = room('Workshop floor', 14, ['wall-sheet', 'floor-vinyl'], 7, [
 
 /** The gatehouse: one desk, a filing cabinet, two chairs to wait on. */
 const gatehouse = room('Gatehouse', 8, ['wall-office', 'floor-vinyl'], 2, [
+  { kind: 'strip-light', at: [1, 2] },
   { kind: 'window-blinds', at: [3, 2] },
   { kind: 'wall-clock', at: [6, 2] },
-  { kind: 'fire-extinguisher', at: [8, 2] },
+  { kind: 'fire-extinguisher', at: [7, 2] },
   { kind: 'filing-cabinet', at: [1, 3], id: 'files' },
   { kind: 'water-cooler', at: [8, 3], id: 'cooler' },
   { kind: 'swivel-chair', at: [3, 4] },
@@ -131,6 +140,7 @@ export const ironYardRooms: Record<string, Town> = { factory, gatehouse };
 
 /** A meeting room: the long table under a projector screen, a wall screen, a flip chart. */
 export const meetingRoom = room('Meeting room', 12, ['wall-office', 'floor-carpet-sky'], 3, [
+  ...each('strip-light', [[4, 2], [8, 2]]),
   { kind: 'window-blinds', at: [2, 2] },
   { kind: 'projector-screen', at: [6, 2] },
   { kind: 'wall-screen', at: [10, 2] },
@@ -144,6 +154,7 @@ export const meetingRoom = room('Meeting room', 12, ['wall-office', 'floor-carpe
 
 /** A reception lobby: the desk, the lift, chairs to wait on along the wall. */
 export const receptionLobby = room('Reception lobby', 14, ['wall-office', 'floor-vinyl'], 7, [
+  ...each('strip-light', [[3, 2], [8, 2]]),
   { kind: 'picture', at: [2, 2] },
   { kind: 'wall-screen', at: [6, 2] },
   { kind: 'lift-doors', at: [11, 2], id: 'lift' },
@@ -159,6 +170,7 @@ export const receptionLobby = room('Reception lobby', 14, ['wall-office', 'floor
 
 /** A break room: the kitchenette, the coffee machine, a vending machine, two round tables. */
 export const breakRoom = room('Break room', 11, ['wall-office', 'floor-vinyl'], 6, [
+  ...each('strip-light', [[1, 2], [5, 2], [10, 2]]),
   { kind: 'wall-clock', at: [4, 2] },
   { kind: 'kitchenette', at: [1, 3], id: 'kitchen' },
   { kind: 'coffee-counter', at: [5, 3], id: 'coffee' },
@@ -171,6 +183,7 @@ export const breakRoom = room('Break room', 11, ['wall-office', 'floor-vinyl'], 
 
 /** A server room: racks along the back wall and a desk to watch them from. */
 export const serverRoom = room('Server room', 9, ['wall-office', 'floor-vinyl'], 5, [
+  { kind: 'strip-light', at: [2, 2] },
   { kind: 'fire-extinguisher', at: [6, 2] },
   { kind: 'wall-screen', at: [8, 2] },
   { kind: 'server-rack-double', at: [1, 3], id: 'racks' },
@@ -187,6 +200,7 @@ export const managerOffice = room('Manager office', 10, ['wall-office', 'floor-c
   { kind: 'picture-flowers', at: [8, 2] },
   { kind: 'office-plant', at: [1, 3] },
   { kind: 'binder-cupboard', at: [9, 3], id: 'binders' },
+  { kind: 'floor-lamp', at: [8, 3] },
   { kind: 'swivel-chair-plum', at: [5, 4] },
   { kind: 'manager-desk', at: [4, 5], id: 'desk' },
   { kind: 'desk-lamp', at: [4, 5] },

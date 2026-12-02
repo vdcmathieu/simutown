@@ -91,6 +91,17 @@ const far = (...blocks: [x: number, w: number, h: number][]): Paint => (x, y) =>
 const sill = ['5', '4', '4', '4', '4', '3', '2'];
 const skyBaseLooks = [far([3, 5, 4], [9, 4, 2]), far([10, 5, 6]), far([2, 4, 2], [7, 6, 5]), far(), far([5, 7, 3])];
 
+const skyUpper: Paint[] = skyLooks.map((f) => (x, y) => (y < 2 ? '3' : f(x, y)));
+const skyBase: Paint[] = skyBaseLooks.map((f) => (x, y) => (y < TILE - sill.length ? f(x, y) : sill[y - (TILE - sill.length)]!));
+/**
+ * One tile of the window wall as text, 16 wide and 32 tall: look `i` of the upper row
+ * over look `j` of the base row. `tower-window` is built from these, so it lies flush on the wall.
+ */
+export function skylineRows(i: number, j: number): string[] {
+  const rows = (paint: Paint) => Array.from({ length: TILE }, (_, y) => Array.from({ length: TILE }, (_, x) => paint(x, y)).join(''));
+  return [...rows(skyUpper[i % skyUpper.length]!), ...rows(skyBase[j % skyBase.length]!)];
+}
+
 // Sheet metal painted pale blue, with an upright seam every 8 pixels a tone darker. The
 // base row ends in a band of yellow and dark stripes on a slant, over a grey kick plate.
 const sheet: Paint = (x) => (x % 8 === 7 ? '9' : 'f');
@@ -110,8 +121,8 @@ export const officeGrounds: Record<string, TerrainDef> = {
   'floor-vinyl': room('floor-vinyl', vinylFloor, false),
   'wall-office': room('wall-office', thrice(upper('b', plaster)), true),
   'wall-office-base': room('wall-office-base', thrice(officeBase), true),
-  'wall-skyline': room('wall-skyline', skyLooks.map((f) => upper('3', f)), true),
-  'wall-skyline-base': room('wall-skyline-base', skyBaseLooks.map((f) => footed(f, (_, y) => sill[y]!, sill.length)), true),
+  'wall-skyline': room('wall-skyline', skyUpper.map(tile), true),
+  'wall-skyline-base': room('wall-skyline-base', skyBase.map(tile), true),
   'wall-sheet': room('wall-sheet', thrice(upper('9', sheet)), true),
   'wall-sheet-base': room('wall-sheet-base', thrice(footed(sheet, kick, 7)), true),
 };

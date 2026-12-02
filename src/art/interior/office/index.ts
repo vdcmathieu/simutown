@@ -13,6 +13,7 @@ import type { PropDef, TerrainDef } from '../../../core/types';
 import { breakProps } from './breakroom';
 import { deskProps } from './desks';
 import { officeGrounds } from './grounds';
+import { lightProps } from './lights';
 import { lobbyProps } from './lobby';
 import { meetingProps } from './meeting';
 import { partitionOpenSides, partitionProps } from './partitions';
@@ -31,6 +32,7 @@ export const officeProps: Record<string, PropDef> = {
   ...meetingProps,
   ...lobbyProps,
   ...techProps,
+  ...lightProps,
 };
 
 /** Pieces whose outline is left open on a side, to join the next piece of a run. */

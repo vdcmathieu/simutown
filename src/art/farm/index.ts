@@ -66,7 +66,7 @@ const defs: PropDef[] = [
   { id: 'hen', sprite: henStand, anim: { frames: [henStand, henStand, henPeck, henStand], fps: 2 } },
   { id: 'hen-brown', sprite: brownStand, anim: { frames: [brownStand, brownPeck, brownStand, brownStand], fps: 2 } },
   { id: 'sheep', sprite: sheepStand, anim: { frames: [sheepStand, sheepGraze], fps: 0.5 }, footprint: { w: 1, h: 1 } },
-  { id: 'pig', sprite: pig, footprint: { w: 1, h: 1 } },
+  { id: 'pig', sprite: pig, footprint: { w: 2, h: 1 } },
   { id: 'cow', sprite: cowStand, anim: { frames: [cowStand, cowStand, cowStand, cowFlick], fps: 1 }, footprint: { w: 2, h: 1 } },
   { id: 'cow-brown', sprite: brownCowStand, anim: { frames: [brownCowStand, brownCowFlick, brownCowStand, brownCowStand], fps: 1 }, footprint: { w: 2, h: 1 } },
   // the duck floats on a `water` tile and bobs
@@ -92,7 +92,7 @@ const defs: PropDef[] = [
     // a quarter turn every two seconds
     anim: { frames: windmillFrames, fps: 2 },
     emissive: windmillGlow,
-    lights: [{ dx: 24, dy: -30, radius: 20, ground: false }],
+    lights: [{ dx: 24, dy: -33, radius: 20, ground: false }],
     footprint: { w: 3, h: 2 },
     places: { door: { dx: 1, dy: 1 } },
   },

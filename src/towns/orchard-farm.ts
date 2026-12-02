@@ -68,7 +68,7 @@ const yard: PropSpec[] = [
   { kind: 'hen-house', at: [0, 8], id: 'hen-house' },
   ...each('hen', [[2, 8], [1, 6]]),
   ...each('hen-brown', [[3, 7], [4, 9]]),
-  { kind: 'pig', at: [8, 8], id: 'pig' },
+  { kind: 'pig', at: [7, 8], id: 'pig' },
   { kind: 'hay-roll', at: [9, 8] },
   { kind: 'haystack', at: [11, 8], id: 'haystack' },
   { kind: 'lamp', at: [13, 7], id: 'lamp.yard' },

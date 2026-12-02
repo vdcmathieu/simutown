@@ -39,8 +39,8 @@ export const henHouse = standing(`
 `);
 
 /**
- * A farm gate, two tiles wide: a whitewashed leaf with a cross brace between two tall
- * wooden posts. Its rails sit on the rows of `fence-h` (6-7 and 11-12), and each post
+ * A farm gate, two tiles wide: a whitewashed leaf of two rails and four uprights between
+ * two tall wooden posts. Its rails sit on the rows of `fence-h` (6-7 and 11-12), and each post
  * closes the box on its side, so a fence rail runs straight into it.
  */
 export const farmGate = standing(`
@@ -52,9 +52,9 @@ export const farmGate = standing(`
   .wv.cc....................cc.wv.
   .wv2cccccccccccccccccccccccc2wv.
   .wv.caaaaaaaaaaaaaaaaaaaaaaa.wv.
-  .wv.cc....ccc.....ccc.....ca.wv.
-  .wv.cc.......cccccc.......ca.wv.
-  .wv.cc....ccc.....ccc.....ca.wv.
+  .wv.cc.....ca......ca.....ca.wv.
+  .wv.cc.....ca......ca.....ca.wv.
+  .wv.cc.....ca......ca.....ca.wv.
   .wv2cccccccccccccccccccccccc2wv.
   .wv.caaaaaaaaaaaaaaaaaaaaaaa.wv.
   .wv.ca....................ca.wv.

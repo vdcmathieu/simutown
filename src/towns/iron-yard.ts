@@ -2,17 +2,18 @@
  * Iron Yard: a works at the edge of town on one screen, 30 x 17 tiles.
  *
  * The works stand along the top with their fronts on row 6: the brick factory under its
- * sawtooth roof and chimney stack (columns 0-7), the teal warehouse (9-14) and the yellow
- * workshop with its door rolled half up (16-20), and the storage tank (24-26). Floodlight masts stand in the gaps between
- * them. Row 7 is the apron in front of the doors, kept clear, with hazard stripes at each
+ * sawtooth roof and chimney stack (columns 0-7), the teal warehouse (9-14), the yellow
+ * workshop with its door rolled half up (16-20), and the storage tank (24-26). Floodlight
+ * masts stand in the gaps between them. Row 7 is the apron in front of the doors, kept clear, with hazard stripes at each
  * roller door. The concrete yard (rows 8-10) holds a stack of containers and oil drums in the
- * west, a lorry backed up to the warehouse, pallets and a forklift, a pile of containers, and
+ * west, a lorry backed up to the warehouse, a forklift between two pallets, a pile of containers, and
  * in the east the gantry crane with a container under its hook. The rail siding runs along
- * the south of the yard (row 11) to a buffer stop at column 21, with a goods wagon and a
- * tank wagon on it. A chain-link fence closes the yard along its south edge (row 12) and up the east side;
- * the sliding gate stands open beside the entrance, where the cobbled lane (columns 25-26) comes in
- * from the south past the barrier arm and the gatehouse. Outside the fence are the water
- * tower and a strip of grass and trees, and more trees show behind the roofs.
+ * the south of the yard (row 11) to a buffer stop at column 20, with two goods wagons and a
+ * tank wagon on it. A chain-link fence closes the yard along its south edge (row 12) and
+ * across the gap between the workshop and the tank (row 5); the sliding gate stands open
+ * beside the entrance, where the cobbled lane (columns 25-26) comes in from the south past
+ * the barrier arm and the gatehouse. East of the yard are the water tower and a few trees;
+ * south of the fence is a strip of grass and trees, and more trees show behind the roofs.
  *
  * Every building faces south, so its `door` place is on the apron, one tile below its front
  * (the gatehouse's is on its own concrete step). The roller doors have a `dock` place.
@@ -42,7 +43,7 @@ const TERRAIN = `
   cccccccccccccccccccccccccccggg
   cccccccccccccccccccccccccccggg
   cccccccccccccccccccccccccccggg
-  ======================cccccggg
+  =====================ccccccggg
   cccccccccccccccccccccccccrrggg
   gggggmmggggggggggggggggggrrccc
   ggggggggggggggggmmgggggggrrggg
@@ -80,9 +81,9 @@ const PROPS: PropSpec[] = [
   { kind: 'oil-drum-yellow', at: [4, 10] },
   { kind: 'oil-drum-blue', at: [3, 9] },
   { kind: 'lorry', at: [8, 9] },
-  { kind: 'pallet-boxes', at: [13, 8] },
-  { kind: 'forklift', at: [14, 9] },
-  { kind: 'pallet-boxes', at: [16, 8] },
+  { kind: 'pallet-boxes', at: [12, 8] },
+  { kind: 'forklift', at: [13, 8] },
+  { kind: 'pallet-boxes', at: [15, 8] },
   { kind: 'traffic-cone', at: [7, 10] },
   { kind: 'traffic-cone', at: [12, 9] },
   { kind: 'hazard-barrier', at: [9, 10] },
@@ -96,19 +97,15 @@ const PROPS: PropSpec[] = [
   { kind: 'goods-wagon', at: [2, 11] },
   { kind: 'tank-wagon', at: [6, 11] },
   { kind: 'goods-wagon', at: [12, 11], id: 'goods-wagon-east' },
-  { kind: 'buffer-stop', at: [21, 11] },
+  { kind: 'buffer-stop', at: [20, 11] },
   { kind: 'warning-beacon', at: [22, 11] },
   // the boundary and the gate
   ...fenceRow(12, 0, 20),
   { kind: 'yard-gate', at: [21, 12] },
   { kind: 'barrier-arm', at: [24, 12] },
   { kind: 'gatehouse', at: [27, 12], id: 'gatehouse' },
-  { kind: 'chain-fence-v-top', at: [27, 5] },
-  { kind: 'chain-fence-v', at: [27, 6] },
-  { kind: 'chain-fence-v', at: [27, 7] },
-  { kind: 'chain-fence-v', at: [27, 8] },
-  { kind: 'chain-fence-v', at: [27, 9] },
-  { kind: 'chain-fence-v', at: [27, 10] },
+  // the gap between the workshop and the tank, closed at the yard's north edge
+  ...fenceRow(5, 21, 23),
   { kind: 'lamp', at: [24, 15] },
   // outside the fence
   { kind: 'water-tower', at: [28, 8] },

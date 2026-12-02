@@ -9,7 +9,7 @@
  *
  * Two new grounds (the priorities of the built-in ones are in `src/art/terrain/index.ts`):
  *
- *   1.5   yard-concrete  pale square slabs. Above cobble and dirt, on which it draws a kerb
+ *   1.5   yard-concrete  pale slabs in a broken bond. Above cobble and dirt, on which it draws a kerb
  *                        line; below road, which draws its own kerb on it, and below the
  *                        grass kinds, whose turf creeps over it. It may touch: grass kinds,
  *                        road, cobble, soil, sand, plank, rail-bed; dirt end-on only.
@@ -25,7 +25,7 @@ import { driftEdge, straightEdge } from '../terrain/edges';
 import { shedProps } from './buildings';
 import { gantryCrane, stackSmoke } from './crane';
 import { barrierArmArt, chainFenceHArt, chainFenceHLeftArt, chainFenceHRightArt, chainFenceVArt, chainFenceVTopArt, yardGateArt } from './fence-art';
-import { beaconArt, bufferStopArt, floodlightArt, sparkArts } from './gear-art';
+import { beaconArt, bufferStopArt, bufferStopLeftArt, floodlightArt, sparkArts } from './gear-art';
 import { concreteTiles, railTiles } from './ground';
 import { storageTank, waterTower } from './tanks';
 import { forklift, goodsWagon, lorry, tankWagon } from './vehicles';
@@ -86,7 +86,8 @@ const sparks = sparkArts.map(standing);
  * Goods: `container` in four colours and `container-stack`, `pallet-boxes`, `oil-drum` in
  * three colours. Machines: `forklift` (a `seat` for its driver, a `side` place), `lorry`,
  * `gantry-crane` (place `hook`; only its left leg is solid), and for a `rail-bed` siding
- * `goods-wagon`, `tank-wagon` and `buffer-stop`.
+ * `goods-wagon` (places `load` behind its door and `side` past its end), `tank-wagon`, and
+ * `buffer-stop` for the right-hand end of the track with `buffer-stop-left` for the other.
  * The boundary: `chain-fence-h-left`, `chain-fence-h`, `chain-fence-h-right`, `chain-fence-v`
  * and `chain-fence-v-top`, which join like the wooden fence; `yard-gate`; `barrier-arm`
  * (place `front`). Lights and signs: `floodlight` and `warning-beacon` glow at dusk,
@@ -110,7 +111,7 @@ export const industrialProps: Record<string, PropDef> = {
   'hazard-barrier': solid('hazard-barrier', standing(barrierArt), { castHeight: 10 }),
   forklift: forklift('forklift', 'yellow'),
   lorry: lorry('lorry', 'red'),
-  'goods-wagon': goodsWagon('goods-wagon', 'blue'),
+  'goods-wagon': goodsWagon('goods-wagon', 'red'),
   'tank-wagon': tankWagon('tank-wagon', 'teal'),
   'gantry-crane': gantryCrane('gantry-crane', 'blue'),
   'factory-smoke': stackSmoke('factory-smoke'),
@@ -123,7 +124,9 @@ export const industrialProps: Record<string, PropDef> = {
   'yard-gate': solid('yard-gate', standing(yardGateArt), { castHeight: 12 }),
   // only the cabinet is solid: the arm is lowered, and people walk round its end
   'barrier-arm': { id: 'barrier-arm', sprite: standing(barrierArmArt), footprint: { w: 1, h: 1 }, places: { front: { dx: 1, dy: 1 } }, castHeight: 12 },
+  // the stops at the ends of a siding: `buffer-stop` at its right-hand end, `buffer-stop-left` at its left-hand end
   'buffer-stop': solid('buffer-stop', standing(bufferStopArt), { castHeight: 10 }),
+  'buffer-stop-left': solid('buffer-stop-left', standing(bufferStopLeftArt), { castHeight: 10 }),
   // lights: the mast floods the yard at dusk, the beacon blinks
   floodlight: solid('floodlight', standing(floodlightArt), {
     emissive: glow(floodlightArt, { c: 'r', b: 'q' }),

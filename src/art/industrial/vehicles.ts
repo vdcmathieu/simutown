@@ -18,12 +18,14 @@ const tyre = sprite(`
   ..0000..
 `);
 const railWheel = sprite(`
-  .00000.
-  0233320
-  0324230
-  0342230
-  0232220
-  .00000.
+  ..0000..
+  .022220.
+  02333320
+  02354320
+  02344320
+  02333320
+  .022220.
+  ..0000..
 `);
 
 /**
@@ -33,33 +35,35 @@ const railWheel = sprite(`
 export function forklift(id: string, paint: PaintName): PropDef {
   const t = PAINT[paint];
   const k = new Works(2, 32);
-  // the mast and the forks
-  k.rect('steel.2', 24, 1, 4, 28);
-  k.rect('steel.3', 24, 1, 1, 28);
-  k.rect('steel.1', 27, 1, 1, 28);
-  k.rect('steel.3', 28, 27, 3, 2);
-  k.rect('steel.2', 28, 14, 1, 13);
+  // the mast, the carriage that rides on it and the two long forks, low over the ground
+  k.rect('steel.2', 18, 1, 4, 28);
+  k.rect('steel.3', 18, 1, 1, 28);
+  k.rect('steel.1', 21, 1, 1, 28);
+  k.rect('steel.2', 22, 15, 2, 14);
+  k.rect('steel.3', 22, 15, 1, 12);
+  k.rect('steel.2', 22, 27, 9, 2);
+  k.rect('steel.3', 22, 27, 9, 1);
   // the overhead guard on two posts, a low seat back and the steering wheel
-  k.rect('steel.2', 3, 2, 20, 2);
-  k.rect('steel.3', 3, 2, 20, 1);
+  k.rect('steel.2', 3, 2, 15, 2);
+  k.rect('steel.3', 3, 2, 15, 1);
   k.rect('steel.2', 3, 4, 2, 12);
-  k.rect('steel.2', 21, 4, 2, 12);
+  k.rect('steel.2', 16, 4, 2, 12);
   k.rect('brick.1', 5, 11, 2, 5);
-  k.rect('steel.1', 18, 12, 3, 1);
-  k.rect('steel.2', 19, 13, 1, 3);
+  k.rect('steel.1', 13, 12, 3, 1);
+  k.rect('steel.2', 14, 13, 1, 3);
   // the body, heavy at the back
-  k.rect(t.base, 2, 16, 21, 10);
-  k.rect(t.light, 2, 16, 21, 2);
-  k.rect(t.shade, 2, 24, 21, 2);
-  k.rect(t.shade, 21, 18, 2, 8);
-  k.rect('steel.1', 3, 20, 4, 3);
-  k.put(tyre, 3, 23);
-  k.put(tyre, 15, 23);
+  k.rect(t.base, 2, 16, 16, 10);
+  k.rect(t.light, 2, 16, 16, 2);
+  k.rect(t.shade, 2, 24, 16, 2);
+  k.rect(t.shade, 16, 18, 2, 8);
+  k.rect('steel.1', 3, 20, 3, 3);
+  k.put(tyre, 1, 23);
+  k.put(tyre, 10, 23);
   return k.finish(id, {
     footprint: { w: 2, h: 1 },
     places: { side: { dx: 0, dy: 1 } },
     // the driver's feet are 8 pixels behind the base line: the body hides the legs and the head shows in the cab
-    seats: { seat: { x: 12, y: -8, dir: 'right' } },
+    seats: { seat: { x: 10, y: -8, dir: 'right' } },
     castHeight: 14,
   });
 }
@@ -70,10 +74,9 @@ export function lorry(id: string, paint: PaintName): PropDef {
   const k = new Works(4, 33);
   // the chassis
   k.rect('steel.2', 3, 24, 58, 3);
-  // the box body: a lid, then the side with a stripe
+  // the box body: a lid that reads by the shade line under it, then the side with a stripe
   k.rect('cream.2', 1, 2, 44, 22);
-  k.rect('steel.5', 1, 2, 44, 3);
-  k.rect('cream.1', 1, 5, 44, 1);
+  k.rect('cream.0', 1, 5, 44, 1);
   k.rect('cream.1', 43, 6, 2, 18);
   for (let x = 11; x < 43; x += 11) k.rect('cream.1', x, 7, 1, 16);
   k.rect(t.base, 1, 13, 44, 4);
@@ -96,20 +99,25 @@ export function lorry(id: string, paint: PaintName): PropDef {
   return k.finish(id, { footprint: { w: 4, h: 1 }, places: { cab: { dx: 3, dy: 1 }, back: { dx: -1, dy: 0 } }, castHeight: 22 });
 }
 
-// A wagon is drawn 3 pixels above its base line, so its wheels stand on the lower rail of a `rail-bed` tile.
-const WAGON_H = 34;
+// A wagon is drawn 4 pixels above its base line, so its wheels stand on the lower rail of a `rail-bed` tile.
+const WAGON_H = 35;
 
 /** The underframe of a wagon: a sole bar, buffers at both ends and four iron wheels. */
 function underframe(k: Works): void {
-  const y = k.H - 12;
+  const y = k.H - 13;
+  // the wheels first: the sole bar hides their top two rows
+  for (const x of [5, 14, 26, 35]) k.put(railWheel, x, y + 1);
   k.rect('steel.2', 3, y, 42, 3);
   k.rect('steel.3', 3, y, 42, 1);
   k.rect('steel.3', 1, y, 2, 3);
   k.rect('steel.3', 45, y, 2, 3);
-  for (const x of [5, 13, 28, 36]) k.put(railWheel, x, y + 2);
 }
 
-/** A goods wagon: a plank van under a curved iron roof, with a painted sliding door. */
+/**
+ * A goods wagon: a plank van under a curved iron roof, with a painted sliding door.
+ * `load` is the tile behind the door, where the van hides a loader to the shoulders;
+ * `side` is on the same side, past the wagon's right end, where the loader stays in view.
+ */
 export function goodsWagon(id: string, doorPaint: PaintName): PropDef {
   const t = PAINT[doorPaint];
   const k = new Works(3, WAGON_H);
@@ -117,19 +125,22 @@ export function goodsWagon(id: string, doorPaint: PaintName): PropDef {
   for (let x = 8; x < 45; x += 5) k.rect('wood.0', x, 7, 1, 15);
   k.rect('wood.2', 3, 6, 2, 16);
   k.rect('wood.0', 43, 6, 2, 16);
-  // the door
-  k.ink(17, 7, 14, 15);
-  k.rect(t.base, 18, 8, 12, 14);
-  k.rect(t.light, 18, 8, 12, 1);
-  k.rect(t.shade, 24, 9, 1, 13);
-  k.rect(t.shade, 18, 14, 12, 1);
+  // the sliding door: painted boards with two battens, hung from an iron rail
+  k.ink(17, 8, 14, 14);
+  k.rect(t.base, 18, 9, 12, 13);
+  k.rect(t.light, 18, 9, 12, 1);
+  k.rect(t.shade, 18, 12, 12, 2);
+  k.rect(t.shade, 18, 18, 12, 2);
+  k.rect('steel.1', 28, 15, 1, 2);
+  k.rect('steel.3', 12, 6, 26, 1);
+  k.rect('steel.2', 12, 7, 26, 1);
   // the roof
   k.ink(1, 5, 46, 1);
   k.rect('steel.3', 2, 2, 44, 3);
   k.rect('steel.4', 4, 1, 40, 2);
   k.rect('steel.5', 6, 1, 12, 1);
   underframe(k);
-  return k.finish(id, { footprint: { w: 3, h: 1 }, places: { load: { dx: 1, dy: -1 } }, castHeight: 22 });
+  return k.finish(id, { footprint: { w: 3, h: 1 }, places: { load: { dx: 1, dy: -1 }, side: { dx: 3, dy: -1 } }, castHeight: 22 });
 }
 
 /** A tank wagon: a painted drum with a white band and a filler dome. */

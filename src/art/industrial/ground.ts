@@ -6,16 +6,19 @@ import { sprite, type Sprite } from '../../core/sprite';
 import { TILE } from '../../core/types';
 
 // ---------------------------------------------------------------------------------------
-// Yard concrete: square slabs a tile across, pale steel.4, with a saw-cut joint of steel.3
-// along the bottom and the right of every tile. Bigger and plainer than the road's flags.
-// A slab may carry one mark: a glint in its top-left corner, a hairline crack, a scuff.
+// Yard concrete: long slabs, pale steel.4, a whole tile tall. Every tile has one saw-cut
+// joint of steel.3 along its bottom row, and at most one cut across it, at a different
+// column in each variant; two variants are not cut at all. So slabs run 16 to 32 pixels long
+// in a broken bond, and no joint lines up down the yard. Bigger and plainer than the road's
+// flags. A slab may carry one mark: a glint in its top-left corner, a hairline crack, a scuff.
 // ---------------------------------------------------------------------------------------
 
 type Mark = readonly [art: string, x: number, y: number];
 
-/** A slab with its two joints and the marks stamped on it. */
-function slab(...marks: Mark[]): Sprite {
-  const rows = Array.from({ length: TILE }, (_, y) => (y === TILE - 1 ? '3'.repeat(TILE) : `${'4'.repeat(TILE - 1)}3`).split(''));
+/** A tile of slab cut across at column `cut` (or not at all), with the marks stamped on it. */
+function slab(cut: number | null, ...marks: Mark[]): Sprite {
+  const rows = Array.from({ length: TILE }, (_, y) =>
+    Array.from({ length: TILE }, (_, x): string => (y === TILE - 1 || x === cut ? '3' : '4')));
   for (const [art, x0, y0] of marks) {
     art.trim().split('\n').forEach((line, dy) => [...line.trim()].forEach((ch, dx) => {
       if (ch !== '.') rows[y0 + dy]![x0 + dx] = ch;
@@ -24,6 +27,7 @@ function slab(...marks: Mark[]): Sprite {
   return sprite(rows.map((r) => r.join('')).join('\n'));
 }
 
+// a lit edge in the top-left corner of the slab that starts right of a cut
 const glint = `
   55
   5.
@@ -38,20 +42,21 @@ const scuff = `
   .33
 `;
 
-/** The five looks of a concrete slab. Two are plain, so a yard stays quiet. */
+/** The six looks of a concrete tile: four cut once, each at its own column, and two uncut. */
 export const concreteTiles: Sprite[] = [
-  slab(),
-  slab([glint, 1, 1]),
-  slab(),
-  slab([crack, 9, 8]),
-  slab([scuff, 4, 11]),
+  slab(3, [glint, 4, 0]),
+  slab(null),
+  slab(10),
+  slab(7, [scuff, 11, 10]),
+  slab(null, [crack, 5, 7]),
+  slab(13, [glint, 14, 0]),
 ];
 
 // ---------------------------------------------------------------------------------------
 // The rail bed: tan ballast (cream.0) with wooden sleepers every 8 pixels and two rails,
 // each a lit steel.5 head over a steel.2 web. The track sits in the middle of the tile, with two
 // rows of ballast above and below it, so turf that creeps over the edge never hides a rail;
-// wagons are drawn 3 pixels above their base line, so their wheels stand on the lower rail. Sleepers and rails sit on the same rows and
+// wagons are drawn 4 pixels above their base line, so their wheels stand on the lower rail. Sleepers and rails sit on the same rows and
 // columns in every variant, so the track runs on from tile to tile; only the pebbles move.
 // ---------------------------------------------------------------------------------------
 

@@ -23,8 +23,9 @@ import { carouselFrames, carouselGlow } from './carousel-art';
 import { bunting, lanternGlow, lanternString, poleLeft, poleRight } from './festoon-art';
 import { foodCart, stall } from './market-art';
 import { blanket, picnicTable } from './picnic-art';
-import { bandstand, maypole, statue } from './green-art';
-import { cheeseGoods, clothGoods, flowerGoods, toyGoods } from './goods-art';
+import { bandstand, bandstandFloor, maypole } from './green-art';
+import { cheeseGoods, clothDrape, clothGoods, flowerGoods, toyGoods } from './goods-art';
+import { paste } from './kit';
 import { stripedLawnTiles } from './ground-art';
 import { sandpit, seesaw, slide, swingSet } from './playground-art';
 
@@ -107,20 +108,10 @@ export const fairProps: Record<string, PropDef> = {
     sprite: picnicTable,
     footprint: { w: 2, h: 1 },
     castHeight: 12,
-    places: {
-      'back-left': { dx: 0, dy: -1 },
-      'back-right': { dx: 1, dy: -1 },
-      'front-left': { dx: 0, dy: 1 },
-      'front-right': { dx: 1, dy: 1 },
-    },
-    // behind the board, a sitter faces us and the board hides their lap; in front, they
-    // sit on the near bench with their back to us
-    seats: {
-      'back-left': { x: 8, y: -16 },
-      'back-right': { x: 24, y: -16 },
-      'front-left': { x: 8, y: 2, dir: 'up' },
-      'front-right': { x: 24, y: 2, dir: 'up' },
-    },
+    places: { 'back-left': { dx: 0, dy: -1 }, 'back-right': { dx: 1, dy: -1 } },
+    // on the far bench a sitter faces us and the board hides their lap; the near bench is
+    // set dressing: one prop cannot be drawn both behind and in front of a sitter
+    seats: { 'back-left': { x: 8, y: -16 }, 'back-right': { x: 24, y: -16 } },
   },
   // In the air: nothing on the ground, and no shadow under it.
   kite: { id: 'kite', sprite: kiteFrames[0]!, anim: { frames: kiteFrames, fps: 2 } },
@@ -159,7 +150,8 @@ export const fairProps: Record<string, PropDef> = {
     ],
     places: { front: { dx: 1, dy: 1 }, left: { dx: -1, dy: 0 }, right: { dx: 3, dy: 0 } },
   },
-  // Players stand on the row behind the deck and show under the roof, as a vendor does in a stall.
+  // The bandstand is two props on the same tile: lay `bandstand-floor` there first. The
+  // players stand on the row behind the base line, on the floor, between the posts.
   bandstand: {
     id: 'bandstand',
     sprite: bandstand(),
@@ -171,6 +163,7 @@ export const fairProps: Record<string, PropDef> = {
       'stage-right': { dx: 2, dy: -1 },
     },
   },
+  'bandstand-floor': { id: 'bandstand-floor', sprite: bandstandFloor(), flat: true },
   // Dancers stand at the ends, where the outer ribbons come down to hand height.
   maypole: {
     id: 'maypole',
@@ -179,10 +172,10 @@ export const fairProps: Record<string, PropDef> = {
     castHeight: 30,
     places: { left: { dx: -1, dy: 0 }, right: { dx: 3, dy: 0 }, front: { dx: 1, dy: 1 } },
   },
-  statue: { id: 'statue', sprite: statue, footprint: { w: 1, h: 1 }, places: { front: { dx: 0, dy: 1 } } },
   'stall-flowers': marketStall('stall-flowers', stall('rose.1', 'rose.0', flowerGoods)),
   'stall-cheese': marketStall('stall-cheese', stall('ochre.2', 'ochre.1', cheeseGoods)),
-  'stall-cloth': marketStall('stall-cloth', stall('plum.1', 'plum.0', clothGoods)),
+  // a length of cloth hangs over the front of the counter, between the pile and the post
+  'stall-cloth': marketStall('stall-cloth', paste(stall('plum.1', 'plum.0', clothGoods), clothDrape, 30, 39)),
   'stall-toys': marketStall('stall-toys', stall('sky.1', 'sky.0', toyGoods)),
   'food-cart': {
     id: 'food-cart',

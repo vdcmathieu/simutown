@@ -1,16 +1,24 @@
 /**
- * The middle of the green: a bandstand under a teal roof, a maypole with its ribbons
- * pulled out to both sides, and a stone statue on a plinth.
+ * The middle of the green: a bandstand under a teal roof, and a maypole with its ribbons
+ * pulled out to both sides.
  */
 import { type Sprite, sprite } from '../../core/sprite';
-import { bar, bars, canvas, grid, inked, paste, post } from './kit';
+import { bar, bars, canvas, inked, paste, post } from './kit';
+
+/** The bandstand's height: a 48 x 68 box, shared by the pavilion and its floor. */
+const BAND_H = 68;
 
 /**
- * The bandstand, 48 x 66. The deck's top plane ends 19 px above the base line, so people
- * on the row behind it stand on the back of the deck, under the roof (like a stall's vendor).
+ * The bandstand, 48 x 68: an open pavilion. A teal cone roof on four white posts (the two
+ * corners and two that flank the steps), a waist-high railing of two rails from each corner
+ * to the steps, and the deck's front with two steps up the middle.
+ *
+ * Between the railing and the roof the sprite is empty: that is where the players stand, on
+ * `bandstandFloor`, which lies on the ground under them. Their feet are 20 px above the
+ * base line, eleven rows behind the deck's front edge.
  */
 export function bandstand(): Sprite {
-  const H = 66;
+  const H = BAND_H;
   let s = canvas(48, H);
   // the roof: a low cone in teal, its right third in shade, over a white valance
   for (let r = 5; r < 20; r++) {
@@ -27,15 +35,21 @@ export function bandstand(): Sprite {
     rqqp
     .qp.
   `), 22, 2);
-  // two white posts at the very corners of the deck, clear of whoever stands on it
-  for (const x of [1, 45]) s = post(s, x, 23, 24, '54');
-  // the deck: a pale top plane, then a plank face with a lit lip
-  s = bar(s, 1, H - 20, 46, 9, 'w');
-  s = bar(s, 1, H - 11, 46, 1, 'c');
-  s = bar(s, 1, H - 10, 46, 8, 'v');
+  // the railing: two rails and a baluster from each corner to the steps
+  for (const x of [3, 34]) {
+    s = bars(s, x, H - 19, 11, '54');
+    s = bars(s, x, H - 14, 11, '54');
+    s = post(s, x + 5, H - 17, 3, '54');
+    s = post(s, x + 5, H - 12, 3, '54');
+  }
+  // four posts from the deck to the roof, the middle bay a person wide
+  for (const x of [1, 14, 32, 45]) s = post(s, x, 23, H - 32, '54');
+  // the deck's front: a lit lip, then a plank face
+  s = bar(s, 1, H - 9, 46, 1, 'c');
+  s = bar(s, 1, H - 8, 46, 6, 'v');
   s = bar(s, 1, H - 2, 46, 1, 'u');
-  for (let x = 8; x < 46; x += 8) s = bar(s, x, H - 9, 1, 7, 'u');
-  // two steps up the middle of the front
+  for (let x = 8; x < 46; x += 8) s = bar(s, x, H - 7, 1, 5, 'u');
+  // two steps up the middle
   s = bar(s, 17, H - 8, 14, 2, 'c');
   s = bar(s, 17, H - 6, 14, 1, 'u');
   s = bar(s, 15, H - 5, 18, 2, 'c');
@@ -43,18 +57,38 @@ export function bandstand(): Sprite {
   return inked(s);
 }
 
+/**
+ * The bandstand's floor, drawn on the ground under the players: boards 22 rows deep and the
+ * back railing behind them. Flat, so no ink: the rails end in their own grey.
+ */
+export function bandstandFloor(): Sprite {
+  const H = BAND_H;
+  let s = canvas(48, H);
+  for (const y of [H - 41, H - 36]) s = bars(s, 1, y, 46, '543');
+  for (const x of [1, 12, 23, 34, 45]) s = post(s, x, H - 41, 10, '54');
+  s = bar(s, 1, H - 31, 46, 22, 'w');
+  for (let y = H - 31; y < H - 9; y += 5) s = bar(s, 1, y, 46, 1, 'v');
+  return s;
+}
+
 /** The maypole, 48 x 60: a wreath on a white pole and four ribbons drawn out to the sides. */
 export function maypole(): Sprite {
   let s = canvas(48, 60);
-  // ribbons from under the wreath to the ground: [end x, end row, base, shade]
-  const ribbons: [number, number, string, string][] = [[2, 48, 'y', 'x'], [11, 54, 'q', 'p'], [36, 54, '9', '8'], [45, 48, '*', '+']];
+  // ribbons from under the wreath to the ground: [end x, end row, base, shade]. Each is an
+  // unbroken band three pixels wide, two of its colour and its shade on the side of the pole.
+  const ribbons: [number, number, string, string][] = [[2, 48, 'y', 'x'], [45, 48, '*', '+'], [11, 54, 'q', 'p'], [36, 54, '9', '8']];
   for (const [ex, ey, base, shade] of ribbons) {
-    const steps = Math.abs(ex - 23);
-    for (let i = 0; i <= steps; i++) {
-      const x = 23 + Math.sign(ex - 23) * i;
-      const y = 9 + Math.round(((ey - 9) * i * i) / (steps * steps) * 0.45 + ((ey - 9) * i) / steps * 0.55);
-      s = bar(s, x, y, 1, 3, base);
-      s = bar(s, x, y + 3, 1, 1, shade);
+    const side = Math.sign(ex - 23);
+    let last = 23;
+    for (let y = 9; y <= ey; y++) {
+      // a slight sag: the ribbon leaves the pole steeply and flattens towards the hand
+      const t = (y - 9) / (ey - 9);
+      const x = Math.round(23 + (ex - 23) * (0.7 * t + 0.3 * t * t));
+      const from = Math.min(last, x);
+      const to = Math.max(last, x);
+      s = bar(s, from - 1, y, to - from + 3, 1, base);
+      s = bar(s, side < 0 ? to + 1 : from - 1, y, 1, 1, shade);
+      last = x;
     }
   }
   s = post(s, 22, 6, 53, '5554');
@@ -71,40 +105,3 @@ export function maypole(): Sprite {
   return inked(s);
 }
 
-/** A stone townsperson, two heads tall like the living ones, on a plinth with a brass plate. 16 x 36. */
-export const statue: Sprite = grid(`
-  ................
-  .....000000.....
-  ....04444430....
-  ...0444444320...
-  ..044444443320..
-  ..044444443320..
-  ..044244442320..
-  ..044244442320..
-  ..044444443320..
-  ...0444443320...
-  ....00000000....
-  ...0444433220...
-  ..044444333220..
-  ..040444332020..
-  ..040444332020..
-  ..000444332000..
-  ....04403320....
-  ....04403320....
-  ....04403320....
-  ..000000000000..
-  .05555555555540.
-  0555555555555440
-  0444444444443330
-  0000000000000000
-  .04444444443320.
-  .044qqqqqq43320.
-  .044qppppp43320.
-  .04444444443320.
-  .04444444443320.
-  .04444444443320.
-  .04444444443320.
-  0444444444443320
-  0333333333333220
-  .00000000000000.
-`);

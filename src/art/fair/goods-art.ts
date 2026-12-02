@@ -3,6 +3,7 @@
  * flowers in buckets, cheeses, cloth, toys. Each piece carries its own ink outline.
  */
 import { type Sprite, sprite } from '../../core/sprite';
+import { canvas, paste } from './kit';
 
 // A bunch of flowers in a tin bucket: F the blossom, L its light.
 const bunchArt = `
@@ -61,21 +62,21 @@ const fresh = sprite(`
 /** A wheel, a wedge with holes, two rounds in red wax and a white cheese. */
 export const cheeseGoods: Sprite[] = [wheel, wedge, waxed, fresh];
 
-// A bolt of cloth on end: B base, S shade, with the pale end of the roll on top.
-const boltArt = `
-  .0000.
-  0cccc0
-  0BccS0
-  0BBBS0
-  0BBBS0
-  0BBBS0
-  0BBBS0
-  0BBBS0
-  0BBBS0
-  0BBBS0
-  .0000.
+// A bolt of cloth lying on its side: the pale end of the roll, a ring around its hollow
+// core, then the cloth in B with its shaded underside S.
+const rollArt = `
+  .000000000.
+  0ccBBBBBBB0
+  0c4cBBBBBB0
+  0c4cBBBBBB0
+  0ccSSSSSSS0
+  .000000000.
 `;
-const bolt = (B: string, S: string): Sprite => sprite(boltArt.replace(/B/g, B).replace(/S/g, S));
+const roll = (B: string, S: string): Sprite => sprite(rollArt.replace(/B/g, B).replace(/S/g, S));
+
+/** Three rolls stacked as a pyramid, 21 x 11: teal and pink below, red on top. */
+const rolls: Sprite = paste(paste(paste(canvas(21, 11), roll('7', '6'), 0, 5), roll('*', '+'), 10, 5), roll('y', 'x'), 5, 0);
+
 const folded = sprite(`
   .00000000.
   0zzzzzzzy0
@@ -87,8 +88,29 @@ const folded = sprite(`
   .00000000.
 `);
 
-/** Three bolts on end, a folded pile, two more bolts. */
-export const clothGoods: Sprite[] = [bolt('7', '6'), bolt('*', '+'), folded, bolt('y', 'x'), bolt('q', 'p')];
+/** A pyramid of rolled bolts and a folded pile. */
+export const clothGoods: Sprite[] = [rolls, folded];
+
+/**
+ * A length of yellow cloth with a red stripe, 10 x 13, drawn from the bottom of the folded
+ * pile: it lies on the counter's top plane and hangs 8 rows down its front, the hem cut on
+ * a slant.
+ */
+export const clothDrape: Sprite = sprite(`
+  .00000000.
+  0rrrryrrq0
+  0rrrryrrq0
+  0rrrryrrq0
+  0qqqqyqqp0
+  0qqqqyqqp0
+  0qqqqyqqp0
+  0qqqqyqqp0
+  0qqqqyqqp0
+  0qqqqyqqp0
+  0qqqqyqp0.
+  0qqqqyp0..
+  .000000...
+`);
 
 const bear = sprite(`
   .00..00.

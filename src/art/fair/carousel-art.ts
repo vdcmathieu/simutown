@@ -3,25 +3,28 @@
  * poles and a round red deck. The horses rise and fall in turn; the bulbs glow at dusk.
  */
 import { type Sprite, sprite } from '../../core/sprite';
-import { bar, canvas, inked, paste } from './kit';
+import { bar, canvas, inked, paste, post } from './kit';
 
 const W = 48;
 const H = 60;
 
-// A small horse, facing right: white with a mane, a saddle (S, T) and an ink eye.
+// A small horse, facing right, 16 x 12: white, with a long muzzle that points forward and
+// down, a mane (M) down the neck, a tail of the same colour, a saddle (S, T) and an ink eye.
 const horseArt = `
-  .........44..
-  ........4555.
-  .5.....45505.
-  55.....5555..
-  .5555555555..
-  .555SST555...
-  .555SST555...
-  .5555555554..
-  .54....54....
-  .54....54....
+  ..........M5....
+  .........MM55...
+  .........MM5505.
+  ........MM555555
+  .M......MM55.554
+  MM.5555MM55.....
+  M.555SSSS555....
+  ..555STTS555....
+  ..5555555554....
+  ..55.....54.....
+  ..54.....54.....
+  ..54.....54.....
 `;
-const horse = (S: string, T: string): Sprite => sprite(horseArt.replace(/S/g, S).replace(/T/g, T));
+const horse = (S: string, T: string, M: string): Sprite => sprite(horseArt.replace(/S/g, S).replace(/T/g, T).replace(/M/g, M));
 
 /** Half the canopy's width on row r: a cone from the cap to the eave. */
 const half = (r: number): number => 4 + Math.round(((r - 6) * 19) / 15);
@@ -55,7 +58,7 @@ function frame(): Sprite {
   s = bar(s, 20, 27, 2, 21, '5');
   s = bar(s, 26, 27, 2, 21, '+');
   s = bar(s, 23, 31, 2, 6, 'f');
-  for (const x of [10, 37]) s = bar(s, x, 27, 1, 21, 'q');
+  for (const x of [8, 36]) s = post(s, x, 27, 21, 'rp');
   // the deck: the top of a disc, then its red face with a lit lip
   const deck = [15, 19, 21, 22, 22];
   deck.forEach((hw, i) => (s = bar(s, 24 - hw, 46 + i, hw * 2, 1, 'r')));
@@ -70,8 +73,9 @@ function frame(): Sprite {
 /** One frame: the horses `left` and `right` pixels down their poles. */
 function turn(left: number, right: number): Sprite {
   let s = frame();
-  s = paste(s, horse('y', 'q'), 3, 31 + left);
-  s = paste(s, horse('9', 'q'), 30, 31 + right);
+  // each pole runs down through the saddle: it shows above the horse's back and under its belly
+  s = paste(s, horse('y', 'q', 'y'), 2, 30 + left);
+  s = paste(s, horse('9', 'r', 'q'), 30, 30 + right);
   // the drum and the valance stay in front of nothing: redraw the deck's lip over hooves
   s = bar(s, 2, 51, 44, 1, 'z');
   return inked(s);

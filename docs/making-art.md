@@ -44,7 +44,8 @@ export const lena = makeCharacter({
 art.characters.lena = lena;
 ```
 
-The result has four directions, a 2-frame idle, a 4-frame walk, and the poses `sit`, `wave`, `talk` and `carry`.
+The result has four directions, a 2-frame idle, a 4-frame walk, and the poses `sit`, `wave`, `talk`, `carry` and `work`.
+The `work` pose repeats a four-frame reach, press and recovery with both feet planted.
 This prints every choice:
 
 ```bash

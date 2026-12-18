@@ -1,6 +1,30 @@
 /** The public scripting API: the scene builder `s` and the actor handles it returns. */
 import type { Slot } from '../core/palette';
 import type { ArtRegistry, Dir, Town } from '../core/types';
+import type { Tile } from '../world/grid';
+import type { Body, Pt } from './timeline';
+import type { Room } from './locations';
+import type { InteractionActor, InteractionBuilder, InteractionOptions } from './interactions';
+import type { GraphicsBuilder } from './graphics';
+
+/** Internal hooks shared by scene features. Every feature uses the same script clock and actor registry. */
+export interface FeatureContext {
+  art: ArtRegistry;
+  now(): number;
+  advance(d: number): number;
+  beat(start: number, end: number, what: string, actor?: string): void;
+  scene(): SceneBuilder;
+  actorId(actor: ActorHandle, what: string): string;
+  handle(id: string): ActorHandle;
+  body(id: string, t: number): Body;
+  /** Body at start and each change of location or visibility before end. */
+  bodyChanges(id: string, start: number, end: number): Body[];
+  touch(id: string, t: number): void;
+  loc(room: Room): Town;
+  spot(target: string | [number, number], what: string, tileRoom: Room): { room: Room; tile: Tile };
+  /** Tile anchors get their point and room after camera calls settle, before feature settlement. */
+  labelKey(target: Target, what: string): { actor?: string; at?: Pt; room?: string };
+}
 
 /**
  * Where something should go: a place name (`'cafe.door'`), a tile `[tx, ty]`,
@@ -24,7 +48,7 @@ export interface SceneOpts {
 }
 
 /** Options for `s.actor()`. */
-export interface ActorOpts {
+export interface ActorOpts extends InteractionOptions {
   at: Target;
   facing?: Dir;
   /** Defaults to the character id. Required when the same character appears twice. */
@@ -44,11 +68,15 @@ export interface SayOpts {
 }
 
 /** A person in the scene. Every call is scheduled at the script's current time. */
-export interface ActorHandle {
+export interface ActorHandle extends InteractionActor {
   readonly id: string;
   readonly character: string;
-  /** Walk along a path that avoids solid tiles. Walking to an actor stops next to them, facing them. */
-  walkTo(target: Target, opts?: { speed?: number }): void;
+  /**
+   * Walk along a path that avoids solid tiles. Walking to an actor stops next to them, facing them.
+   * `speed` is in tiles per second (default 2.5); `duration` instead makes the walk take exactly
+   * that many seconds along the same path, at whatever speed that needs. Give one or neither.
+   */
+  walkTo(target: Target, opts?: { speed?: number; duration?: number }): void;
   /** Turn to a direction or towards another actor, who must be in the same location. */
   face(dir: Dir | ActorHandle): void;
   /**
@@ -120,7 +148,7 @@ export interface CameraBuilder {
 }
 
 /** The `s` passed to a scene script. */
-export interface SceneBuilder {
+export interface SceneBuilder extends InteractionBuilder, GraphicsBuilder {
   /** The script clock: seconds at which the next call starts. */
   readonly now: number;
   /** Put a townsperson on the map. */

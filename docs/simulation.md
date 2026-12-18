@@ -94,7 +94,13 @@ The staging maps them onto the film, with one decision for each:
 - **Groups**: when several people share a place, give the place a list of free tiles, and give each person a tile of their own for each round: someone who stays keeps theirs, someone arriving takes the first free one (`tiles()` in `cold-week.ts`). Street and square tiles work best. Avoid tiles under a tree's canopy or behind a roof, which hide people, and check every place in a still.
 - **People**: a pool of townsfolk, leaving out anyone who has a part of their own (Bo serves, so he does not queue). Give every actor an id that names the run, `${run}-${i}`, so a second copy of a character is allowed and two runs never share an actor.
 - **Movement**: the model has no walking, so schedule each walk to *end* when the model's event happens. Someone who must set off before the window starts begins part of the way along.
-- **Long walks**: when everyone crosses the town every round, a walk at the usual 2.5 tiles a second takes longer than a round. Either keep the places close together, or time-lapse: work out each walk's length with `findPath(town, from, to)` (exported by `simutown`) and pass `walkTo(target, { speed })` so that everyone arrives by a fixed moment of the round (`speedFor` in `cold-week.ts`). Say on screen that time is sped up if it shows.
+- **Long walks**. When everyone crosses the town each round, use `actor.walkTo(target, { duration: 1.6 })` for a 1.6-second travel phase, whatever the path length.
+  Actors already at their destination wait for the full travel phase.
+  Use `speed` instead when walking speed is fixed and people should arrive at different times.
+  Tell the viewer when you speed up time.
+
+For a market model, stage the log with [item transfers](interactions.md) and attach [counters](graphics.md) to the traders' inventories.
+Keep the model's accounting independent so you can compare it against what changes hands in the film.
 
 The film also cannot always keep up with the model.
 In the bakery, going through the door takes 0.8 s, but Bo sometimes serves a customer in less.

@@ -217,7 +217,8 @@ Each joins the order above at its own priority; its pack's `index.ts` describes 
 ## People
 
 People are made with `makeCharacter` (`src/art/characters/make.ts`), from named choices: a body shape, a skin tone, a hair style and colour, a hat, a top, a bottom, shoes, one accent and a few accessories.
-It assembles a shared body, drawn once per shape in role letters, with three head grids (facing down, up and right; left is right mirrored), and returns every frame: a 2-frame idle, a 4-frame walk, and the poses `sit`, `wave`, `talk` and `carry`.
+It assembles a shared body, drawn once per shape in role letters, with three head grids (facing down, up and right; left is right mirrored), and returns every frame: a 2-frame idle, a 4-frame walk, and the poses `sit`, `wave`, `talk`, `carry` and `work`.
+The `work` pose repeats a four-frame reach, press and recovery with both feet planted.
 A wrong choice throws an error that lists the valid ones, and `CHARACTER_OPTIONS` lists them all.
 Draw a new head or hat in `heads.ts`, or a new body in `bodies.ts`, only when the choices cannot make the person; everyone else is a few lines of spec.
 

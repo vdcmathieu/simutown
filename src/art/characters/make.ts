@@ -13,7 +13,7 @@
  *   });
  *
  * The result is a complete CharacterDef: four directions, a 2-frame idle, a 4-frame walk
- * and the poses `sit`, `wave`, `talk` and `carry`. Register it under its id in an
+ * and the poses `sit`, `wave`, `talk`, `carry` and `work`. Register it under its id in an
  * ArtRegistry's `characters` and scenes can cast it with `s.actor('lena', ...)`.
  *
  * Every choice is checked: a wrong name throws an error that lists the valid ones.

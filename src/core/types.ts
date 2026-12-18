@@ -243,6 +243,11 @@ export interface ActorState {
   animTime: number;
   /** Key into ArtRegistry.emotes, drawn above the head. */
   emote?: string;
+  /** Current item counts carried by this actor. */
+  inventory?: Record<string, number>;
+  /** Group membership and persistent status icon, independent of temporary emotes. */
+  group?: string;
+  mark?: string;
   /** 0..1, for fading in and out (entering a building). Default 1. */
   opacity?: number;
 }
@@ -254,6 +259,34 @@ export interface BubbleState {
   kind: 'say' | 'think' | 'shout';
   /** 0..1 share of the text revealed (typewriter). */
   reveal: number;
+}
+
+/** A number or fraction at a target, or a history plotted in a screen corner. */
+export type Graphic =
+  | { kind: 'counter' | 'meter'; label?: string; value: number; slot: Slot; actor?: string; at?: { x: number; y: number } }
+  | { kind: 'chart'; label: string; values: number[]; max: number; corner: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'; slot: Slot };
+
+/** One independent view in a comparison. */
+export interface ComparisonPanel {
+  town: Town;
+  art?: ArtRegistry;
+  state: FrameState;
+  label: string;
+}
+
+/** Two views sampled at the comparison's current time. */
+export interface ComparisonFrame {
+  left: ComparisonPanel;
+  right: ComparisonPanel;
+}
+
+/** An item moving between actors (ids) or piles (world pixels). */
+export interface Transfer {
+  from: string | { x: number; y: number };
+  to: string | { x: number; y: number };
+  item: string;
+  amount: number;
+  progress: number;
 }
 
 /** Teaching overlays drawn on top of the world. */
@@ -285,6 +318,13 @@ export interface FrameState {
   actors: ActorState[];
   bubbles: BubbleState[];
   annotations?: Annotation[];
+  /** Items changing hands and piles on the current map. */
+  transfers?: Transfer[];
+  resources?: { x: number; y: number; item: string; amount: number }[];
+  /** Teaching graphics visible in this frame. */
+  graphics?: Graphic[];
+  /** When set, render the two panels side by side. */
+  comparison?: ComparisonFrame;
   /** A line of narration at the bottom of the frame. */
   caption?: { text: string; opacity: number };
   /** A full-frame title card. */

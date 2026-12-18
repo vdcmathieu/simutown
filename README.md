@@ -160,7 +160,26 @@ Everything follows one [art direction](docs/STYLE.md), so new art looks like it 
 
 **The teaching overlays.** Captions, title cards, labels above people, dotted links that show information passing, rings, and a focus that dims everyone else.
 
-**Example scenes** in `scenes/`, to read and to copy: `hello`, `word-of-mouth`, `day-and-night` and `fresh-bread`.
+**Exchanges and comparisons.** In [Market exchange](scenes/market-exchange.ts), Ana pays Bo for a loaf.
+The [interaction calls](docs/interactions.md) move items between inventories and the [counters](docs/graphics.md) follow each wallet automatically.
+In [Before and after](scenes/before-and-after.ts), compare how fast news travels when only Ana tells her neighbours and when everyone passes it on.
+
+| Market exchange | Before and after |
+|---|---|
+| ![Ana hands Bo three coins](docs/images/market-exchange.png) | ![Two ways of spreading news in Willow Square](docs/images/before-and-after.png) |
+
+```ts
+const bo = s.actor('bo', { at: [6, 10], facing: 'right', inventory: { bread: 1 } });
+const ana = s.actor('ana', { at: [8, 10], facing: 'left', inventory: { coin: 5 } });
+s.camera.cut([7, 9], { zoom: 2 });
+for (const person of [bo, ana]) s.counter(person, { item: 'coin' }, { label: 'Coins' });
+s.wait(1);
+ana.give(bo, 'coin', 3);
+bo.give(ana, 'bread');
+s.wait(1);
+```
+
+**Example scenes** in `scenes/` include `hello`, `word-of-mouth`, `day-and-night` and `fresh-bread`.
 
 | `hello` | `word-of-mouth` | `day-and-night` |
 |---|---|---|

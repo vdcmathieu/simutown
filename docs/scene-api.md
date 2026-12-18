@@ -2,6 +2,8 @@
 
 This page is the reference for scene authors and for whoever maintains `src/world` and `src/scene`.
 If the code and the page disagree, fix one of them.
+For inventory, transfers, groups and coordinated movement see [Villager interactions](interactions.md).
+For counters, meters, charts and side-by-side scenes see [Teaching graphics](graphics.md).
 
 ## A scene
 
@@ -47,7 +49,7 @@ There is no randomness and no hidden state, so the same script always gives the 
 
 | Call | Effect | Default duration |
 |------|--------|------------------|
-| `s.actor(character, { at, facing?, id?, hidden?, inside? })` | Put a townsperson on the map. Returns an actor handle. `id` defaults to the character and is required for a second copy. `inside` names the room a tile `at` is in. | 0 |
+| `s.actor(character, { at, facing?, id?, hidden?, inside?, inventory? })` | Put a townsperson on the map. Returns an actor handle. `id` defaults to the character and is required for a second copy. `inside` names the room a tile `at` is in. `inventory` sets initial item counts, e.g. `{ coin: 5 }`. | 0 |
 | `s.wait(seconds)` | Let time pass. | given |
 | `s.together(fn)` / `s.sequence(fn)` | Parallel and sequential groups. | longest / sum |
 | `s.title(text, subtitle?, { hold? })` | Full-frame title card: 0.5 s fade in, `hold` (1.5 s), 0.5 s fade out. | 2.5 s |
@@ -77,12 +79,12 @@ The view never leaves the town, down to the last pixel the renderer draws: near 
 
 | Call | Effect | Default duration |
 |------|--------|------------------|
-| `a.walkTo(target, { speed? })` | Walk there along the shortest path that avoids solid tiles. | path length / speed |
+| `a.walkTo(target, { speed?, duration? })` | Walk there along the shortest path that avoids solid tiles. Use either option or neither. | path length / speed, or `duration` |
 | `a.face(dir \| actor)` | Turn. | 0 |
 | `a.say(text, { hold?, gesture? })` | Speech bubble with typewriter reveal, held long enough to read. A standing speaker plays the `talk` pose while the text types out; `gesture: false` turns that off. | from text length |
 | `a.think(text, { hold?, gesture? })` / `a.shout(text, { hold?, gesture? })` | Same, different bubble. | from text length |
 | `a.emote(name, { hold? })` | Icon above the head; beside it while the person also speaks or thinks. | 1.2 s |
-| `a.pose(name, { hold? })` | Play any of the character's poses (the townsfolk have `sit`, `wave`, `talk`, `carry`), then return to idle. | 1 s |
+| `a.pose(name, { hold? })` | Play any of the character's poses (the townsfolk have `sit`, `wave`, `talk`, `carry`, `work`), then return to idle. | 1 s |
 | `a.sitOn(prop, seat?, { hold?, speed? })` | Walk to a seat of a prop (default: its first), slide onto it and sit until the next move or pose. | walk + 0.3 s + `hold` |
 | `a.enter(prop, { speed? })` | Walk to the prop's `door` place, face up and go through the door (0.3 s). When the building has a room, the actor is then inside it on its `door` place, facing up; otherwise they leave the map. | walk + 0.3 s |
 | `a.exit(prop, { speed? })` | Come out of the prop's door, facing down. From inside its room, walk to the room's `door` place first; from inside another room, fade out there; from outside, appear at the door and fade in. | walk + 0.3 s |
@@ -90,11 +92,16 @@ The view never leaves the town, down to the last pixel the renderer draws: near 
 | `a.teleport(target)` | Move instantly. | 0 |
 
 Walking speed defaults to 2.5 tiles per second; a wander strolls at 1.5.
+`a.walkTo(target, { duration: 2 })` covers the whole path in two seconds, even if the actor has to walk around obstacles.
+The duration must be finite and positive.
+An actor already there waits that long.
+Getting up from a seat still takes an extra 0.3 seconds before the walk.
 Walking to an actor stops on the free tile beside them that is closest, side by side on ties, facing them.
 It aims for where they stand when the walk starts, and it makes a wandering actor stop and wait.
 Reading time is the typewriter time (30 characters per second) plus a hold of at least 1.2 seconds, or one second per 15 characters if longer.
 A new bubble from the same actor replaces the old one.
-Any call on a wandering actor ends the wander at that moment.
+Instructions such as `walkTo`, `say` or `give` end a wander.
+Reading a balance, changing groups or setting a persistent mark leaves the walk alone.
 
 Start an actor with `hidden: true` at a door, then `exit` the building, to have them come out later:
 

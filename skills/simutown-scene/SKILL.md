@@ -13,6 +13,8 @@ Your job: turn the request into a short, clear film, check it by looking at stil
 
 - `docs/authoring.md`: the guide, with a worked example, pacing rules, common errors and a checklist. Read it once.
 - `docs/scene-api.md`: the reference for every call and its timing.
+- `docs/interactions.md` covers exchanging items, groups and coordinated movement. Use `walkTo(target, { duration: 2 })` for a two-second walk.
+- `docs/graphics.md` covers counters, meters, charts and side-by-side comparisons.
 - The cast: the table in `docs/authoring.md` (section 3), or `townsfolk` in `src/art/characters/index.ts`.
 - The built-in town: `willowSquare` (`src/towns/willow-square.ts`), imported from `simutown`.
 - `scenes/`: the example scenes to copy from, such as `hello.ts`; `pnpm simutown list` lists them.

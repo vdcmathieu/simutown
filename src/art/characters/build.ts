@@ -25,7 +25,7 @@ export interface BodyLayer {
 }
 
 /** The extra poses every kit character has, by key of `CharacterDef.poses`. */
-export const POSES = ['sit', 'wave', 'talk', 'carry'] as const;
+export const POSES = ['sit', 'wave', 'talk', 'carry', 'work'] as const;
 export type PoseName = (typeof POSES)[number];
 
 export interface Parts {
@@ -75,11 +75,24 @@ const FRONT: Record<'idle' | 'walk' | PoseName, Recipe[]> = {
   sit: [...rep(6, { upper: 'stand', lower: 'sit', sink: 'sit' } as Recipe), ...rep(6, { upper: 'stand', lower: 'sit', sink: 'sit', nod: 1 } as Recipe)],
   wave: [...rep(2, { upper: 'armless', lower: 'stand', wave: 0 } as Recipe), ...rep(2, { upper: 'armless', lower: 'stand', wave: 1 } as Recipe)],
   talk: [...rep(3, { upper: 'armless', lower: 'stand', gesture: true } as Recipe), ...rep(3, SETTLED)],
+  // Raise one arm, press down with the whole body, then straighten and repeat.
+  work: [
+    { upper: 'armless', lower: 'stand', gesture: true },
+    { upper: 'armless', lower: 'stand', gesture: true, nod: 1 },
+    { upper: 'stand', lower: 'stand', sink: 'step', nod: 1 },
+    SETTLED,
+  ],
   carry: [...rep(3, { upper: 'carry', lower: 'stand' } as Recipe), ...rep(3, { upper: 'carry', lower: 'stand', nod: 1 } as Recipe)],
 };
 
 const SIDE: typeof FRONT = {
   ...FRONT,
+  work: [
+    { upper: 'talk', lower: 'stand' },
+    { upper: 'talk', lower: 'stand', nod: 1 },
+    { upper: 'talk', lower: 'stand', sink: 'step', nod: 1 },
+    SETTLED,
+  ],
   talk: [...rep(3, { upper: 'talk', lower: 'stand' } as Recipe), ...rep(3, SETTLED)],
   walk: [
     { upper: 'swingA', lower: 'stepA', sink: 'step' },
@@ -112,7 +125,7 @@ function drawFrame(parts: Parts, view: View, pose: string, r: Recipe): Sprite {
   const swings = r.upper === 'swingA' || r.upper === 'swingB';
   const rest = view === 'side' ? 'armless' : 'stand';
   let upper = grids.upper[steady && (swings || r.upper === 'stand') ? rest : r.upper];
-  if (r.sink === 'sit' || (steady && swings)) upper = shift(upper, 0, bodyDrop);
+  if (r.sink === 'sit' || (steady && swings) || pose === 'work') upper = shift(upper, 0, bodyDrop);
   let body = over(grids[parts.lower][r.lower], upper);
   if (r.flip) body = mirror(body);
   body = mapChars(body, zones);

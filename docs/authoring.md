@@ -4,6 +4,9 @@ This guide takes you from "I want to show X" to a rendered film.
 It is written for people and for coding agents alike, and every command and sample in it has been run.
 The full list of calls is in the [scripting API reference](scene-api.md); this page shows how to use them well.
 
+To show goods and money changing hands, see [Villager interactions](interactions.md) and [Market exchange](../scenes/market-exchange.ts).
+To track a wallet on screen or show two outcomes together, see [Teaching graphics](graphics.md).
+
 The loop is short:
 
 1. Plan the beats: what the viewer should understand, one idea at a time.
@@ -214,7 +217,7 @@ The same list lives in code as `townsfolk` (`src/art/characters/index.ts`), and 
 pnpm tsx -e "import { townsfolk } from 'simutown'; console.table(townsfolk)"
 ```
 
-Every townsperson has the poses `sit`, `wave`, `talk` and `carry`, and every scene can use the emotes `anger`, `dots`, `happy`, `heart`, `idea`, `note`, `question`, `sad`, `surprise` and `zzz`.
+Every townsperson has the poses `sit`, `wave`, `talk`, `carry` and `work`, and every scene can use the emotes `anger`, `dots`, `happy`, `heart`, `idea`, `note`, `question`, `sad`, `surprise` and `zzz`.
 Cast only ids from this table: some snippets in the API reference use stand-in names such as `ben` and `cy`, which are not in the cast.
 The same person can appear twice if you give the second one an `id`.
 If nobody fits, make someone new with `makeCharacter`: see [Making art](making-art.md).
@@ -510,6 +513,7 @@ Beats
 Beat 3, Zara naming her price, starts at 7.8 seconds: render the still for it a second or two later, once her bubble is up.
 Calls that take no time, such as a caption or a cut, show only their start.
 To hit a target length, add or trim `s.wait(...)` near the end and check the duration that `info` prints.
+To have people arrive at the same moment from different places, put their walks in `s.together` and give each walk the same duration, for example `ana.walkTo('bakery.door', { duration: 2 })`.
 
 ## Common mistakes
 

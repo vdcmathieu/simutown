@@ -26,6 +26,8 @@ export const GUIDES = {
   'making-art': { file: 'making-art.md', title: 'The art kits: new characters, buildings and props.' },
   style: { file: 'STYLE.md', title: 'Art direction: what Simutown pictures should look like.' },
   mcp: { file: 'mcp.md', title: 'Using Simutown through these MCP tools: the tools, the loop and the limits.' },
+  interactions: { file: 'interactions.md', title: 'Exchange items, manage resources and move villagers together.' },
+  graphics: { file: 'graphics.md', title: 'Show counters, meters, charts and side-by-side comparisons.' },
 } as const;
 
 /** A guide topic: a key of `GUIDES`. */

@@ -14,6 +14,7 @@ import type { Surface } from '../core/surface';
 import { type ActorState, type ArtRegistry, CHAR_H, type FrameState } from '../core/types';
 import { drawBubble, drawCaption, drawEmote, drawLabel, drawTitle, measureEmote, measureLabel, type UiArt } from '../ui';
 import { type Camera, toScreen } from './camera';
+import { drawChart, drawReadout } from './graphics';
 import type { WarnOnce } from './warn';
 
 /** Clear screen pixels between the top of the head and whatever sits above it, and between stacked overlays. */
@@ -65,6 +66,10 @@ export function drawOverlays(out: Surface, lut: Lut, art: ArtRegistry, state: Fr
 
   const speaking = new Set(state.bubbles.map((b) => b.actor));
   const labelled = new Set((state.annotations ?? []).flatMap((n) => (n.kind === 'label' && n.actor !== undefined ? [n.actor] : [])));
+  for (const g of state.graphics ?? []) {
+    if (g.kind === 'chart') drawChart(out, lut, art.font, g);
+    else if (g.actor !== undefined) labelled.add(g.actor);
+  }
   for (const a of state.actors) {
     if (!a.emote || (a.opacity ?? 1) <= 0) continue;
     const at = head(a.id, 'emote');
@@ -82,6 +87,20 @@ export function drawOverlays(out: Surface, lut: Lut, art: ArtRegistry, state: Fr
     // measureEmote counts the free row under the icon, which the head offset already holds
     if (size.h > 0) at[1] -= size.h - 1 + GAP;
   }
+  // A place can carry a counter, a meter and a label, in the same stack as an actor.
+  const spots = new Map<string, [number, number]>();
+  const above = ({ x, y }: { x: number; y: number }) => {
+    const key = `${x},${y}`;
+    const at = spots.get(key) ?? toScreen(cam, x, y - CHAR_H);
+    spots.set(key, at);
+    return at;
+  };
+  for (const g of state.graphics ?? []) {
+    if (g.kind === 'chart') continue;
+    const at = g.at ? above(g.at) : g.actor !== undefined ? head(g.actor, g.kind) : undefined;
+    if (!at || !inView(at)) continue;
+    at[1] -= drawReadout(out, lut, art.font, g, at[0], at[1]) + GAP;
+  }
   for (const n of state.annotations ?? []) {
     if (n.kind !== 'label') continue;
     if (n.actor !== undefined) {
@@ -91,7 +110,7 @@ export function drawOverlays(out: Surface, lut: Lut, art: ArtRegistry, state: Fr
       at[1] -= measureLabel(n.text, ui).h + GAP;
     } else if (n.at) {
       // `at` is a spot on the ground: lift the tag to where a head would be
-      const [x, y] = toScreen(cam, n.at.x, n.at.y - CHAR_H);
+      const [x, y] = above(n.at);
       drawLabel(out, lut, n.text, x, y, n.opacity, ui);
     }
   }

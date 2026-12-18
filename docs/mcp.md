@@ -74,7 +74,7 @@ args = ["/absolute/path/to/your/project/node_modules/simutown/dist/cli/bin.js", 
 
 | Tool | What it does |
 |------|--------------|
-| `read_guide` | Returns a guide from `docs/`: `authoring` (start here), `scene-api`, `simulation` (scenes a seeded model decides), `making-art`, `style` or `mcp` (this page). |
+| `read_guide` | Returns a guide from `docs/`: `authoring` (start here), `scene-api`, `simulation` (scenes a seeded model decides), `interactions` (exchanges and groups), `graphics` (counters and comparisons), `making-art`, `style` or `mcp` (this page). |
 | `describe_town` | The map, props and place names of a built-in town, the names a scene walks to. |
 | `list_townsfolk` | The built-in characters: id, name, role and look. |
 | `list_scenes` | The scenes in `scenes/` with their titles and lengths, or why one does not build. |
@@ -93,7 +93,7 @@ An unknown tool name is a JSON-RPC error.
 
 ## Resources and the prompt
 
-The server also offers read-only resources: the five guides as `simutown://docs/<topic>`, the townsfolk as JSON at `simutown://townsfolk`, and each built-in town as `simutown://towns/<name>`.
+The server also offers read-only resources: the guides as `simutown://docs/<topic>`, the townsfolk as JSON at `simutown://townsfolk`, and each built-in town as `simutown://towns/<name>`.
 
 It has one prompt, `scene`, with an `idea` and an optional length in `seconds` (default 20).
 It expands to the whole authoring loop below, in terms of the tools.

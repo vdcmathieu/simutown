@@ -13,7 +13,9 @@ import { createRng, type Rng } from '../world/random';
 import { type ActorSeg, bodyAt, type Body, type CameraSeg, type CamTarget, cutWalk, dirBetween, emptyTimeline, frameAt, insertByStart, type Pt, type Ramp, settleByKey, settleCamera, settleRamps, type Timeline } from './timeline';
 import { allPlaces, findPlace, fitZoom, locationTown, qualify, type Room, roomBounds, splitName, where } from './locations';
 import * as T from './timing';
-import type { ActorHandle, ActorOpts, SayOpts, SceneBuilder, SceneOpts, Target } from './types';
+import { createGraphics } from './graphics';
+import { createInteractions } from './interactions';
+import type { ActorHandle, ActorOpts, FeatureContext, SayOpts, SceneBuilder, SceneOpts, Target } from './types';
 
 const DIRS: Dir[] = ['down', 'up', 'left', 'right'];
 /** Tiles beside an actor, in order of preference on ties: side by side reads best as a conversation. */
@@ -278,8 +280,11 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
     insertByStart(r.segs, seg);
   };
 
-  /** A walk segment from a body's position to a goal tile of map `map`, or null when unreachable. */
-  const walkSeg = (b: Body, goal: Tile, t0: number, speed: number, map: Town): (ActorSeg & { kind: 'walk' }) | null => {
+  /**
+   * A walk segment from a body's position to a goal tile of map `map`, or null when unreachable.
+   * With `duration`, the walk takes exactly that many seconds, whatever its length.
+   */
+  const walkSeg = (b: Body, goal: Tile, t0: number, speed: number, map: Town, duration?: number): (ActorSeg & { kind: 'walk' }) | null => {
     const path = findPath(map, tileAt(b.x, b.y), goal);
     if (!path) return null;
     const centres = path.map((p) => tileCenter(p.tx, p.ty));
@@ -292,14 +297,19 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
       const last = points[points.length - 1]!;
       if (c.x !== last.x || c.y !== last.y) points.push(c);
     }
-    const times = [t0];
+    // each step's length in tiles; with a duration, the speed that covers them all in it
+    const steps: number[] = [];
     const dirs: Dir[] = [];
     for (let i = 1; i < points.length; i++) {
       const a = points[i - 1]!;
       const z = points[i]!;
-      times.push(times[i - 1]! + Math.hypot(z.x - a.x, z.y - a.y) / 16 / speed);
+      steps.push(Math.hypot(z.x - a.x, z.y - a.y) / TILE);
       dirs.push(dirBetween(a, z));
     }
+    const v = duration === undefined ? speed : steps.reduce((sum, d) => sum + d, 0) / duration;
+    const times = [t0];
+    for (const d of steps) times.push(times[times.length - 1]! + d / v);
+    if (duration !== undefined && steps.length > 0) times[times.length - 1] = t0 + duration;
     return { kind: 'walk', start: t0, end: times[times.length - 1]!, points, times, dirs };
   };
 
@@ -491,18 +501,21 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
       touch(r, t);
       return t;
     };
-    /** Walk to a goal tile of the location the actor is in at t. Returns the seconds it takes. */
-    const walk = (goal: Tile, t: number, speed: number, face?: Dir): number => {
+    /**
+     * Walk to a goal tile of the location the actor is in at t. Returns the seconds it takes:
+     * `duration` when given (standing still that long if already there).
+     */
+    const walk = (goal: Tile, t: number, speed: number, face?: Dir, duration?: number): number => {
       const b = body(r, t);
       const map = loc(b.room);
-      const seg = walkSeg(b, goal, t, speed, map);
+      const seg = walkSeg(b, goal, t, speed, map, duration);
       if (!seg) {
         const inside = b.room === undefined ? '' : ` (inside ${b.room})`;
         throw new Error(`${id} cannot walk from ${fmtTile(tileAt(b.x, b.y))} to ${fmtTile(goal)}${inside}. ${explainNoPath(map, tileAt(b.x, b.y), goal, art)}`);
       }
       if (face) seg.face = face;
       addMove(r, seg);
-      return seg.end - t;
+      return duration ?? seg.end - t;
     };
     /** Where the actor is at t, for targets: an error when `room` is another location. */
     const sameRoom = (room: Room, t: number, what: string, target: string): void => {
@@ -529,8 +542,15 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
       id,
       character,
       walkTo(target, opts = {}) {
-        const speed = checkSpeed(opts.speed);
         const what = `${id}.walkTo`;
+        const { duration } = opts;
+        if (duration !== undefined && opts.speed !== undefined) {
+          throw new Error(`${what}: give either speed (tiles per second) or duration (seconds), not both.`);
+        }
+        if (duration !== undefined && !(typeof duration === 'number' && Number.isFinite(duration) && duration > 0)) {
+          throw new Error(`${what}: duration must be a number of seconds > 0, got ${shown(duration)}.`);
+        }
+        const speed = checkSpeed(opts.speed);
         const them = isHandle(target) ? rec(target, what) : undefined;
         const [t, up] = begin();
         const mine = body(r, t).room;
@@ -546,14 +566,14 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
           const { tile, target: other } = besideActor(them, t, what, me);
           const goalPt = tileCenter(tile.tx, tile.ty);
           const face = dirBetween(goalPt, tileCenter(other.tx, other.ty));
-          const d = up + walk(tile, t, speed, face);
+          const d = up + walk(tile, t, speed, face, duration);
           advance(d);
           beat(t - up, t - up + d, `walks to ${named(target)}`, id);
           return;
         }
         const goal = standTile(target, t, what, mine, id);
         sameRoom(goal.room, t, what, named(target, goal.room));
-        const d = up + walk(goal.tile, t, speed);
+        const d = up + walk(goal.tile, t, speed, undefined, duration);
         advance(d);
         beat(t - up, t - up + d, `walks to ${named(target, mine)}`, id);
       },
@@ -707,6 +727,7 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
         addMove(r, { kind: 'place', start: t, x: c.x, y: c.y, ...inRoom(room) });
         beat(t, t, `teleports to ${named(target, room)}`, id);
       },
+      ...interactions.actor(id, o),
     };
     const r: ActorRec = { handle, segs };
     recs.set(handle, r);
@@ -740,8 +761,41 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
   /** Captions and labels as calls made them; `text: null` is a clear. Settled in scene time at the end. */
   const captions: { text: string | null; start: number; end: number; fadeIn: boolean }[] = [];
   const labels: { actor?: string; at?: Pt; room?: string; tile?: [number, number]; text: string | null; start: number; end: number }[] = [];
-  /** Labels on a tile, with their beat and what to call them, settled once the camera is. */
-  const tileLabels: { label: (typeof labels)[number]; beat: SceneBeat; text: (where: string) => string; what: string }[] = [];
+  /** Anchors on tiles use the camera's location after all parallel tracks have been scheduled. */
+  const tileLabels: {
+    label: ReturnType<typeof labelKey>;
+    start: number;
+    what: string;
+    beat?: SceneBeat;
+    text?: (where: string) => string;
+  }[] = [];
+
+  const context: FeatureContext = {
+    art, now, advance, beat, spot, loc,
+    scene: () => s,
+    actorId: (actor, what) => rec(actor, what).handle.id,
+    handle: (id) => byId.get(id)!.handle,
+    body: (id, t) => body(byId.get(id)!, t),
+    bodyChanges(id, start, end) {
+      const { segs } = byId.get(id)!;
+      const times = new Set([start]);
+      for (const seg of segs) {
+        if (seg.start >= end) break;
+        if (seg.start > start && (seg.kind === 'place' || seg.kind === 'door' || seg.kind === 'visible' || seg.kind === 'fade')) {
+          times.add(seg.start);
+        }
+      }
+      return [...times].map((t) => bodyAt(segs, t));
+    },
+    touch: (id, t) => touch(byId.get(id)!, t),
+    labelKey(target, what) {
+      const label = labelKey(target, what);
+      if (label.tile) tileLabels.push({ label, start: now(), what });
+      return label;
+    },
+  };
+  const interactions = createInteractions(context);
+  const graphics = createGraphics(context);
 
   const s: SceneBuilder = {
     get now() {
@@ -858,7 +912,7 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
       labels.push(label);
       const words = (on: string) => `label ${JSON.stringify(text)} on ${on}`;
       const b = beat(t, t, words(named(target)));
-      if (key.tile) tileLabels.push({ label, beat: b, text: words, what: 's.label' });
+      if (key.tile) tileLabels.push({ label, start: t, beat: b, text: words, what: 's.label' });
     },
     unlabel(target) {
       const key = labelKey(target, 's.unlabel');
@@ -867,7 +921,7 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
       labels.push(label);
       const words = (from: string) => `label removed from ${from}`;
       const b = beat(t, t, words(named(target)));
-      if (key.tile) tileLabels.push({ label, beat: b, text: words, what: 's.unlabel' });
+      if (key.tile) tileLabels.push({ label, start: t, beat: b, text: words, what: 's.unlabel' });
     },
     link(a, b, opts = {}) {
       checkSeconds('s.link hold', opts.hold);
@@ -931,6 +985,8 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
       r.wander = { start: t, room, around, radius, speed, rng, free: t };
       beat(t, t, `wanders around ${named(opts.around, room)}`, r.handle.id);
     },
+    ...interactions.builder,
+    ...graphics.builder,
   };
 
   script(s);
@@ -968,6 +1024,8 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
   // Needs the final actor tracks: camera segments may point at actors.
   settleCamera(tl);
   checkSeats(seatings);
+  interactions.settle();
+  graphics.settle();
 
   return {
     title: opts.title,
@@ -980,7 +1038,13 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
     art,
     // A stable sort: calls that start together stay in script order.
     beats: beats.sort((a, b) => a.start - b.start),
-    frame: (t: number) => frameAt(tl, t),
+    frame(t) {
+      const state = frameAt(tl, t);
+      // Bound counters sample the inventory or pile after this instant's handoffs.
+      interactions.frame(state);
+      graphics.frame(state);
+      return state;
+    },
   };
 
   /**
@@ -1027,12 +1091,12 @@ export function scene(opts: SceneOpts, script: (s: SceneBuilder) => void): Scene
     }
     // labels on a tile: a tile of the location the camera shows when the label goes up
     for (const l of tileLabels) {
-      const room = cameraRoom(l.label.start);
+      const room = cameraRoom(l.start);
       const tile = checkTile(l.label.tile!, l.what, room);
       l.label.at = tileCenter(tile.tx, tile.ty);
       if (room !== undefined) l.label.room = room;
       delete l.label.tile;
-      l.beat.what = l.text(named([tile.tx, tile.ty], room));
+      if (l.beat && l.text) l.beat.what = l.text(named([tile.tx, tile.ty], room));
     }
   }
 }

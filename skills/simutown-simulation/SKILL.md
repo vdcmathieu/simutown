@@ -13,6 +13,7 @@ The rules decide the outcome; the film only plays it, and the same seed always g
 - The guide: `docs/simulation.md`. Read it first, all of it: it explains each part, with excerpts from the worked example.
 - The worked examples: `scenes/busy-bakery.ts`, a queue at the bakery on a quiet morning and on a busy one (people in one place: copy its structure, `simulate`, `averageWait`, `typicalSeed`, `stage`, then `cast` and `play`), and `scenes/cold-week.ts`, a cold passing among twelve people who move between six places each round (groups of tiles per place, time-lapse walks).
 - Everything about scenes in general (places, the cast, pacing, stills): `docs/authoring.md` and `docs/scene-api.md`, and the `simutown-scene` skill.
+- For transfers, groups and shared resources see `docs/interactions.md`. For counters, charts and comparisons see `docs/graphics.md`.
 
 In the Simutown repository, run the CLI as `pnpm simutown` and read the docs in `docs/`.
 In a project that installed simutown, run `npx simutown` (or `pnpm simutown`) and read the guides in `node_modules/simutown/docs/`; the worked examples are on GitHub at `vdcmathieu/simutown`, in `scenes/`.
@@ -48,7 +49,7 @@ With the simutown MCP server connected, `read_guide { topic: "simulation" }` ret
 - A number typed into a caption by hand. Compute it from the model and put it in with a template string.
 - A run chosen because it looks good. The rule picks it; write the rule in a doc comment.
 - Walking or doors in the model: its numbers would then depend on the staging.
-- Walks longer than a round: keep the places close, or set `walkTo(target, { speed })` from the `findPath` length so everyone arrives in time.
+- Walks longer than a round. Use `walkTo(target, { duration: 1.6 })` for a fixed 1.6-second travel phase, including a wait for people who stay put.
 - Long labels on people in a crowd: they collide. Use one to three characters and explain them in a caption.
 - A computed caption held for a fixed time: compute `hold` from its length (1 + characters / 15, at least 2).
 - Too many people for the frame, or a time scale so fast that people overlap at a door. Shorten the window, slow the film, or cap the run to what fits, and say so in the rule.

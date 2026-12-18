@@ -20,6 +20,8 @@ import type { Surface } from '../core/surface';
 import { type ActorState, type ArtRegistry, type FrameState, type Renderer, TILE, type Town } from '../core/types';
 import { dimUnfocused, drawAnnotations } from './annotations';
 import { cameraFor, present } from './camera';
+import { comparisonRenderer } from './compare';
+import { drawInteractions, drawResources } from './interactions';
 import { conditionAt, flatCondition, indoorConditionAt } from './conditions';
 import { type FlatLight, gradePass } from './grade';
 import { buildGround, paintGround } from './ground';
@@ -47,11 +49,17 @@ export interface RendererOpts {
  * A frame with `interior` set is drawn by a renderer for that room, made on first use and kept.
  */
 export function createRenderer(town: Town, opts: RendererOpts = {}): Renderer {
-  const outside = createMapRenderer(town, opts);
+  let outside: Renderer | undefined;
+  let drawPair: ReturnType<typeof comparisonRenderer> | undefined;
   const rooms = new Map<string, Renderer>();
   const warn = createWarner(opts.warn ?? ((m) => console.warn(m)));
   return {
     render(state: FrameState, out: Surface): void {
+      if (state.comparison) {
+        drawPair ??= comparisonRenderer(createRenderer, opts);
+        drawPair(state.comparison, out);
+        return;
+      }
       const id = state.interior;
       if (id !== undefined) {
         const room = town.interiors?.[id];
@@ -63,6 +71,7 @@ export function createRenderer(town: Town, opts: RendererOpts = {}): Renderer {
         }
         warn(`room:${id}`, `unknown room "${id}", drawn as the town outside. Known rooms: ${listNames(Object.keys(town.interiors ?? {}))}`);
       }
+      outside ??= createMapRenderer(town, opts);
       outside.render(state, out);
     },
   };
@@ -100,12 +109,14 @@ function createMapRenderer(town: Town, opts: RendererOpts): Renderer {
 
       paintGround(v, ground, lut, t);
       drawFlatProps(v, flat, lut, t);
+      drawResources(v, lut, state);
       const list = collectDrawables(v, standing, art, state.actors, t, warn);
       if (c.shadowAlpha > 0) {
         copyTownMask(v.shade, v, townShadows(c.shadowKx, c.shadowKy, c.cast), mapW, mapH);
         castActorShadows(v, list, c.shadowKx, c.shadowKy, c.cast);
       }
       drawSprites(v, list, lut);
+      drawInteractions(v, lut, art, state);
 
       const people = new Uint8Array(list.length + 1);
       for (const d of list) if (d.actor) people[d.id] = 1;

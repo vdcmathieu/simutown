@@ -65,7 +65,7 @@ export interface PersonSpec {
 
 /**
  * Build a full CharacterDef from a spec with hand-drawn heads: four directions, a 2-frame
- * idle, a 4-frame walk and the poses `sit`, `wave`, `talk` and `carry`.
+ * idle, a 4-frame walk and the poses `sit`, `wave`, `talk`, `carry` and `work`.
  */
 export function person(spec: PersonSpec): CharacterDef {
   const missing = BODY_ROLES.filter((r) => !spec.legend[r]);
